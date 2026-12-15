@@ -24,6 +24,10 @@ Contemporary politics, modern social commentary, and unrelated general-knowledge
 ## Project Structure
 
 ```text
+├── data/
+│   └── personalities/      # Versioned baseline enrichment + historical personality batches (3,404 records)
+├── public/                 # Favicon, robots.txt & sitemap.xml
+├── scripts/                # Test runner, dataset normalizer, validator & repeatable importer
 ├── src/
 │   ├── components/
 │   │   ├── brand/          # BharatVerse SVG logo & emblem
@@ -37,20 +41,27 @@ Contemporary politics, modern social commentary, and unrelated general-knowledge
 │   │   ├── constants.ts    # History-only taxonomy, verified quotes, navigation config
 │   │   ├── dates.ts        # BCE/CE formatting & linear chronology math (no year 0)
 │   │   ├── hooks.ts        # Animation & viewport hooks
-│   │   ├── queries.ts      # Typed, paginated Supabase queries & error handling
-│   │   ├── search.ts       # Shared multi-entity search service
-│   │   ├── seo.ts          # Document title, meta description & canonical updates
+│   │   ├── queries.ts      # Paginated Supabase queries, join tables & error handling
+│   │   ├── search.ts       # Shared multi-entity search service with alias matching
+│   │   ├── seo.ts          # Clean canonical URLs, meta descriptions & OG metadata
 │   │   ├── share.ts        # Web Share API + Clipboard share utility
 │   │   ├── supabase.ts     # Validated Supabase client initialization
-│   │   └── timelineEngine.ts # Coordinate mapping, focal zoom, filtering, lane clustering
+│   │   └── timelineEngine.ts # Coordinate mapping, focal zoom, cross-entity filtering, clustering
 │   ├── pages/              # Lazy-loaded route views (Home, Explore, Timeline, People, Dynasties, Eras, Places, Collections, Saved)
 │   └── types/              # Typed database and domain interfaces
 ├── supabase/
-│   └── migrations/         # Versioned SQL schema, reconciliation, RLS & seed migrations
-└── tests/                  # Automated unit tests for chronology, dates, and timeline engine
+│   ├── audit_database.sql  # Live database uniqueness, integrity, completeness & RLS audit queries
+│   ├── config.toml         # Local Supabase CLI project configuration
+│   └── migrations/         # Chronological SQL schema, safe reconciliation, RLS & seed migrations
+└── tests/                  # Automated unit & integration tests (dates, timeline, normalization, queries, search)
 ```
 
 ## Getting Started
+
+### Prerequisites
+
+- **Node.js `>=20.0.0`** (see `.nvmrc`, tested on Node 20 and Node 22)
+- **Supabase CLI** (optional, for local PostgreSQL replay or linked remote migrations)
 
 ### 1. Install dependencies
 
@@ -60,37 +71,64 @@ npm ci
 
 ### 2. Configure environment variables
 
-Copy `.env.example` to `.env` and supply your Supabase project credentials:
+Copy `.env.example` to `.env` and supply your public Supabase project credentials:
 
 ```bash
 cp .env.example .env
 ```
 
-Required variables:
+Required frontend variables:
 
 - `VITE_SUPABASE_URL` — Your Supabase project URL (`https://<project-ref>.supabase.co`)
-- `VITE_SUPABASE_ANON_KEY` — Your Supabase public anonymous key (never commit `.env` or use a `service_role` key in frontend code)
+- `VITE_SUPABASE_ANON_KEY` — Your Supabase public anonymous key
+
+**Security rule:** Never commit `.env` to Git, and never use a `service_role` key with a `VITE_` prefix or in frontend code. Any administrative data imports run strictly from local CLI scripts using server-only `SUPABASE_SERVICE_ROLE_KEY`.
 
 ### 3. Database & Supabase Setup
 
-Apply the migrations in `supabase/migrations/` in chronological order using the Supabase CLI or SQL editor:
+`supabase/config.toml` enables reproducible setup from a fresh clone as well as safe additive upgrades on an existing database. Always take a database backup before applying migrations to production.
+
+**Option A: Clean local Supabase setup (recommended for testing)**
 
 ```bash
+supabase start
+supabase db reset
+```
+
+**Option B: Upgrade an existing linked Supabase project**
+
+```bash
+supabase login
+supabase link --project-ref <your-project-ref>
 supabase db push
 ```
 
-The latest migrations (`20260704000001` through `20260704000003`) add:
-- `eras` and `places` tables plus relational join tables (`event_personalities`, `event_dynasties`, `event_places`, `personality_dynasties`, `dynasty_places`, `personality_relationships`, `personality_redirect_map`)
-- Duplicate and non-person title reconciliation preserving alternate names and ID redirects
-- Hardened RLS policies (read-only public access to published records; anonymous write policies on `collections` removed)
-- Full-text search GIN indexes and seed data for core eras, civilizations, events, places, evidence sources, and curated collections
+**Verify live database integrity & counts after migration:**
 
-### 4. Development & Validation Commands
+Run [`supabase/audit_database.sql`](supabase/audit_database.sql) in the Supabase SQL Editor (or via `psql`) to inspect raw/published/draft/archived counts, normalized-name uniqueness, citation coverage, unknown-date (`NULL`) handling, relationship integrity, and RLS policies.
+
+### 4. Dataset Validation & Idempotent Import Pipeline
+
+All version-controlled historical personality batches live under `data/personalities/` (`3,404` unique normalized historical personalities across `baseline-enrichment.json` and `batches/batch-01` through `batch-08`, each backed by a cataloged source in `source_catalog`).
 
 ```bash
-npm run dev         # Start local Vite dev server
-npm run typecheck   # Run strict TypeScript check
-npm run lint        # Run ESLint across all TypeScript/TSX files
-npm run test        # Run chronological date & timeline engine tests
-npm run build       # Build optimized production bundle
+npm run validate:data                         # Validate uniqueness, slugs, eras, chronology & citations
+node scripts/generate-batch-migrations.mjs    # Deterministically regenerate batch SQL migrations
+```
+
+To upsert batches idempotently using an administrative service key (server/local CLI only):
+
+```bash
+SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/import-personalities.mjs
+```
+
+### 5. Development & Verification Commands
+
+```bash
+npm run dev            # Start local Vite dev server
+npm run validate:data  # Validate 3,404+ personality records, citations & uniqueness
+npm run typecheck      # Run strict TypeScript check
+npm run lint           # Run ESLint across all TypeScript/TSX files
+npm run test           # Run full automated test suite
+npm run build          # Build optimized production bundle
 ```

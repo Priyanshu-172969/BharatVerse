@@ -146,6 +146,12 @@ export interface PersonalityRow {
   is_historical: boolean | null;
   era_id: string | null;
   primary_dynasty_id: string | null;
+  date_precision?: string | null;
+  birth_approximate?: boolean | null;
+  death_approximate?: boolean | null;
+  confidence?: string | null;
+  source_count?: number | null;
+  editorial_review_notes?: string | null;
   image_url: string | null;
   thumbnail_url: string | null;
   status: PublicationStatus;
@@ -160,6 +166,10 @@ export type PersonalitySummaryRow = Pick<
   | 'title'
   | 'role'
   | 'era'
+  | 'era_id'
+  | 'primary_dynasty_id'
+  | 'region'
+  | 'is_historical'
   | 'legacy'
   | 'short_description'
   | 'famous_for'
@@ -179,11 +189,32 @@ export type PersonalitySummaryRow = Pick<
   | 'thumbnail_url'
 >;
 
+export interface PersonalityRelationshipRow {
+  source_id: string;
+  target_id: string;
+  relationship_type:
+    | 'parent'
+    | 'child'
+    | 'spouse'
+    | 'teacher'
+    | 'student'
+    | 'predecessor'
+    | 'successor'
+    | 'contemporary';
+  notes: string | null;
+}
+
+export interface PersonalityDynastyRow {
+  personality_id: string;
+  dynasty_id: string;
+  role: string | null;
+}
+
 export interface EventRow {
   id: string;
   slug: string | null;
   title: string;
-  year: number;
+  year: number | null;
   end_year: number | null;
   date_precision: string | null;
   date_display: string | null;
@@ -280,7 +311,7 @@ export interface ArchiveStats {
   eras: number;
 }
 
-export type TimelineEntityKind = 'event' | 'personality' | 'dynasty' | 'era';
+export type TimelineEntityKind = 'event' | 'personality' | 'dynasty';
 
 export interface TimelineItem {
   id: string;
@@ -297,6 +328,7 @@ export interface TimelineItem {
   isApproximate: boolean;
   dateLabel: string;
   category: string;
+  tags?: string[];
   eraId: string | null;
   civilizationId: string | null;
   dynastyId: string | null;

@@ -38,6 +38,9 @@ export function PersonalityDetailPage() {
   const person = data?.personality ?? null;
   const relatedEvents = data?.relatedEvents ?? [];
   const connectedPeople = data?.connectedPeople ?? [];
+  const linkedDynasties = data?.linkedDynasties ?? [];
+  const structuredRelationships = data?.structuredRelationships ?? [];
+  const evidenceSources = data?.evidenceSources ?? [];
 
   useEffect(() => {
     if (data?.redirectedSlug && data.redirectedSlug !== slug) {
@@ -99,6 +102,38 @@ export function PersonalityDetailPage() {
     connectedPeople.map((cp) => [cp.name.toLowerCase(), cp]),
   );
 
+  const structuredKeys = new Set(
+    structuredRelationships.map((sr) => `${sr.relationshipType}:${sr.person.name.toLowerCase()}`),
+  );
+
+  const structuredLabelMap: Record<string, string> = {
+    parent: 'Parents & Family',
+    child: 'Children',
+    spouse: 'Spouse',
+    teacher: 'Teachers / Mentors',
+    student: 'Students / Disciples',
+    predecessor: 'Predecessor',
+    successor: 'Successor',
+    contemporary: 'Contemporaries',
+  };
+
+  const legacyRelationshipGroups: { label: string; names: string[] }[] = [
+    ...(person.father && !structuredKeys.has(`parent:${person.father.toLowerCase()}`)
+      ? [{ label: 'Father', names: [person.father] }]
+      : []),
+    ...(person.mother && !structuredKeys.has(`parent:${person.mother.toLowerCase()}`)
+      ? [{ label: 'Mother', names: [person.mother] }]
+      : []),
+    ...(person.spouse && person.spouse.length > 0 ? [{ label: 'Spouse', names: person.spouse }] : []),
+    ...(person.children && person.children.length > 0 ? [{ label: 'Children', names: person.children }] : []),
+    ...(person.teacher && person.teacher.length > 0 ? [{ label: 'Teachers / Mentors', names: person.teacher }] : []),
+    ...(person.students && person.students.length > 0 ? [{ label: 'Students / Disciples', names: person.students }] : []),
+    ...(person.predecessor ? [{ label: 'Predecessor', names: [person.predecessor] }] : []),
+    ...(person.successor ? [{ label: 'Successor', names: [person.successor] }] : []),
+    ...(person.contemporaries && person.contemporaries.length > 0
+      ? [{ label: 'Contemporaries', names: person.contemporaries }]
+      : []),
+  ];
   const facts: { label: string; value: string }[] = [
     ...(person.title ? [{ label: 'Historical Title', value: person.title }] : []),
     ...(person.occupation && person.occupation.length > 0
@@ -115,20 +150,6 @@ export function PersonalityDetailPage() {
     ...(person.birthplace ? [{ label: 'Birthplace', value: person.birthplace }] : []),
     ...(person.death_place ? [{ label: 'Place of Death', value: person.death_place }] : []),
     ...(person.region ? [{ label: 'Historical Region', value: person.region }] : []),
-  ];
-
-  const relationshipGroups: { label: string; names: string[] }[] = [
-    ...(person.father ? [{ label: 'Father', names: [person.father] }] : []),
-    ...(person.mother ? [{ label: 'Mother', names: [person.mother] }] : []),
-    ...(person.spouse && person.spouse.length > 0 ? [{ label: 'Spouse', names: person.spouse }] : []),
-    ...(person.children && person.children.length > 0 ? [{ label: 'Children', names: person.children }] : []),
-    ...(person.teacher && person.teacher.length > 0 ? [{ label: 'Teachers / Mentors', names: person.teacher }] : []),
-    ...(person.students && person.students.length > 0 ? [{ label: 'Students / Disciples', names: person.students }] : []),
-    ...(person.predecessor ? [{ label: 'Predecessor', names: [person.predecessor] }] : []),
-    ...(person.successor ? [{ label: 'Successor', names: [person.successor] }] : []),
-    ...(person.contemporaries && person.contemporaries.length > 0
-      ? [{ label: 'Contemporaries', names: person.contemporaries }]
-      : []),
   ];
 
   const handleShare = async () => {
@@ -345,50 +366,110 @@ export function PersonalityDetailPage() {
               </section>
             )}
 
-            {/* Connected Historical Figures */}
-            {relationshipGroups.length > 0 && (
+            {/* Linked Dynasties */}
+            {linkedDynasties.length > 0 && (
+              <section>
+                <h2 className="mb-5 flex items-center gap-2 font-heading text-h3 font-medium text-ink">
+                  <Crown className="h-5 w-5 text-bronze" />
+                  Associated Dynasties & Kingdoms
+                </h2>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {linkedDynasties.map((dyn) => (
+                    <Link
+                      key={dyn.id}
+                      to={`/dynasties/${dyn.slug ?? dyn.id}`}
+                      className="card-editorial group flex items-center justify-between p-4"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-numeric text-xs text-bronze">{dyn.period}</p>
+                        <h3 className="font-heading text-lg font-medium text-ink group-hover:text-bronze-light">
+                          {dyn.name}
+                        </h3>
+                        {dyn.relationRole && (
+                          <p className="font-body text-xs capitalize text-ink-muted">
+                            Role: {dyn.relationRole.replace(/_/g, ' ')}
+                          </p>
+                        )}
+                      </div>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-bronze" />
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Structured & Connected Historical Figures */}
+            {(structuredRelationships.length > 0 || legacyRelationshipGroups.length > 0) && (
               <section>
                 <h2 className="mb-5 flex items-center gap-2 font-heading text-h3 font-medium text-ink">
                   <Users className="h-5 w-5 text-bronze" />
                   Historical Relationships & Contemporaries
                 </h2>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {relationshipGroups.map((grp) => (
-                    <div
-                      key={grp.label}
-                      className="rounded-card border border-white/[0.06] bg-charcoal-100/40 p-4"
-                    >
-                      <p className="mb-2 font-body text-xs font-semibold uppercase tracking-wider text-bronze">
-                        {grp.label}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {grp.names.map((name) => {
-                          const linked = connectedByName.get(name.toLowerCase());
-                          if (linked) {
+                {structuredRelationships.length > 0 && (
+                  <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {structuredRelationships.map((sr, idx) => (
+                      <Link
+                        key={`${sr.relationshipType}-${sr.person.id}-${idx}`}
+                        to={`/people/${sr.person.slug ?? sr.person.id}`}
+                        className="card-editorial group flex items-start justify-between gap-3 p-4"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-body text-[11px] font-semibold uppercase tracking-wider text-bronze">
+                            {structuredLabelMap[sr.relationshipType] ?? sr.relationshipType}
+                          </span>
+                          <h3 className="mt-0.5 font-heading text-lg font-medium text-ink group-hover:text-bronze-light">
+                            {sr.person.name}
+                          </h3>
+                          {(sr.notes || sr.person.title) && (
+                            <p className="mt-1 line-clamp-2 font-body text-xs text-ink-muted">
+                              {sr.notes ?? sr.person.title}
+                            </p>
+                          )}
+                        </div>
+                        <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-bronze" />
+                      </Link>
+                    ))}
+                  </div>
+                )}
+                {legacyRelationshipGroups.length > 0 && (
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {legacyRelationshipGroups.map((grp) => (
+                      <div
+                        key={grp.label}
+                        className="rounded-card border border-white/[0.06] bg-charcoal-100/40 p-4"
+                      >
+                        <p className="mb-2 font-body text-xs font-semibold uppercase tracking-wider text-bronze">
+                          {grp.label}
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {grp.names.map((name) => {
+                            const linked = connectedByName.get(name.toLowerCase());
+                            if (linked) {
+                              return (
+                                <Link
+                                  key={name}
+                                  to={`/people/${linked.slug ?? linked.id}`}
+                                  className="chip hover:chip-bronze text-xs"
+                                >
+                                  {name}
+                                </Link>
+                              );
+                            }
                             return (
                               <Link
                                 key={name}
-                                to={`/people/${linked.slug ?? linked.id}`}
+                                to={`/people?q=${encodeURIComponent(name)}`}
                                 className="chip hover:chip-bronze text-xs"
                               >
                                 {name}
                               </Link>
                             );
-                          }
-                          return (
-                            <Link
-                              key={name}
-                              to={`/people?q=${encodeURIComponent(name)}`}
-                              className="chip hover:chip-bronze text-xs"
-                            >
-                              {name}
-                            </Link>
-                          );
-                        })}
+                          })}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </section>
             )}
 
@@ -426,13 +507,48 @@ export function PersonalityDetailPage() {
               </section>
             )}
 
-            {/* Sources & References */}
-            {(externalSources.length > 0 || textCitations.length > 0) && (
+            {/* Sources, Evidence & Citations */}
+            {(evidenceSources.length > 0 || externalSources.length > 0 || textCitations.length > 0) && (
               <section>
                 <h2 className="mb-5 font-heading text-h3 font-medium text-ink">
-                  References & Further Reading
+                  Historical Sources & Citations
                 </h2>
                 <div className="space-y-3">
+                  {evidenceSources.map((src) => (
+                    <div
+                      key={src.id}
+                      className="rounded-card border border-bronze/20 bg-charcoal-100/50 p-4"
+                    >
+                      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                        <span className="chip chip-bronze capitalize text-[11px]">
+                          {src.evidence_type}
+                        </span>
+                        {src.url && (
+                          <a
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-body text-xs text-bronze hover:text-bronze-light"
+                          >
+                            Source Link <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
+                      {src.source_title && (
+                        <h3 className="font-heading text-base font-medium text-ink">
+                          {src.source_title}
+                        </h3>
+                      )}
+                      {(src.author_or_institution || src.publication_info) && (
+                        <p className="mt-0.5 font-body text-xs text-ink-muted">
+                          {[src.author_or_institution, src.publication_info].filter(Boolean).join(' — ')}
+                        </p>
+                      )}
+                      {src.description && (
+                        <p className="mt-2 font-body text-sm text-ink-secondary">{src.description}</p>
+                      )}
+                    </div>
+                  ))}
                   {externalSources.map((src) => (
                     <a
                       key={src.url}

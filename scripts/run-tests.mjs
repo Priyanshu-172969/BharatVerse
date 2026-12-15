@@ -6,8 +6,14 @@ import path from 'node:path';
 const outDir = path.resolve('.test-dist');
 fs.rmSync(outDir, { recursive: true, force: true });
 
+const testFiles = fs
+  .readdirSync(path.resolve('tests'))
+  .filter((f) => f.endsWith('.test.ts'))
+  .sort()
+  .map((f) => path.join('tests', f));
+
 await build({
-  entryPoints: ['tests/dates.test.ts', 'tests/timelineEngine.test.ts'],
+  entryPoints: testFiles,
   outdir: outDir,
   bundle: true,
   platform: 'node',

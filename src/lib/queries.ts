@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase, isSupabaseConfigured, supabaseConfigError } from './supabase';
-import { formatDateRange, parsePeriodRange } from './dates';
+import {
+  buildTimelineItems,
+  fetchAllPaginatedPersonalities,
+  orderByIdList,
+} from './queryHelpers';
 import type {
   ArchiveStats,
   CollectionRow,
@@ -9,11 +13,15 @@ import type {
   EraRow,
   EventRow,
   EvidenceSourceRow,
+  PersonalityDynastyRow,
+  PersonalityRelationshipRow,
   PersonalityRow,
   PersonalitySummaryRow,
   PlaceRow,
   TimelineItem,
 } from '../types/database';
+
+export { buildTimelineItems, fetchAllPaginatedPersonalities, orderByIdList };
 
 export interface QueryState<T> {
   data: T | null;
@@ -79,7 +87,7 @@ const EVENT_SUMMARY_COLS =
   'id,slug,title,year,end_year,date_precision,date_display,is_approximate,category,event_type,civilization_id,era_id,dynasty_id,confidence,summary,reading_time_min,location,image_url,featured,status';
 
 const PERSONALITY_SUMMARY_COLS =
-  'id,slug,name,alternate_names,title,role,era,legacy,short_description,famous_for,historical_period,dynasty,occupation,categories,birth_year,death_year,birth_text,death_text,active_start_year,active_end_year,verified,featured,image_url,thumbnail_url';
+  'id,slug,name,alternate_names,title,role,era,era_id,primary_dynasty_id,region,is_historical,legacy,short_description,famous_for,historical_period,dynasty,occupation,categories,birth_year,death_year,birth_text,death_text,active_start_year,active_end_year,verified,featured,image_url,thumbnail_url';
 
 // ─── Eras ─────────────────────────────────────────────────────────────────────
 
@@ -107,6 +115,23 @@ export function useEra(slugOrId: string | undefined) {
   }, [slugOrId]);
 }
 
+export function useEraPersonalities(eraId: string | undefined, limit = 18) {
+  return useSupabaseQuery<PersonalitySummaryRow[]>(async () => {
+    if (!eraId) return { data: [], error: null };
+    const { data, error } = await supabase
+      .from('personalities')
+      .select(PERSONALITY_SUMMARY_COLS)
+      .eq('era_id', eraId)
+      .eq('is_historical', true)
+      .order('featured', { ascending: false, nullsFirst: false })
+      .order('birth_year', { ascending: true, nullsFirst: false })
+      .order('name', { ascending: true })
+      .limit(limit);
+    if (error) return { data: null, error: error.message };
+    return { data: (data as PersonalitySummaryRow[]) ?? [], error: null };
+  }, [eraId, limit]);
+}
+
 // ─── Events ───────────────────────────────────────────────────────────────────
 
 export function useEvents(options?: { featured?: boolean; category?: string; eraId?: string; civilizationId?: string }) {
@@ -119,7 +144,7 @@ export function useEvents(options?: { featured?: boolean; category?: string; era
     let query = supabase
       .from('events')
       .select(EVENT_SUMMARY_COLS)
-      .order('year', { ascending: true });
+      .order('year', { ascending: true, nullsFirst: false });
     if (featured) query = query.eq('featured', true);
     if (category) query = query.eq('category', category);
     if (eraId) query = query.eq('era_id', eraId);
@@ -172,6 +197,11 @@ export function useEventRelations(eventId: string | undefined) {
       supabase.from('event_places').select('place_id').eq('event_id', eventId),
     ]);
 
+    const joinError = epRes.error ?? edRes.error ?? eplRes.error;
+    if (joinError) {
+      return { data: null, error: joinError.message };
+    }
+
     const pIds = ((epRes.data as { personality_id: string }[] | null) ?? []).map((r) => r.personality_id);
     const dIds = ((edRes.data as { dynasty_id: string }[] | null) ?? []).map((r) => r.dynasty_id);
     const plIds = ((eplRes.data as { place_id: string }[] | null) ?? []).map((r) => r.place_id);
@@ -188,13 +218,18 @@ export function useEventRelations(eventId: string | undefined) {
         : Promise.resolve({ data: [], error: null }),
     ]);
 
+    const entityErr = pData.error ?? dData.error ?? plData.error;
+    if (entityErr) {
+      return { data: null, error: entityErr.message };
+    }
+
     return {
       data: {
         personalities: (pData.data as PersonalitySummaryRow[]) ?? [],
         dynasties: (dData.data as DynastyRow[]) ?? [],
         places: (plData.data as PlaceRow[]) ?? [],
       },
-      error: pData.error?.message ?? dData.error?.message ?? plData.error?.message ?? null,
+      error: null,
     };
   }, [eventId]);
 }
@@ -256,42 +291,72 @@ export function useDynastyRelations(dynasty: DynastyRow | null) {
   }>(async () => {
     if (!dynasty) return { data: { events: [], personalities: [], places: [] }, error: null };
 
-    const [evJoin, plJoin, directEvents, directPeople] = await Promise.all([
+    const strippedDynName = dynasty.name.replace(/ Dynasty| Empire| Kingdom/i, '').replace(/[%_\\,()]/g, ' ').trim();
+
+    const [evJoin, plJoin, pdJoin, directEvents, directPeople] = await Promise.all([
       supabase.from('event_dynasties').select('event_id').eq('dynasty_id', dynasty.id),
       supabase.from('dynasty_places').select('place_id').eq('dynasty_id', dynasty.id),
-      supabase.from('events').select(EVENT_SUMMARY_COLS).eq('dynasty_id', dynasty.id).order('year', { ascending: true }),
+      supabase.from('personality_dynasties').select('personality_id').eq('dynasty_id', dynasty.id),
+      supabase.from('events').select(EVENT_SUMMARY_COLS).eq('dynasty_id', dynasty.id).order('year', { ascending: true, nullsFirst: false }),
       supabase
         .from('personalities')
         .select(PERSONALITY_SUMMARY_COLS)
-        .or(`primary_dynasty_id.eq.${dynasty.id},dynasty.ilike.%${dynasty.name.replace(/ Dynasty| Empire| Kingdom/i, '')}%`)
+        .eq('is_historical', true)
+        .or(`primary_dynasty_id.eq.${dynasty.id}${strippedDynName ? `,dynasty.ilike.%${strippedDynName}%` : ''}`)
         .order('birth_year', { ascending: true, nullsFirst: false })
-        .limit(24),
+        .limit(100),
     ]);
+
+    const firstJoinErr =
+      evJoin.error ?? plJoin.error ?? pdJoin.error ?? directEvents.error ?? directPeople.error;
+    if (firstJoinErr) {
+      return { data: null, error: firstJoinErr.message };
+    }
 
     const joinEventIds = ((evJoin.data as { event_id: string }[] | null) ?? []).map((r) => r.event_id);
     const plIds = ((plJoin.data as { place_id: string }[] | null) ?? []).map((r) => r.place_id);
+    const pdIds = ((pdJoin.data as { personality_id: string }[] | null) ?? []).map((r) => r.personality_id);
 
-    const [extraEventsRes, placesRes] = await Promise.all([
+    const [extraEventsRes, joinPeopleRes, placesRes] = await Promise.all([
       joinEventIds.length > 0
-        ? supabase.from('events').select(EVENT_SUMMARY_COLS).in('id', joinEventIds).order('year', { ascending: true })
+        ? supabase.from('events').select(EVENT_SUMMARY_COLS).in('id', joinEventIds).order('year', { ascending: true, nullsFirst: false })
+        : Promise.resolve({ data: [], error: null }),
+      pdIds.length > 0
+        ? supabase
+            .from('personalities')
+            .select(PERSONALITY_SUMMARY_COLS)
+            .in('id', pdIds)
+            .order('birth_year', { ascending: true, nullsFirst: false })
         : Promise.resolve({ data: [], error: null }),
       plIds.length > 0
         ? supabase.from('places').select('*').in('id', plIds)
         : Promise.resolve({ data: [], error: null }),
     ]);
 
+    const secondErr = extraEventsRes.error ?? joinPeopleRes.error ?? placesRes.error;
+    if (secondErr) {
+      return { data: null, error: secondErr.message };
+    }
+
     const mergedEventsMap = new Map<string, EventRow>();
     for (const ev of [...((directEvents.data as EventRow[]) ?? []), ...((extraEventsRes.data as EventRow[]) ?? [])]) {
       mergedEventsMap.set(ev.id, ev);
     }
 
+    const mergedPeopleMap = new Map<string, PersonalitySummaryRow>();
+    for (const p of [...((joinPeopleRes.data as PersonalitySummaryRow[]) ?? []), ...((directPeople.data as PersonalitySummaryRow[]) ?? [])]) {
+      mergedPeopleMap.set(p.id, p);
+    }
+
     return {
       data: {
-        events: [...mergedEventsMap.values()].sort((a, b) => a.year - b.year),
-        personalities: (directPeople.data as PersonalitySummaryRow[]) ?? [],
+        events: [...mergedEventsMap.values()].sort((a, b) => (a.year ?? 99999) - (b.year ?? 99999)),
+        personalities: [...mergedPeopleMap.values()].sort(
+          (a, b) => (a.birth_year ?? a.active_start_year ?? 99999) - (b.birth_year ?? b.active_start_year ?? 99999),
+        ),
         places: (placesRes.data as PlaceRow[]) ?? [],
       },
-      error: directEvents.error?.message ?? directPeople.error?.message ?? null,
+      error: null,
     };
   }, [dynasty?.id]);
 }
@@ -303,6 +368,7 @@ export interface PersonalitiesDirectoryParams {
   pageSize: number;
   search?: string;
   period?: string;
+  eraId?: string;
   category?: string;
   dynasty?: string;
   sort?: 'featured' | 'name_asc' | 'chronological';
@@ -314,7 +380,7 @@ export interface PaginatedPersonalities {
 }
 
 export function usePersonalitiesDirectory(params: PersonalitiesDirectoryParams) {
-  const { page, pageSize, search, period, category, dynasty, sort = 'featured' } = params;
+  const { page, pageSize, search, period, eraId, category, dynasty, sort = 'featured' } = params;
 
   return useSupabaseQuery<PaginatedPersonalities>(async () => {
     const from = page * pageSize;
@@ -323,15 +389,20 @@ export function usePersonalitiesDirectory(params: PersonalitiesDirectoryParams) 
     let query = supabase
       .from('personalities')
       .select(PERSONALITY_SUMMARY_COLS, { count: 'exact' })
-      .or('short_description.not.is.null,legacy.not.is.null,famous_for.not.is.null,role.not.is.null');
+      .eq('is_historical', true);
 
     if (search && search.trim().length > 0) {
       const q = search.replace(/[%_\\,()]/g, ' ').trim();
       if (q.length > 0) {
+        const aliasLiteral = `"${q.replace(/"/g, '')}"`;
         query = query.or(
-          `name.ilike.%${q}%,short_description.ilike.%${q}%,famous_for.ilike.%${q}%,role.ilike.%${q}%,dynasty.ilike.%${q}%`,
+          `name.ilike.%${q}%,short_description.ilike.%${q}%,famous_for.ilike.%${q}%,role.ilike.%${q}%,dynasty.ilike.%${q}%,search_aliases.cs.{${aliasLiteral}},alternate_names.cs.{${aliasLiteral}}`,
         );
       }
+    }
+
+    if (eraId && eraId !== 'all') {
+      query = query.eq('era_id', eraId);
     }
 
     if (period && period !== 'all') {
@@ -385,15 +456,33 @@ export function useFeaturedPersonalities(limit = 8) {
   }, [limit]);
 }
 
+export interface PersonalityProfileData {
+  personality: PersonalityRow | null;
+  redirectedSlug?: string | null;
+  relatedEvents: EventRow[];
+  connectedPeople: PersonalitySummaryRow[];
+  linkedDynasties: Array<DynastyRow & { relationRole?: string | null }>;
+  structuredRelationships: Array<{
+    relationshipType: PersonalityRelationshipRow['relationship_type'];
+    notes: string | null;
+    direction: 'outgoing' | 'incoming';
+    person: PersonalitySummaryRow;
+  }>;
+  evidenceSources: EvidenceSourceRow[];
+}
+
 export function usePersonality(slugOrId: string | undefined) {
-  return useSupabaseQuery<{
-    personality: PersonalityRow | null;
-    redirectedSlug?: string | null;
-    relatedEvents: EventRow[];
-    connectedPeople: PersonalitySummaryRow[];
-  }>(async () => {
+  return useSupabaseQuery<PersonalityProfileData>(async () => {
+    const empty: PersonalityProfileData = {
+      personality: null,
+      relatedEvents: [],
+      connectedPeople: [],
+      linkedDynasties: [],
+      structuredRelationships: [],
+      evidenceSources: [],
+    };
     if (!slugOrId) {
-      return { data: { personality: null, relatedEvents: [], connectedPeople: [] }, error: null };
+      return { data: empty, error: null };
     }
 
     // Check direct slug or id match
@@ -408,11 +497,13 @@ export function usePersonality(slugOrId: string | undefined) {
     // If not found directly, check personality_redirect_map for reconciled old IDs
     let redirectedSlug: string | null = null;
     if (!person) {
-      const { data: redir } = await supabase
+      const { data: redir, error: redirError } = await supabase
         .from('personality_redirect_map')
         .select('canonical_id')
         .eq('old_id', slugOrId)
         .maybeSingle();
+
+      if (redirError) return { data: null, error: redirError.message };
 
       const canonicalId = (redir as { canonical_id: string } | null)?.canonical_id;
       if (canonicalId && canonicalId !== slugOrId) {
@@ -425,21 +516,48 @@ export function usePersonality(slugOrId: string | undefined) {
 
     if (error) return { data: null, error: error.message };
     if (!person) {
-      return { data: { personality: null, relatedEvents: [], connectedPeople: [] }, error: null };
+      return { data: empty, error: null };
     }
 
     const typedPerson = person as PersonalityRow;
 
-    // Fetch related events via join table + related_events array
-    const { data: epLinks } = await supabase
-      .from('event_personalities')
-      .select('event_id')
-      .eq('personality_id', typedPerson.id);
+    const [epLinksRes, pdLinksRes, relLinksRes, evidRes] = await Promise.all([
+      supabase.from('event_personalities').select('event_id').eq('personality_id', typedPerson.id),
+      supabase.from('personality_dynasties').select('personality_id,dynasty_id,role').eq('personality_id', typedPerson.id),
+      supabase
+        .from('personality_relationships')
+        .select('source_id,target_id,relationship_type,notes')
+        .or(`source_id.eq.${typedPerson.id},target_id.eq.${typedPerson.id}`),
+      supabase
+        .from('evidence_sources')
+        .select('id,event_id,entity_type,entity_id,evidence_type,description,source_title,author_or_institution,publication_info,url,section_reference,editorial_note,confidence')
+        .or(`personality_id.eq.${typedPerson.id},and(entity_type.eq.personality,entity_id.eq.${typedPerson.id})`)
+        .order('created_at', { ascending: true }),
+    ]);
+
+    const relJoinError = epLinksRes.error ?? pdLinksRes.error ?? relLinksRes.error ?? evidRes.error;
+    if (relJoinError) {
+      return { data: null, error: relJoinError.message };
+    }
 
     const eventIds = new Set<string>([
-      ...(((epLinks as { event_id: string }[] | null) ?? []).map((r) => r.event_id)),
+      ...(((epLinksRes.data as { event_id: string }[] | null) ?? []).map((r) => r.event_id)),
       ...(typedPerson.related_events ?? []),
     ]);
+
+    const pdLinks = (pdLinksRes.data as PersonalityDynastyRow[] | null) ?? [];
+    const dynastyRoleMap = new Map<string, string | null>(pdLinks.map((d) => [d.dynasty_id, d.role]));
+    if (typedPerson.primary_dynasty_id && !dynastyRoleMap.has(typedPerson.primary_dynasty_id)) {
+      dynastyRoleMap.set(typedPerson.primary_dynasty_id, 'ruler');
+    }
+    const dynastyIds = [...dynastyRoleMap.keys()];
+
+    const rawRelLinks = (relLinksRes.data as PersonalityRelationshipRow[] | null) ?? [];
+    const structuredPersonIds = new Set<string>();
+    for (const r of rawRelLinks) {
+      if (r.source_id !== typedPerson.id) structuredPersonIds.add(r.source_id);
+      if (r.target_id !== typedPerson.id) structuredPersonIds.add(r.target_id);
+    }
 
     const relatedNames = new Set<string>([
       ...(typedPerson.related_people ?? []),
@@ -449,25 +567,71 @@ export function usePersonality(slugOrId: string | undefined) {
       ...(typedPerson.predecessor ? [typedPerson.predecessor] : []),
       ...(typedPerson.successor ? [typedPerson.successor] : []),
     ]);
+    relatedNames.delete(typedPerson.name);
 
-    const [eventsRes, peopleRes] = await Promise.all([
+    const [eventsRes, dynastiesRes, relPeopleByIdRes, relPeopleByNameRes] = await Promise.all([
       eventIds.size > 0
-        ? supabase.from('events').select(EVENT_SUMMARY_COLS).in('id', [...eventIds]).order('year', { ascending: true })
+        ? supabase.from('events').select(EVENT_SUMMARY_COLS).in('id', [...eventIds]).order('year', { ascending: true, nullsFirst: false })
+        : Promise.resolve({ data: [], error: null }),
+      dynastyIds.length > 0
+        ? supabase.from('dynasties').select('id,slug,name,period,start_year,end_year,date_precision,is_approximate,founder,capital,region,overview,notable_rulers,civilization_id,era_id,image_url,featured,status').in('id', dynastyIds)
+        : Promise.resolve({ data: [], error: null }),
+      structuredPersonIds.size > 0
+        ? supabase.from('personalities').select(PERSONALITY_SUMMARY_COLS).in('id', [...structuredPersonIds])
         : Promise.resolve({ data: [], error: null }),
       relatedNames.size > 0
         ? supabase
             .from('personalities')
             .select(PERSONALITY_SUMMARY_COLS)
-            .in('name', [...relatedNames].slice(0, 15))
+            .in('name', [...relatedNames].slice(0, 20))
         : Promise.resolve({ data: [], error: null }),
     ]);
+
+    const entityFetchError =
+      eventsRes.error ?? dynastiesRes.error ?? relPeopleByIdRes.error ?? relPeopleByNameRes.error;
+    if (entityFetchError) {
+      return { data: null, error: entityFetchError.message };
+    }
+
+    const byPersonId = new Map<string, PersonalitySummaryRow>();
+    for (const p of [
+      ...((relPeopleByIdRes.data as PersonalitySummaryRow[]) ?? []),
+      ...((relPeopleByNameRes.data as PersonalitySummaryRow[]) ?? []),
+    ]) {
+      if (p.id !== typedPerson.id) {
+        byPersonId.set(p.id, p);
+      }
+    }
+
+    const structuredRelationships: PersonalityProfileData['structuredRelationships'] = [];
+    for (const rel of rawRelLinks) {
+      const outgoing = rel.source_id === typedPerson.id;
+      const peerId = outgoing ? rel.target_id : rel.source_id;
+      const peer = byPersonId.get(peerId);
+      if (peer) {
+        structuredRelationships.push({
+          relationshipType: rel.relationship_type,
+          notes: rel.notes,
+          direction: outgoing ? 'outgoing' : 'incoming',
+          person: peer,
+        });
+      }
+    }
+
+    const linkedDynasties = ((dynastiesRes.data as DynastyRow[]) ?? []).map((d) => ({
+      ...d,
+      relationRole: dynastyRoleMap.get(d.id) ?? null,
+    }));
 
     return {
       data: {
         personality: typedPerson,
         redirectedSlug,
         relatedEvents: (eventsRes.data as EventRow[]) ?? [],
-        connectedPeople: (peopleRes.data as PersonalitySummaryRow[]) ?? [],
+        connectedPeople: [...byPersonId.values()],
+        linkedDynasties,
+        structuredRelationships,
+        evidenceSources: (evidRes.data as EvidenceSourceRow[]) ?? [],
       },
       error: null,
     };
@@ -508,9 +672,18 @@ export function useCollections() {
   }, []);
 }
 
+export interface CollectionDetailData {
+  collection: CollectionRow | null;
+  events: EventRow[];
+  personalities: PersonalitySummaryRow[];
+  dynasties: DynastyRow[];
+}
+
 export function useCollection(slugOrId: string | undefined) {
-  return useSupabaseQuery<{ collection: CollectionRow | null; events: EventRow[] }>(async () => {
-    if (!slugOrId) return { data: { collection: null, events: [] }, error: null };
+  return useSupabaseQuery<CollectionDetailData>(async () => {
+    const empty: CollectionDetailData = { collection: null, events: [], personalities: [], dynasties: [] };
+    if (!slugOrId) return { data: empty, error: null };
+
     const { data: col, error } = await supabase
       .from('collections')
       .select('*')
@@ -518,20 +691,36 @@ export function useCollection(slugOrId: string | undefined) {
       .maybeSingle();
     if (error) return { data: null, error: error.message };
     const typedCol = col as CollectionRow | null;
-    if (!typedCol) return { data: { collection: null, events: [] }, error: null };
+    if (!typedCol) return { data: empty, error: null };
 
-    const ids = typedCol.event_ids ?? [];
-    if (ids.length === 0) return { data: { collection: typedCol, events: [] }, error: null };
+    const evIds = typedCol.event_ids ?? [];
+    const persIds = typedCol.personality_ids ?? [];
+    const dynIds = typedCol.dynasty_ids ?? [];
 
-    const { data: evData, error: evErr } = await supabase
-      .from('events')
-      .select(EVENT_SUMMARY_COLS)
-      .in('id', ids);
-    if (evErr) return { data: null, error: evErr.message };
+    const [evRes, persRes, dynRes] = await Promise.all([
+      evIds.length > 0
+        ? supabase.from('events').select(EVENT_SUMMARY_COLS).in('id', evIds)
+        : Promise.resolve({ data: [], error: null }),
+      persIds.length > 0
+        ? supabase.from('personalities').select(PERSONALITY_SUMMARY_COLS).in('id', persIds)
+        : Promise.resolve({ data: [], error: null }),
+      dynIds.length > 0
+        ? supabase.from('dynasties').select('id,slug,name,period,start_year,end_year,date_precision,is_approximate,founder,capital,region,overview,notable_rulers,civilization_id,era_id,image_url,featured,status').in('id', dynIds)
+        : Promise.resolve({ data: [], error: null }),
+    ]);
 
-    const byId = new Map<string, EventRow>(((evData as EventRow[]) ?? []).map((e) => [e.id, e]));
-    const ordered = ids.map((id) => byId.get(id)).filter((e): e is EventRow => e !== undefined);
-    return { data: { collection: typedCol, events: ordered }, error: null };
+    const entityErr = evRes.error ?? persRes.error ?? dynRes.error;
+    if (entityErr) return { data: null, error: entityErr.message };
+
+    return {
+      data: {
+        collection: typedCol,
+        events: orderByIdList(evIds, (evRes.data as EventRow[]) ?? []),
+        personalities: orderByIdList(persIds, (persRes.data as PersonalitySummaryRow[]) ?? []),
+        dynasties: orderByIdList(dynIds, (dynRes.data as DynastyRow[]) ?? []),
+      },
+      error: null,
+    };
   }, [slugOrId]);
 }
 
@@ -544,15 +733,19 @@ export function useTimelineEntities() {
     dynasties: DynastyRow[];
     civilizations: CivilizationRow[];
   }>(async () => {
-    const [eventsRes, peopleRes, dynastiesRes, erasRes, civsRes] = await Promise.all([
-      supabase.from('events').select(EVENT_SUMMARY_COLS).order('year', { ascending: true }),
-      supabase
-        .from('personalities')
-        .select(PERSONALITY_SUMMARY_COLS)
-        .or('birth_year.not.is.null,active_start_year.not.is.null')
-        .not('short_description', 'is', null)
-        .order('birth_year', { ascending: true, nullsFirst: false })
-        .limit(200),
+    const [eventsRes, peoplePaginated, dynastiesRes, erasRes, civsRes] = await Promise.all([
+      supabase.from('events').select(EVENT_SUMMARY_COLS).order('year', { ascending: true, nullsFirst: false }),
+      fetchAllPaginatedPersonalities(async (from, to) => {
+        const res = await supabase
+          .from('personalities')
+          .select(PERSONALITY_SUMMARY_COLS)
+          .eq('is_historical', true)
+          .or('birth_year.not.is.null,active_start_year.not.is.null')
+          .order('birth_year', { ascending: true, nullsFirst: false })
+          .order('id', { ascending: true })
+          .range(from, to);
+        return { data: res.data as PersonalitySummaryRow[] | null, error: res.error };
+      }),
       supabase
         .from('dynasties')
         .select('id,slug,name,period,start_year,end_year,is_approximate,founder,capital,region,civilization_id,era_id,featured,status')
@@ -562,93 +755,21 @@ export function useTimelineEntities() {
     ]);
 
     const firstErr =
-      eventsRes.error ?? peopleRes.error ?? dynastiesRes.error ?? erasRes.error ?? civsRes.error;
-    if (firstErr) return { data: null, error: firstErr.message };
+      eventsRes.error?.message ??
+      peoplePaginated.error ??
+      dynastiesRes.error?.message ??
+      erasRes.error?.message ??
+      civsRes.error?.message ??
+      null;
+    if (firstErr) return { data: null, error: firstErr };
 
     const events = (eventsRes.data as EventRow[]) ?? [];
-    const people = (peopleRes.data as PersonalitySummaryRow[]) ?? [];
+    const people = peoplePaginated.data ?? [];
     const dynasties = (dynastiesRes.data as DynastyRow[]) ?? [];
     const eras = (erasRes.data as EraRow[]) ?? [];
     const civilizations = (civsRes.data as CivilizationRow[]) ?? [];
 
-    const items: TimelineItem[] = [];
-
-    for (const ev of events) {
-      if (!ev.year || ev.year === 0) continue;
-      items.push({
-        id: `event:${ev.id}`,
-        entityId: ev.id,
-        slug: ev.slug ?? ev.id,
-        kind: 'event',
-        title: ev.title,
-        subtitle: ev.location ?? ev.category,
-        summary: ev.summary,
-        startYear: ev.year,
-        endYear: ev.end_year,
-        isApproximate: ev.is_approximate ?? false,
-        dateLabel: formatDateRange(ev.year, ev.end_year, {
-          approximate: ev.is_approximate ?? false,
-          displayOverride: ev.date_display,
-        }),
-        category: ev.category,
-        eraId: ev.era_id,
-        civilizationId: ev.civilization_id,
-        dynastyId: ev.dynasty_id,
-        confidence: ev.confidence,
-        route: `/events/${ev.slug ?? ev.id}`,
-      });
-    }
-
-    for (const p of people) {
-      const start = p.birth_year ?? p.active_start_year;
-      if (!start || start === 0) continue;
-      const end = p.death_year ?? p.active_end_year ?? null;
-      items.push({
-        id: `personality:${p.id}`,
-        entityId: p.id,
-        slug: p.slug ?? p.id,
-        kind: 'personality',
-        title: p.name,
-        subtitle: p.title ?? p.role ?? p.historical_period ?? 'Historical Figure',
-        summary: p.short_description ?? p.famous_for ?? p.legacy ?? '',
-        startYear: start,
-        endYear: end,
-        activeStartYear: p.active_start_year,
-        activeEndYear: p.active_end_year,
-        isApproximate: true,
-        dateLabel: formatDateRange(start, end, { approximate: true }),
-        category: (p.categories?.[0] ?? 'personality').toLowerCase(),
-        eraId: null,
-        civilizationId: null,
-        dynastyId: null,
-        route: `/people/${p.slug ?? p.id}`,
-      });
-    }
-
-    for (const d of dynasties) {
-      const parsed = d.start_year ? { startYear: d.start_year, endYear: d.end_year, approximate: d.is_approximate ?? false } : parsePeriodRange(d.period);
-      if (!parsed.startYear || parsed.startYear === 0) continue;
-      items.push({
-        id: `dynasty:${d.id}`,
-        entityId: d.id,
-        slug: d.slug ?? d.id,
-        kind: 'dynasty',
-        title: d.name,
-        subtitle: d.founder ? `Founder: ${d.founder}` : d.region ?? 'Ruling Dynasty',
-        summary: [d.capital ? `Capital: ${d.capital}` : null, d.region].filter(Boolean).join(' · ') || d.period,
-        startYear: parsed.startYear,
-        endYear: parsed.endYear,
-        isApproximate: parsed.approximate,
-        dateLabel: d.period,
-        category: 'dynasty',
-        eraId: d.era_id,
-        civilizationId: d.civilization_id,
-        dynastyId: d.id,
-        route: `/dynasties/${d.slug ?? d.id}`,
-      });
-    }
-
-    items.sort((a, b) => a.startYear - b.startYear);
+    const items = buildTimelineItems({ events, people, dynasties });
 
     return {
       data: { items, eras, dynasties, civilizations },
@@ -663,7 +784,7 @@ export function useStats() {
   return useSupabaseQuery<ArchiveStats>(async () => {
     const [eventsRes, persRes, dynRes, civRes, placesRes, erasRes] = await Promise.all([
       supabase.from('events').select('id', { count: 'exact', head: true }),
-      supabase.from('personalities').select('id', { count: 'exact', head: true }),
+      supabase.from('personalities').select('id', { count: 'exact', head: true }).eq('is_historical', true),
       supabase.from('dynasties').select('id', { count: 'exact', head: true }),
       supabase.from('civilizations').select('id', { count: 'exact', head: true }),
       supabase.from('places').select('id', { count: 'exact', head: true }),

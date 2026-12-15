@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Calendar, Crown, Layers, MapPin } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Crown, Layers, MapPin, User } from 'lucide-react';
 import {
   useCivilizations,
   useDynasties,
   useEra,
+  useEraPersonalities,
   useEras,
   useEvents,
   usePlaces,
@@ -88,10 +89,12 @@ function ErasDirectoryView() {
 
 function EraDetailView({ slug }: { slug: string }) {
   const { data: era, loading, error, refetch } = useEra(slug);
-  const { data: civilizations } = useCivilizations();
-  const { data: dynasties } = useDynasties(era ? { eraId: era.id } : undefined);
-  const { data: events } = useEvents(era ? { eraId: era.id } : undefined);
-  const { data: places } = usePlaces(era ? { eraId: era.id } : undefined);
+  const { data: civilizations, error: civError } = useCivilizations();
+  const { data: dynasties, error: dynError } = useDynasties(era ? { eraId: era.id } : undefined);
+  const { data: events, error: eventsError } = useEvents(era ? { eraId: era.id } : undefined);
+  const { data: personalities, error: peopleError } = useEraPersonalities(era?.id);
+  const { data: places, error: placesError } = usePlaces(era ? { eraId: era.id } : undefined);
+  const subQueryError = civError ?? dynError ?? eventsError ?? peopleError ?? placesError ?? null;
 
   usePageMetadata(era?.name, era?.summary);
 
@@ -173,6 +176,14 @@ function EraDetailView({ slug }: { slug: string }) {
           </section>
         )}
 
+        {subQueryError && (
+          <QueryErrorState
+            title="Some era records could not be loaded"
+            message={subQueryError}
+            onRetry={refetch}
+          />
+        )}
+
         <section>
           <h2 className="mb-5 flex items-center gap-2 font-heading text-h3 font-medium text-ink">
             <Calendar className="h-5 w-5 text-bronze" />
@@ -228,6 +239,51 @@ function EraDetailView({ slug }: { slug: string }) {
                   </h3>
                   {d.capital && (
                     <p className="mt-1 font-body text-xs text-ink-muted">Capital: {d.capital}</p>
+                  )}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {personalities && personalities.length > 0 && (
+          <section>
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <h2 className="flex items-center gap-2 font-heading text-h3 font-medium text-ink">
+                <User className="h-5 w-5 text-bronze" />
+                Notable Historical Figures
+              </h2>
+              <Link
+                to="/people"
+                className="inline-flex items-center gap-1 font-body text-xs font-medium text-bronze hover:text-bronze-light"
+              >
+                Explore All Figures <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {personalities.map((p) => (
+                <Link
+                  key={p.id}
+                  to={`/people/${p.slug ?? p.id}`}
+                  className="card-editorial group p-5"
+                >
+                  <p className="font-numeric text-xs text-bronze">
+                    {p.birth_year || p.death_year
+                      ? formatDateRange(p.birth_year, p.death_year, { approximate: true })
+                      : p.historical_period ?? ''}
+                  </p>
+                  <h3 className="mt-1 font-heading text-xl font-medium text-ink group-hover:text-bronze-light">
+                    {p.name}
+                  </h3>
+                  {(p.title || p.role) && (
+                    <p className="mt-0.5 font-body text-xs text-ink-muted">
+                      {p.title ?? p.role}
+                    </p>
+                  )}
+                  {p.short_description && (
+                    <p className="mt-2 line-clamp-2 font-body text-xs text-ink-secondary">
+                      {p.short_description}
+                    </p>
                   )}
                 </Link>
               ))}

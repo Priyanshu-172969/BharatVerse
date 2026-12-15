@@ -65,7 +65,6 @@ const ENTITY_KIND_META: Record<
   event: { label: 'Events', color: '#D68A28', badge: 'Event' },
   personality: { label: 'Historical Figures', color: '#4C78A8', badge: 'Figure' },
   dynasty: { label: 'Dynasties & Kingdoms', color: '#B88746', badge: 'Dynasty' },
-  era: { label: 'Eras', color: '#4F7A52', badge: 'Era' },
 };
 
 function getEventMarkerShape(category: string): 'square' | 'diamond' | 'triangle' | 'hexagon' | 'circle' {
@@ -136,6 +135,7 @@ export function TimelinePage() {
   const [yearMinFilter, setYearMinFilter] = useState<string>('');
   const [yearMaxFilter, setYearMaxFilter] = useState<string>('');
   const [showFiltersMobile, setShowFiltersMobile] = useState(false);
+  const [listLimit, setListLimit] = useState(60);
 
   // Selection, hover & jump menus
   const [selectedItem, setSelectedItem] = useState<TimelineItem | null>(null);
@@ -524,11 +524,13 @@ export function TimelinePage() {
           className="w-full rounded-btn border border-white/10 bg-charcoal-100 px-3 py-2 font-body text-xs text-ink focus:border-bronze/50 focus:outline-none"
         >
           <option value="all">All Dynasties</option>
-          {dynasties.slice(0, 60).map((d) => (
-            <option key={d.id} value={d.id}>
-              {d.name}
-            </option>
-          ))}
+          {[...dynasties]
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name}
+              </option>
+            ))}
         </select>
       </div>
 
@@ -558,7 +560,7 @@ export function TimelinePage() {
 
       <div>
         <h3 className="mb-2 font-body text-xs font-semibold uppercase tracking-wider text-ink-secondary">
-          Event Themes
+          Themes & Disciplines
         </h3>
         <div className="space-y-1">
           {HISTORICAL_CATEGORIES.map((cat) => {
@@ -820,7 +822,11 @@ export function TimelinePage() {
               </div>
             ) : (
               <div className="mx-auto max-w-4xl space-y-3">
-                {filteredItems.map((item) => {
+                <p className="font-body text-xs text-ink-muted">
+                  Showing <span className="font-numeric text-ink">{Math.min(listLimit, filteredItems.length)}</span> of{' '}
+                  <span className="font-numeric text-ink">{filteredItems.length.toLocaleString()}</span> chronological records
+                </p>
+                {filteredItems.slice(0, listLimit).map((item) => {
                   const meta = ENTITY_KIND_META[item.kind];
                   return (
                     <Link
@@ -870,6 +876,16 @@ export function TimelinePage() {
                     </Link>
                   );
                 })}
+                {listLimit < filteredItems.length && (
+                  <div className="pt-3 text-center">
+                    <button
+                      onClick={() => setListLimit((prev) => prev + 60)}
+                      className="btn-secondary text-xs"
+                    >
+                      Load more records ({filteredItems.length - listLimit} remaining)
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>

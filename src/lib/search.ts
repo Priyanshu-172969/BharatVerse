@@ -1,5 +1,12 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import { formatDateRange, formatYear } from './dates';
+import {
+  dedupeSearchResults,
+  escapeIlike,
+  scoreMatch,
+  type SearchResultType,
+  type UnifiedSearchResult,
+} from './searchHelpers';
 import type {
   CivilizationRow,
   DynastyRow,
@@ -9,34 +16,7 @@ import type {
   PlaceRow,
 } from '../types/database';
 
-export type SearchResultType = 'event' | 'personality' | 'dynasty' | 'civilization' | 'era' | 'place';
-
-export interface UnifiedSearchResult {
-  id: string;
-  slug: string;
-  title: string;
-  subtitle: string;
-  dateLabel: string;
-  preview: string;
-  type: SearchResultType;
-  route: string;
-  score: number;
-}
-
-function escapeIlike(input: string): string {
-  return input.replace(/[%_\\,()]/g, ' ').trim();
-}
-
-function scoreMatch(title: string, queryLower: string, aliases: string[] = []): number {
-  const t = title.toLowerCase();
-  if (t === queryLower) return 100;
-  if (t.startsWith(queryLower)) return 85;
-  if (aliases.some((a) => a.toLowerCase() === queryLower)) return 80;
-  if (aliases.some((a) => a.toLowerCase().startsWith(queryLower))) return 70;
-  if (t.includes(queryLower)) return 60;
-  if (aliases.some((a) => a.toLowerCase().includes(queryLower))) return 50;
-  return 30;
-}
+export { dedupeSearchResults, escapeIlike, scoreMatch, type SearchResultType, type UnifiedSearchResult };
 
 export async function searchHistoricalArchive(
   rawQuery: string,
@@ -51,6 +31,7 @@ export async function searchHistoricalArchive(
 
   const qLower = sanitized.toLowerCase();
   const pattern = `%${sanitized}%`;
+  const aliasLiteral = `"${sanitized.replace(/"/g, '')}"`;
 
   try {
     const [eventsRes, persRes, dynRes, civRes, erasRes, placesRes] = await Promise.all([
@@ -61,9 +42,10 @@ export async function searchHistoricalArchive(
         .limit(8),
       supabase
         .from('personalities')
-        .select('id,slug,name,alternate_names,search_aliases,title,role,era,historical_period,short_description,legacy,famous_for,birth_year,death_year,birth_text,death_text')
-        .or(`name.ilike.${pattern},short_description.ilike.${pattern},legacy.ilike.${pattern},famous_for.ilike.${pattern},dynasty.ilike.${pattern}`)
-        .limit(10),
+        .select('id,slug,name,alternate_names,search_aliases,title,role,era,historical_period,short_description,legacy,famous_for,birth_year,death_year,birth_text,death_text,is_historical')
+        .eq('is_historical', true)
+        .or(`name.ilike.${pattern},short_description.ilike.${pattern},legacy.ilike.${pattern},famous_for.ilike.${pattern},dynasty.ilike.${pattern},search_aliases.cs.{${aliasLiteral}},alternate_names.cs.{${aliasLiteral}}`)
+        .limit(12),
       supabase
         .from('dynasties')
         .select('id,slug,name,period,founder,capital,region')
@@ -177,8 +159,7 @@ export async function searchHistoricalArchive(
       })),
     ];
 
-    mapped.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
-    return { results: mapped, error: null };
+    return { results: dedupeSearchResults(mapped), error: null };
   } catch (err) {
     return {
       results: [],

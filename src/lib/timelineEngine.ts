@@ -71,6 +71,44 @@ export function computeFocalZoomScrollLeft(params: {
   return Math.max(0, Math.min(maxScroll, nextAnchorPx - pointerOffsetX));
 }
 
+/**
+ * Map personality occupational categories / titles into the canonical historical
+ * theme domains used in HISTORICAL_CATEGORIES so cross-entity theme filtering
+ * works cohesively without silently dropping historical figures.
+ */
+export function mapPersonalityCategoryToDomain(
+  categories: string[] | null | undefined,
+  occupation?: string[] | null,
+  role?: string | null,
+): string {
+  const tokens = [
+    ...(categories ?? []),
+    ...(occupation ?? []),
+    ...(role ? [role] : []),
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  if (!tokens) return 'polity';
+  if (/(military|general|commander|admiral|warrior|battle|soldier)/.test(tokens)) return 'military';
+  if (/(architect|builder|temple|monument|engineering)/.test(tokens)) return 'architecture';
+  if (/(mathematic|astronom|physician|medicine|scientist|surgeon|engineer|botan|chemist|physic|science)/.test(tokens)) {
+    return 'science';
+  }
+  if (/(philosoph|saint|monk|bhakti|sufi|religi|reform)/.test(tokens)) return 'religion';
+  if (/(poet|writer|author|dramatist|literature|music|artist|painter|sculptor|dance|grammarian|histor)/.test(tokens)) {
+    return 'literature';
+  }
+  if (/(jurist|law|treatise|minist|administrator|diplomat)/.test(tokens)) return 'law';
+  if (/(merchant|trader|financier|econom|banker)/.test(tokens)) return 'economy';
+  if (/(maritime|navy|navigator|explorer)/.test(tokens)) return 'maritime';
+  if (/(archaeolog|epigraph)/.test(tokens)) return 'archaeology';
+  if (/(freedom_struggle|freedom_fighter|ruler|king|queen|emperor|sultan|sovereign|polity|princess|governor)/.test(tokens)) {
+    return 'polity';
+  }
+  return 'culture';
+}
+
 export function filterTimelineItems(
   items: TimelineItem[],
   filters: TimelineFilterOptions,
@@ -81,8 +119,19 @@ export function filterTimelineItems(
     if (filters.kinds.size > 0 && !filters.kinds.has(item.kind)) {
       return false;
     }
-    if (filters.categories.size > 0 && !filters.categories.has(item.category)) {
-      return false;
+    if (filters.categories.size > 0) {
+      // Dynasties are organizational polities across themes; show under 'polity' or if not strictly excluding dynasties unless non-polity filter chosen.
+      if (item.kind === 'dynasty') {
+        if (!filters.categories.has('polity') && !filters.categories.has('dynasty')) {
+          return false;
+        }
+      } else {
+        const matchesPrimary = filters.categories.has(item.category);
+        const matchesTag = (item.tags ?? []).some((tag) => filters.categories.has(tag.toLowerCase()));
+        if (!matchesPrimary && !matchesTag) {
+          return false;
+        }
+      }
     }
     if (filters.eraId !== 'all' && item.eraId !== filters.eraId) {
       return false;
@@ -98,7 +147,7 @@ export function filterTimelineItems(
       return false;
     }
     if (q.length > 0) {
-      const hay = `${item.title} ${item.subtitle} ${item.summary} ${item.dateLabel}`.toLowerCase();
+      const hay = `${item.title} ${item.subtitle} ${item.summary} ${item.dateLabel} ${(item.tags ?? []).join(' ')}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;

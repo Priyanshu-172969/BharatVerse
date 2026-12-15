@@ -14,15 +14,23 @@ function setMeta(selector: string, attribute: 'name' | 'property', key: string, 
   el.setAttribute('content', content);
 }
 
+export function buildCanonicalUrl(pathname: string, origin = 'https://bharatverse.org'): string {
+  const cleanPath = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  const normalized = cleanPath.length > 1 ? cleanPath.replace(/\/+$/, '') : '/';
+  return `${origin.replace(/\/+$/, '')}${normalized}`;
+}
+
 export function usePageMetadata(title?: string, description?: string) {
   useEffect(() => {
     const fullTitle = title ? `${title} | BharatVerse` : DEFAULT_TITLE;
     const desc = description?.trim() || DEFAULT_DESCRIPTION;
+    const canonicalUrl = buildCanonicalUrl(window.location.pathname, window.location.origin);
 
     document.title = fullTitle;
     setMeta('meta[name="description"]', 'name', 'description', desc);
     setMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle);
     setMeta('meta[property="og:description"]', 'property', 'og:description', desc);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', desc);
 
@@ -32,6 +40,6 @@ export function usePageMetadata(title?: string, description?: string) {
       canonical.rel = 'canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href = window.location.href;
+    canonical.href = canonicalUrl;
   }, [title, description]);
 }

@@ -8,8 +8,8 @@ interface BharatVerseLogoProps extends Omit<SVGProps<SVGSVGElement>, 'fill'> {
 }
 
 /**
- * BharatVerse brand emblem — a Flower of Life sacred geometry pattern
- * inscribed in a decorative ring, rendered in Indian Bronze.
+ * BharatVerse brand emblem — a geometric seven-circle radial seal
+ * inscribed in a concentric ring, rendered in Indian Bronze.
  * Two variants: horizontal lockup (nav) and emblem-only (favicon/watermark).
  */
 export function BharatVerseLogo({
@@ -26,7 +26,7 @@ export function BharatVerseLogo({
       {/* Outer decorative ring */}
       <circle cx={size / 2} cy={size / 2} r={size * 0.46} fill="none" stroke={bronze} strokeWidth={size * 0.012} opacity={0.85} />
       <circle cx={size / 2} cy={size / 2} r={size * 0.42} fill="none" stroke={bronze} strokeWidth={size * 0.004} opacity={0.5} />
-      {/* Flower of Life — 7 interlocking circles */}
+      {/* Geometric rosette seal — 7 interlocking circles */}
       <g fill="none" stroke={bronze} strokeWidth={size * 0.006} opacity={0.9}>
         <circle cx={size / 2} cy={size / 2} r={size * 0.14} />
         <circle cx={size / 2} cy={size * 0.36} r={size * 0.14} />
@@ -87,7 +87,7 @@ export function BharatVerseLogo({
         letterSpacing="0.22em"
         fill="#8E887E"
       >
-        EXPLORE THE TIMELESS CIVILIZATION OF BHARAT
+        DIGITAL ARCHIVE OF INDIAN HISTORY
       </text>
     </svg>
   );

@@ -21,7 +21,11 @@ import { QueryErrorState } from '../components/ui/QueryErrorState';
 export function DynastyDetailPage() {
   const { slug } = useParams();
   const { data: dynasty, loading, error, refetch } = useDynasty(slug);
-  const { data: relations } = useDynastyRelations(dynasty ?? null);
+  const {
+    data: relations,
+    error: relationsError,
+    refetch: refetchRelations,
+  } = useDynastyRelations(dynasty ?? null);
   const { data: eras } = useEras();
   const { isBookmarked, toggleBookmark } = useBookmarks();
   const { showToast } = useToast();
@@ -138,6 +142,13 @@ export function DynastyDetailPage() {
       <div className="container-content py-14">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="space-y-12 lg:col-span-8">
+            {relationsError && (
+              <QueryErrorState
+                title="Unable to load linked dynasty records"
+                message={relationsError}
+                onRetry={refetchRelations}
+              />
+            )}
             {/* Chronology of Events */}
             <section>
               <h2 className="mb-5 flex items-center gap-2 font-heading text-h3 font-medium text-ink">
