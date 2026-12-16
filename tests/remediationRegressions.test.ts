@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { writeMigrationImmutably } from '../scripts/generate-batch-migrations.mjs';
+import { buildBatchSql, writeMigrationImmutably } from '../scripts/generate-batch-migrations.mjs';
 import { buildImportRow, hasPinpointLocator } from '../scripts/import-personalities-core.mjs';
 import {
   buildSitemapEntries,
@@ -56,6 +56,7 @@ test('buildImportRow enforces draft default unless --publish AND editorial/evide
     name: 'Chandragupta Maurya',
     historical_period: 'Mauryan Period',
     era_id: 'era-mauryan',
+    source_catalog_id: 'src-thapar-early-india',
     short_description: 'Founder of the Mauryan Empire in northern India around 321 BCE.',
     famous_for: 'Unified much of the subcontinent and treaty with Seleucus I Nicator.',
     biography:
@@ -174,12 +175,17 @@ test('SEO canonical URL helper and sitemap builder strip query params and exclud
   );
 
   const approved = {
+    id: 'p2',
+    name: 'Ashoka Maurya',
+    era_id: 'era-mauryan',
+    source_catalog_id: 'src-thapar-early-india',
     status: 'published',
     is_historical: true,
     needs_review: false,
     identity_reviewed: true,
     evidence_reviewed: true,
     editorial_approved: true,
+    famous_for: 'Promulgated imperial rock and pillar edicts across South Asia.',
     short_description: 'Mauryan emperor who issued rock and pillar edicts across South Asia.',
     biography:
       'Ashoka Maurya reigned c. 268–232 BCE from Pataliputra, expanding imperial administration before espousing dhamma in Prakrit and Greek/Aramaic rock and pillar inscriptions.',
@@ -253,15 +259,87 @@ test('writeMigrationImmutably preserves identical migrations and refuses unsafe 
   }
 });
 
-test('hasPinpointLocator rejects generic strings and bare book titles lacking traceable locators', () => {
-  assert.equal(hasPinpointLocator('Romila Thapar, Early India.'), false);
-  assert.equal(hasPinpointLocator('See standard South Indian history books for overview.'), false);
-  assert.equal(hasPinpointLocator('Biographical and historical record of Chandragupta Maurya.'), false);
-  assert.equal(hasPinpointLocator('Romila Thapar, Early India (UC Press, 2002), Ch. 6.'), true);
-  assert.equal(hasPinpointLocator('Epigraphia Indica Vol. XVIII, Copper Plate No. 4.'), true);
+test('buildBatchSql enforces unified publication gates across all 9 publication cases in INSERT and ON CONFLICT SQL', () => {
+  const validBase = {
+    id: 'sql-test-1',
+    name: 'Test Historical Figure',
+    slug: 'test-historical-figure',
+    historical_period: 'Mauryan Period',
+    era_id: 'era-mauryan',
+    source_catalog_id: 'src-thapar-early-india',
+    short_description: 'Documented Mauryan administrator recorded in royal pillar inscriptions.',
+    famous_for: 'Oversaw provincial irrigation and rock edict dissemination.',
+    biography:
+      'Appointed to govern western provinces during the third century BCE, this administrator oversaw canal maintenance and supervised public inscribing of Mauryan edicts.',
+    citation_detail: 'Romila Thapar, Early India (UC Press, 2002), Ch. 6, pp. 180-184.',
+    confidence: 'verified',
+    is_historical: true,
+    identity_reviewed: true,
+    evidence_reviewed: true,
+    editorial_approved: true,
+    needs_review: false,
+    status: 'published',
+  };
+
+  function sqlFor(override) {
+    return buildBatchSql([{ ...validBase, ...override }], 'Test SQL Case', false);
+  }
+
+  // Case 1: Fully approved published record -> status='published', verified=TRUE, needs_review=FALSE
+  const sql1 = sqlFor({});
+  assert.match(sql1, /TRUE, TRUE, TRUE, TRUE, FALSE, NULL, 'published'\)/);
+  assert.match(sql1, /identity_reviewed = EXCLUDED\.identity_reviewed/);
+  assert.match(sql1, /evidence_reviewed = EXCLUDED\.evidence_reviewed/);
+  assert.match(sql1, /editorial_approved = EXCLUDED\.editorial_approved/);
+  assert.match(sql1, /status = EXCLUDED\.status/);
+
+  // Case 2: Published missing identity approval -> status='draft', verified=FALSE, needs_review=TRUE
+  assert.match(sqlFor({ identity_reviewed: false }), /FALSE, FALSE, TRUE, TRUE, TRUE, NULL, 'draft'\)/);
+
+  // Case 3: Published missing evidence approval -> status='draft', verified=FALSE, needs_review=TRUE
+  assert.match(sqlFor({ evidence_reviewed: false }), /FALSE, TRUE, FALSE, TRUE, TRUE, NULL, 'draft'\)/);
+
+  // Case 4: Published missing editorial approval -> status='draft', verified=FALSE, needs_review=TRUE
+  assert.match(sqlFor({ editorial_approved: false }), /FALSE, TRUE, TRUE, FALSE, TRUE, NULL, 'draft'\)/);
+
+  // Case 5: Published with needs_review=true -> status='draft', verified=FALSE, needs_review=TRUE
+  assert.match(sqlFor({ needs_review: true }), /FALSE, TRUE, TRUE, TRUE, TRUE, NULL, 'draft'\)/);
+
+  // Case 6: Published with inadequate locator -> status='draft', verified=FALSE, needs_review=TRUE
+  assert.match(sqlFor({ citation_detail: 'Romila Thapar, Early India.' }), /FALSE, TRUE, TRUE, TRUE, TRUE, NULL, 'draft'\)/);
+
+  // Case 7: Published with inadequate biography -> status='draft', verified=FALSE, needs_review=TRUE
+  assert.match(sqlFor({ biography: 'Short bio.' }), /FALSE, TRUE, TRUE, TRUE, TRUE, NULL, 'draft'\)/);
+
+  // Case 8: Explicit archived record -> preserves status='archived', verified=FALSE
+  assert.match(sqlFor({ status: 'archived', is_historical: false }), /FALSE, TRUE, TRUE, TRUE, FALSE, NULL, 'archived'\)/);
+
+  // Case 9: Ordinary draft record -> remains status='draft', verified=FALSE (even with reviews complete)
+  assert.match(sqlFor({ status: 'draft' }), /FALSE, TRUE, TRUE, TRUE, FALSE, NULL, 'draft'\)/);
 });
 
-test('public SEO assets and audit script satisfy remediation checks', () => {
+test('hasPinpointLocator rejects false positives and accepts valid locator systems across source types', () => {
+  // 7 required negative cases
+  assert.equal(hasPinpointLocator('Romila Thapar, Early India.'), false); // Bare book title
+  assert.equal(hasPinpointLocator('Discussed in a chapter on Mauryan provincial governance.'), false); // Word 'chapter' without number
+  assert.equal(hasPinpointLocator('Romila Thapar, Early India (Penguin Books, 2002).'), false); // Year without meaningful locator
+  assert.equal(hasPinpointLocator('National Archives of India government record file.'), false); // Generic archive without item identifier
+  assert.equal(hasPinpointLocator('Recorded in a copper plate inscription from the Deccan.'), false); // Unidentifiable inscription
+  assert.equal(hasPinpointLocator('Documented in Epigraphia Indica corpus reference.'), false); // Generic source description
+  assert.equal(hasPinpointLocator('Romila Thapar, Early India, p. TBD.'), false); // Malformed/placeholder locator
+  assert.equal(hasPinpointLocator('ASI Report, Vol. XX?, Inscription #TBD.'), false);
+  assert.equal(hasPinpointLocator('Madras Gazette, Ch. 0, pp. 0-0.'), false);
+
+  // 6 positive cases across books, inscriptions, manuscripts, archives, catalogues, primary texts
+  assert.equal(hasPinpointLocator('Romila Thapar, Early India (UC Press, 2002), Ch. 6, pp. 175-182.'), true);
+  assert.equal(hasPinpointLocator('Epigraphia Indica Vol. XVIII, Gwalior Prashasti of Bhoja.'), true);
+  assert.equal(hasPinpointLocator('Asiatic Society Manuscript MS. Or. 1423, Folio 12r.'), true);
+  assert.equal(hasPinpointLocator('National Archives of India, Home Political Series 18/1930, File No. 4.'), true);
+  assert.equal(hasPinpointLocator('Dictionary of National Biography (IHS Calcutta, Vol. II, p. 114).'), true);
+  assert.equal(hasPinpointLocator("Dignaga, Pramanasamuccaya, Ch. 1 (trans. Masaaki Hattori, 1968)."), true);
+});
+
+test('public SEO assets, audit SQL, and RLS verification scripts satisfy remediation checks', () => {
   assert.ok(fs.existsSync(path.resolve('public/og-image.png')), 'public/og-image.png must exist');
   const sitemapXml = fs.readFileSync(path.resolve('public/sitemap.xml'), 'utf8');
   assert.ok(sitemapXml.includes('<urlset'), 'public/sitemap.xml must be valid XML urlset');
@@ -269,6 +347,14 @@ test('public SEO assets and audit script satisfy remediation checks', () => {
 
   const auditSql = fs.readFileSync(path.resolve('supabase/audit_database.sql'), 'utf8');
   assert.ok(auditSql.includes('published_evidence_qualified_rows'));
-  assert.ok(auditSql.includes('missing_or_short_biographies'));
-  assert.ok(auditSql.includes('generic_or_insufficient_citations'));
+  assert.ok(auditSql.includes('published_failing_identity_approval'));
+  assert.ok(auditSql.includes('published_failing_evidence_approval'));
+  assert.ok(auditSql.includes('published_failing_editorial_approval'));
+  assert.ok(auditSql.includes('published_failing_locator'));
+  assert.ok(auditSql.includes('self_referential_relationships'));
+
+  const rlsSql = fs.readFileSync(path.resolve('supabase/verify_rls_and_reconciliation.sql'), 'utf8');
+  assert.ok(rlsSql.includes('SET LOCAL ROLE anon'));
+  assert.ok(rlsSql.includes('SET LOCAL ROLE authenticated'));
+  assert.ok(rlsSql.includes('safe_reconcile_personality'));
 });

@@ -110,15 +110,15 @@ Run [`supabase/audit_database.sql`](supabase/audit_database.sql) in the Supabase
 
 ### 4. Dataset Validation & Idempotent Import Pipeline
 
-All version-controlled historical personality batches live under `data/personalities/` (`3,271` distinct normalized canonical personalities after alias/identity reconciliation across `baseline-enrichment.json` and `batches/batch-01` through `batch-08`, with `3,258` `status: 'published'` rows — `3,254` passing strict automated locator and approval gate checks — backed by `42` works in `source-catalog.json`, `8` draft identity-review records, and `5` archived non-historical/off-scope records). See [`docs/ALIAS_IDENTITY_AUDIT.md`](docs/ALIAS_IDENTITY_AUDIT.md) for the full 46-pair alias collision audit.
+All version-controlled historical personality batches live under `data/personalities/` (`3,271` distinct normalized canonical personalities after alias/identity reconciliation across `baseline-enrichment.json` and `batches/batch-01` through `batch-08`, with **`3,195` published evidence-qualified** records, `71` drafts — `8` unresolved homonym review records and `63` baseline entries awaiting pinpoint chapter/page/archival locators — and `5` archived non-historical/off-scope records, backed by `42` works in `source-catalog.json`). See [`docs/ALIAS_IDENTITY_AUDIT.md`](docs/ALIAS_IDENTITY_AUDIT.md) for the full 46-pair alias collision audit.
 
 ```bash
-npm run validate:data                         # Run 23-metric structural & locator checks
+npm run validate:data                         # Run 23-metric structural, gate-consistency & locator checks
 npm run generate:sitemap                      # Generate repository-seeded build-time public/sitemap.xml (uses approved repo records only)
 node scripts/generate-batch-migrations.mjs    # Verify immutable migrations or emit new timestamped additive SQL (--emit-next)
 ```
 
-> **Note on `public/sitemap.xml`:** The sitemap is generated deterministically at build time (`prebuild`) from the repository's version-controlled JSON datasets and seeded SQL migrations—never by querying the live database at build time or bundling service credentials. Only historical records passing all approval gates (`status = published`, `is_historical = true`, `identity_reviewed`, `evidence_reviewed`, `editorial_approved`, `!needs_review`) are included.
+> **Note on `public/sitemap.xml`:** The sitemap is generated deterministically at build time (`prebuild`) from the repository's version-controlled JSON datasets and seeded SQL migrations—never by querying the live database at build time or bundling service credentials. Only historical records passing all shared publication gates (`status = published`, `is_historical = true`, `identity_reviewed`, `evidence_reviewed`, `editorial_approved`, `!needs_review`, sufficient biography, and locator citation) are included.
 
 To preview database diffs (`--dry-run`) or upsert batches idempotently using an administrative service key (server/local CLI only — defaults new imports to `draft`, requiring `--publish` plus editorial/evidence gates to publish):
 
@@ -127,10 +127,17 @@ SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/import-personalities
 SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/import-personalities.mjs --publish
 ```
 
-Additive remediation migrations:
+Additive remediation & verification files:
 - `20260705000301_reconcile_alias_and_fuzzy_identities.sql` — Safe identity merges, archival snapshots, and pending review entries
-- `20260705000302_enrich_biographies_and_pinpoint_citations.sql` — Full biographies, achievements, notable works, chronology text, and pinpoint citations
-- `20260705000303_repair_legacy_zero_year_events.sql` — Targeted chronology repair restoring unknown legacy zero-year events without touching valid `1 BCE` records
+- `20260705000302_enrich_biographies_and_pinpoint_citations.sql` — Full biographies, achievements, notable works, chronology text, and initial pinpoint citations
+- `20260705000303_repair_legacy_zero_year_events.sql` — Targeted chronology repair restoring confirmed unknown legacy zero-year events without touching valid or ambiguous `1 BCE` records
+- `20260705000304_publication_gates_merge_safeguards_and_audit.sql` — Persistent `identity_reviewed` / `evidence_reviewed` / `editorial_approved` columns, conflict-safe `public.safe_reconcile_personality`, self-relation check, and evidence uniqueness
+- `20261216112600_enrich_biographies_and_pinpoint_citations.sql` — Deterministic approval-state & locator parity update across all `3,271` rows
+- [`supabase/verify_chronology_repair.sql`](supabase/verify_chronology_repair.sql) & [`supabase/verify_rls_and_reconciliation.sql`](supabase/verify_rls_and_reconciliation.sql) — Non-destructive transactional tests for chronology recovery, merge conflict preservation, and `anon` / `authenticated` RLS enforcement
+
+### Repository Security & Branch Protection Recommendations
+- Keep `.env` untracked in `.gitignore` and never prefix administrative keys with `VITE_`.
+- Enable GitHub branch protection on `main` requiring all CI status checks (`Node 20`, `Node 22` typecheck, lint, validation, tests, and production build) before merging pull requests.
 
 ### 5. Development & Verification Commands
 

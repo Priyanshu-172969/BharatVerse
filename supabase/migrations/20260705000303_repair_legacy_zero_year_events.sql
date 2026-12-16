@@ -68,7 +68,7 @@ BEGIN
 
     v_has_explicit_unknown_label := (
       NOT v_is_explicit_1bce
-      AND coalesce(v_row.date_display, '') ~* '^(unknown|undated|uncertain|date\s+unknown|tbd|n/?a)\M'
+      AND btrim(coalesce(v_row.date_display, '')) ~* '^(?:unknown|undated|date\s+unknown|tbd|n/?a)$'
     );
 
     IF NOT v_is_explicit_1bce AND (v_is_in_verified_allowlist OR v_has_explicit_unknown_label) THEN

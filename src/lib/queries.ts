@@ -95,6 +95,9 @@ const EVENT_SUMMARY_COLS =
 const PERSONALITY_SUMMARY_COLS =
   'id,slug,name,alternate_names,title,role,era,era_id,primary_dynasty_id,region,is_historical,legacy,short_description,famous_for,historical_period,dynasty,occupation,categories,birth_year,death_year,birth_text,death_text,century,date_precision,active_start_year,active_end_year,verified,featured,image_url,thumbnail_url';
 
+const PERSONALITY_DETAIL_COLS =
+  'id,slug,name,alternate_names,search_aliases,title,gender,role,era,era_id,primary_dynasty_id,civilization_id,civilization,historical_period,dynasty,kingdom,religion,occupation,categories,birth_year,death_year,birth_text,death_text,active_start_year,active_end_year,century,date_precision,birth_approximate,death_approximate,birthplace,death_place,region,present_state,present_country,short_description,famous_for,biography,achievements,notable_works,notable_titles,father,mother,spouse,children,teacher,students,predecessor,successor,contemporaries,related_people,related_events,related_places,related_books,related_monuments,related_dynasties,related_kingdoms,wikipedia_url,britannica_url,official_sources,references,citations,meta_description,verified,featured,is_historical,confidence,source_count,image_url,thumbnail_url,status';
+
 // ─── Eras ─────────────────────────────────────────────────────────────────────
 
 export function useEras() {
@@ -508,7 +511,7 @@ export function usePersonality(slugOrId: string | undefined) {
     // Check direct slug or id match
     let { data: person, error } = await supabase
       .from('personalities')
-      .select('*')
+      .select(PERSONALITY_DETAIL_COLS)
       .or(`slug.eq.${slugOrId},id.eq.${slugOrId}`)
       .maybeSingle();
 
@@ -527,7 +530,7 @@ export function usePersonality(slugOrId: string | undefined) {
 
       const canonicalId = (redir as { canonical_id: string } | null)?.canonical_id;
       if (canonicalId && canonicalId !== slugOrId) {
-        const res = await supabase.from('personalities').select('*').eq('id', canonicalId).maybeSingle();
+        const res = await supabase.from('personalities').select(PERSONALITY_DETAIL_COLS).eq('id', canonicalId).maybeSingle();
         person = res.data;
         error = res.error;
         redirectedSlug = (person as PersonalityRow | null)?.slug ?? canonicalId;

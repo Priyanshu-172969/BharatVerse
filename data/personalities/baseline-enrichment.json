@@ -2501,7 +2501,7 @@
     "source_catalog_id": "src-hirakawa-buddhism",
     "short_description": "South Indian Buddhist logician (c. 480–540 CE), born near Kanchipuram and active at Nalanda, architect of Indian formal epistemology (Pramanasamuccaya).",
     "famous_for": "Revolutionized Indian logic and semantics through the Wheel of Reason (Hetucakra) and nominalist apoha theory.",
-    "citation_detail": "B.K. Matilal, Logic, Language and Reality; Akira Hirakawa, History of Indian Buddhism; Dignaga, Pramanasamuccaya.",
+    "citation_detail": "Dignaga, Pramanasamuccaya, Ch. 1 (Pratyakshaparikshede, trans. Masaaki Hattori, 'Dignaga, On Perception', Harvard Oriental Series, 1968); Akira Hirakawa, History of Indian Buddhism (1990).",
     "confidence": "verified",
     "is_historical": true,
     "verified": true,
@@ -2609,8 +2609,8 @@
     "citation_detail": "Akira Hirakawa, History of Indian Buddhism (1990); E. Zürcher, The Buddhist Conquest of China.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "344 CE",
     "death_text": "413 CE",
@@ -2624,8 +2624,10 @@
       "Mastered Kashmiri-Sarvastivada and Mahayana Sanskrit philosophy in Kucha before directing a landmark Chinese translation bureau at Chang'an (401–413 CE)"
     ],
     "biography": "Son of Kashmiri Brahmin scholar Kumarayana and Kuchan princess Jiva, Kumarajiva (344–413 CE) studied in Kashmir under Bandhudatta and turned to Nagarjuna's Madhyamaka at Kashgar before being brought to northern China (Chang'an) in 401 CE under Later Qin ruler Yao Xing. Leading an imperial translation bureau of hundreds of monks, his lucid Chinese translations of the Lotus Sutra, Diamond Sutra, Vimalakirti Nirdesha, and Nagarjuna's Mulamadhyamakakarika founded the East Asian Sanlun (Three Treatise) Madhyamaka school.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p114",
@@ -2658,8 +2660,8 @@
     "citation_detail": "Akira Hirakawa, History of Indian Buddhism; James Legge (trans.), A Record of Buddhistic Kingdoms (1886).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "337 CE",
     "death_text": "422 CE",
@@ -2674,8 +2676,10 @@
       "Authored Foguoji, an invaluable firsthand portrait of Gupta-era society, charitable hospitals, and non-violent Magadhan governance"
     ],
     "biography": "At over sixty years of age in 399 CE, Chinese monk Faxian set out overland from Chang'an in search of authentic monastic Vinaya texts, reaching Gandhara, Mathura, Kannauj, Shravasti, Kapilavastu, Bodh Gaya, and Pataliputra before studying Sanskrit for three years and sailing from Tamralipti (Tamluk) via Sri Lanka and Java back to China in 414 CE. His Foguoji offers rare contemporary corroboration of Chandragupta II's peaceful Gupta administration, charitable hospitals at Pataliputra, and Maritime Bay of Bengal voyages.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p115",
@@ -2708,8 +2712,8 @@
     "citation_detail": "Akira Hirakawa, History of Indian Buddhism (1990); Thomas Watters (trans.), On Yuan Chwang's Travels in India (1904).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "602 CE",
     "death_text": "664 CE",
@@ -2725,8 +2729,10 @@
       "Returned to Tang China with 657 Sanskrit texts and authored Da Tang Xiyuji—primary historical geography of seventh-century South Asia"
     ],
     "biography": "Departing Tang Chang'an in 629 CE via Central Asia and crossing the Hindu Kush into Kapisha, Gandhara, Kashmir, Kannauj, and Magadha, Xuanzang spent five formative years studying Yogacara, logic, and Sanskrit grammar at Nalanda Mahavihara under Abbot Shilabhadra before winning high honors at Harshavardhana's 643 CE Kannauj Assembly and Bhaskaravarman's Kamarupa court. Returning to Chang'an in 645 CE with 657 Sanskrit manuscripts, his monumental translation atelier and 646 CE geographical memoir Da Tang Xiyuji preserve priceless demographic, urban, and monastic history across seventh-century South Asia.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p116",
@@ -2759,8 +2765,8 @@
     "citation_detail": "Akira Hirakawa, History of Indian Buddhism; J. Takakusu (trans.), A Record of the Buddhist Religion as Practised in India and the Malay Archipelago (1896).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "635 CE",
     "death_text": "713 CE",
@@ -2776,8 +2782,10 @@
       "Recorded detailed daily curricula, grammar study (Panini/Bhartrihari), medicine, and Sriwijaya maritime links in his Nanhai memoirs"
     ],
     "biography": "Embarking by Persian merchant ship from Guangzhou in 671 CE via Sumatra (Srivijaya) to Bengal's Tamralipti port, Tang scholar Yijing studied ten years at Nalanda Mahavihara (c. 675–685 CE), collecting over 400 Sanskrit manuscripts. His two surviving travel-and-monastic works give remarkable quantitative detail on Indian monastic dining, sanitation, medical practice, and the Sanskrit grammatical canon from Panini through Bhartrihari and the Kashikavritti.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p117",
@@ -4774,8 +4782,8 @@
     "citation_detail": "Dasharatha Sharma, Early Chauhan Dynasties (1959); R.S. Sharma, Early Medieval Indian Society; Minhaj-i-Siraj, Tabaqat-i-Nasiri.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 1166 CE",
     "death_text": "1192 CE",
@@ -4788,8 +4796,10 @@
       "Defeated Muhammad of Ghor at the First Battle of Tarain (1191 CE) before falling at Second Tarain (1192 CE)"
     ],
     "biography": "Prithviraj III Chahamana (r. c. 1177–1192 CE), son of Someshvara and Queen Karpuradevi, assumed governance of Ajmer and Delhi (Dhillika) after a brief maternal regency, subduing cousins, fighting Chandela Paramardi at Mahoba (1182), and sparring with Solankis and Gahadavalas. After repelling Muhammad of Ghor decisively at the First Battle of Tarain in 1191 CE, he was defeated and executed following the Second Battle of Tarain in 1192 CE, documented in Jayanaka's contemporary Prithvirajavijaya, Tabaqat-i-Nasiri, and later Chand Bardai lore.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p196",
@@ -6245,8 +6255,8 @@
     "citation_detail": "K.A. Nilakanta Sastri, A History of South India; A.K. Ramanujan, Speaking of Siva (Penguin Classics, 1973).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "1131 CE (traditional)",
     "death_text": "1167 CE",
@@ -6261,8 +6271,10 @@
       "Founded the Anubhava Mantapa open spiritual assembly and pioneered egalitarian Kannada Vachana literature"
     ],
     "biography": "Born at Bagewadi (Vijayapura district, Karnataka), Basaveshwara rose to become chief treasurer (Bhandari) under Kalachuri ruler Bijjala II at Kalyani while spearheading the egalitarian Virashaiva/Sharana Bhakti renaissance. Gathering artisans, untouchables, women saints like Akka Mahadevi, and mystics including Allama Prabhu at the Anubhava Mantapa ('Hall of Experience'), he championed dignity of manual labor (Kayaka), civic equality (Dasoha), and vernacular Kannada vachana poetry over caste discrimination and empty ritualism.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p271",
@@ -6444,8 +6456,8 @@
     "citation_detail": "Satish Chandra, History of Medieval India (2007); Krishnadasa Kaviraja, Chaitanya Charitamrita; Sushil Kumar De, Early History of Vaisnava Faith and Movement in Bengal.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "18 February 1486 CE",
     "death_text": "June 1534 CE",
@@ -6460,8 +6472,10 @@
       "Fostered scholarly revival of Vrindavan sacred sites and Vaishnava theology via the Six Gosvamins"
     ],
     "biography": "Born Vishvambhara Mishra at Navadvipa (Nadia, Bengal) in 1486 CE, Sri Chaitanya Mahaprabhu initially achieved acclaim as a brilliant Nyaya-Sanskrit teacher before experiencing ecstatic Krishna-bhakti after meeting Ishvara Puri at Gaya. Taking monastic vows (1510 CE) and settling largely at Puri under Gajapati Prataparudra's patronage, he championed caste-inclusive congregational kirtana singing across Bengal and Odisha while inspiring Rupa and Sanatana Gosvamin to systematically codify Gaudiya Vaishnava aesthetics at Vrindavan.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p279",
@@ -6495,8 +6509,8 @@
     "citation_detail": "Satish Chandra, History of Medieval India; R.D. Ranade, Mysticism in Maharashtra (1933); S.V. Dandekar (ed.), Jnaneswari.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "1275 CE",
     "death_text": "1296 CE",
@@ -6513,8 +6527,10 @@
       "Laid intellectual foundations of the egalitarian Varkari Pandharpur tradition"
     ],
     "biography": "Born at Apegaon near Paithan (Maharashtra) into an outcasted sannyasin's family alongside siblings Nivrittinath, Sopan, and Muktabai, Sant Jnaneshwar (Dnyaneshwar; 1275–1296 CE) delivered the 9,000-ovi Marathi verse commentary Jnaneswari on the Bhagavad Gita at Nevasa in 1290 CE under Yadava Ramachandra's era. Completing the philosophical Amritanubhava and Haripath abhangas before entering samadhi at Alandi at age 21, he anchored the Varkari Bhakti movement later carried forward by Namdev, Eknath, and Tukaram.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p291",
@@ -9807,8 +9823,8 @@
     "citation_detail": "Kamil V. Zvelebil, Companion Studies to the History of Tamil Literature (Brill, 1992); G.U. Pope / P.S. Sundaram (trans.), Tirukkural.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "Uncertain (c. 1st BCE–5th CE)",
     "death_text": "Uncertain",
@@ -9822,8 +9838,10 @@
       "Authored the Tirukkural, non-sectarian Tamil classic on virtue (Aram), polity/wealth (Porul), and love (Inbam)"
     ],
     "biography": "Thiruvalluvar (variously dated by historical scholarship between c. 1st century BCE and 4th–5th century CE, traditionally linked with Mylapore/Madurai) composed the Tirukkural—133 ten-couplet chapters organized into Aram (righteousness), Porul (polity, diplomacy, friendship, agriculture, and statecraft), and Inbam (romantic love). Its terse, non-sectarian aphorisms drew praise across Jain, Buddhist, Shaiva, and Vaishnava commentators from Parimelazhagar onward and influenced modern reformers worldwide.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p461",
@@ -9857,8 +9875,8 @@
     "citation_detail": "Kamil V. Zvelebil, Companion Studies to the History of Tamil Literature (1992); Archana Venkatesan / Friedhelm Hardy, Viraha-Bhakti.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "Active c. 720 CE",
     "death_text": "Active until c. 780 CE",
@@ -9875,8 +9893,10 @@
       "Composed over 1,100 Tamil devotional verses across 86 Divya Desam shrines inside the Nalayira Divya Prabandham"
     ],
     "biography": "Born into a warrior chieftain family at Tirukkuraiyalur near Sirkazhi and governing Alinadu under later Pallava hegemony (contemporary of Nandivarman II Pallavamalla c. 8th century CE), Thirumangai Alvar became the most traveled and prolific poet of the Twelve Alvars. Authoring six canonical poems led by Periya Tirumozhi—inventively fusing classical Sangam akam love-messenger motifs (madal) with temple pilgrimage from Badrinath and Ahobilam to Tirupati and Kanchi—he also endowed extensive stone ramparts at Srirangam.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p462",
@@ -9910,8 +9930,8 @@
     "citation_detail": "Kamil V. Zvelebil, Companion Studies to Tamil Literature (1992); K.A. Nilakanta Sastri, History of South India.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "Active c. 800 CE",
     "death_text": "Active until c. 860 CE",
@@ -9927,8 +9947,10 @@
       "Raised poet-saint Andal at Srivilliputtur during Pandya Sri Mara Srivallabha's era"
     ],
     "biography": "Born Vishnuchitta into a temple-flower-garland priest family at Srivilliputtur during Pandya king Vallabhadeva's reign, Periyalvar won a religious debate at Madurai before spontaneously singing the benedictory Tiruppallandu ('Long Live Thou!'). Pioneering the tender vatsalya mode celebrating baby Krishna's infancy (prefiguring Tamil pillaitamil poetry) across 473 verses of Periyalvar Tirumozhi, he also nurtured the incomparable Tamil poetess Andal.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p463",
@@ -10250,8 +10272,8 @@
     "citation_detail": "Kamil V. Zvelebil, Companion Studies to Tamil Literature (1992); K.A. Nilakanta Sastri, The Colas (1955).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "Active c. 1130 CE",
     "death_text": "Active until c. 1155 CE",
@@ -10265,8 +10287,10 @@
       "Composed the 4,286-verse Tamil epic Periya Puranam under Chola Kulottunga II documenting all 63 Shaiva Nayanar saints"
     ],
     "biography": "Born Arunmozhi Tevar at Kunrattur in Tondaimandalam and rising to chief minister (Uttama Chola Pallavarayar) under Emperor Kulottunga II (r. 1133–1150 CE), Sekkizhar retired to Chidambaram where he spent years gathering local temple traditions, inscriptions, and Sundarar/Nambiyandar Nambi lists to compose the monumental Periya Puranam. Canonized as the Twelfth Tirumurai, its lyrical social breadth honors Nayanar saints spanning kings, potters, Dalits (Nandanar), hunters (Kannappar), queens, and merchants.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p476",
@@ -10537,8 +10561,8 @@
     "citation_detail": "Kamil V. Zvelebil, Companion Studies to the History of Tamil Literature (1992); K.A. Nilakanta Sastri, The Colas.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 12th century CE",
     "death_text": "Late 12th century CE",
@@ -10553,8 +10577,10 @@
       "Composed the Kamba Ramayanam (c. 10,500 viruttam stanzas), crowning epic of medieval Tamil literature"
     ],
     "biography": "Born at Therazhundur in the Chola heartland (Tanjavur region) during the 12th-century reigns of Kulottunga II/III and patronized by Chieftain Sadaiyappa Vallal of Vennainallur, Kambar transformed Valmiki's Sanskrit epic into Tamil through his towering six-book Ramavataram (Kamba Ramayanam). Honored as Kavichakravarti ('Emperor of Poets'), he adapted classical akam love conventions, local agrarian imagery, and deep ethical nuance across over 10,000 metrical stanzas.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p487",
@@ -12325,8 +12351,8 @@
     "citation_detail": "Akira Hirakawa, History of Indian Buddhism; Ronald Davidson, Indian Esoteric Buddhism (Columbia UP, 2002).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 8th century CE",
     "death_text": "c. late 8th century CE",
@@ -12340,8 +12366,10 @@
       "Helped consecrate Samye Monastery alongside Nalanda scholar Shantarakshita and Emperor Trisong Detsen"
     ],
     "biography": "Born in Oddiyana (identified historically with the Swat Valley of the northwestern subcontinent), Acharya Padmasambhava ('Guru Rinpoche', fl. 8th century CE) was summoned by Tibetan Emperor Trisong Detsen on the counsel of Nalanda abbot Shantarakshita. Together they consecrated Samye, Tibet's first Buddhist monastery (c. 775–779 CE), translating key Mantrayana and philosophical works with early Tibetan scholars and establishing the Nyingma transmission lineage.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p602",
@@ -12374,8 +12402,8 @@
     "citation_detail": "Akira Hirakawa, History of Indian Buddhism (1990); Ganganatha Jha (trans.), Tattvasangraha of Santaraksita (Gaekwad's Oriental Series).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 725 CE",
     "death_text": "c. 788 CE",
@@ -12391,8 +12419,10 @@
       "Served as abbot-master invited to Tibet by Trisong Detsen to establish the Mulasarvastivada monastic lineage at Samye"
     ],
     "biography": "Born into the royal house of Zahor (often placed in eastern Bengal/Odisha) and serving as an illustrious professor at Nalanda Mahavihara, Shantarakshita (725–788 CE) formulated the Yogacara-Svatantrika-Madhyamaka synthesis in his Madhyamakalamkara and wrote the massive 3,646-verse Tattvasangraha examining twenty-six contemporary Indian philosophical doctrines. Invited to Tibet by Emperor Trisong Detsen, he oversaw the ordination of the first Tibetan monks (the 'Seven Probationers') at Samye Monastery.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p605",
@@ -12422,7 +12452,7 @@
     "source_catalog_id": "src-hirakawa-buddhism",
     "short_description": "Seventh-century Nalanda philosopher (c. 600–650 CE), South Indian master of Prasangika-Madhyamaka whose Prasannapada remains the classic commentary on Nagarjuna.",
     "famous_for": "Defended reductio-ad-absurdum Madhyamaka dialectics in Prasannapada and Madhyamakavatara.",
-    "citation_detail": "Akira Hirakawa, History of Indian Buddhism; T.R.V. Murti, Central Philosophy of Buddhism; Chandrakirti, Prasannapada.",
+    "citation_detail": "Chandrakirti, Prasannapada (commentary on Nagarjuna's Mulamadhyamakakarika), Ch. 1 & Ch. 24 (Aryasatyapariksha); T.R.V. Murti, The Central Philosophy of Buddhism (1955), Ch. 1–2; Akira Hirakawa, History of Indian Buddhism (1990).",
     "confidence": "verified",
     "is_historical": true,
     "verified": true,
@@ -12570,7 +12600,7 @@
     "confidence": "likely",
     "is_historical": true,
     "verified": false,
-    "status": "published",
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 5th century CE",
     "death_text": "c. 6th century CE",
@@ -12584,8 +12614,10 @@
       "Transmitted Dhyana (Chan/Zen) meditation lineage from South India/Kanchipuram to northern China (c. 520 CE)"
     ],
     "biography": "Described in 6th–7th century Chinese biographies (Yang Xuanzhi's Record of the Monasteries of Luoyang, 547 CE, and Daoxuan's Continued Biographies of Eminent Monks) as a South Indian ('Kanchi' / Pallava prince or Western Regions monk), Bodhidharma sailed to southern China and traveled to Luoyang around 520 CE. Teaching 'wall-contemplation' (biguan) grounded in the Lankavatara Sutra, he is venerated across East Asia as the foundational patriarch of Chan/Zen meditation.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p612",
@@ -12618,8 +12650,8 @@
     "citation_detail": "Akira Hirakawa, History of Indian Buddhism; Karen Lang (ed./trans.), Aryadeva's Catuhsataka (1986).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. late 2nd century CE",
     "death_text": "c. 3rd century CE",
@@ -12633,8 +12665,10 @@
       "Systematized Madhyamaka refutations of orthodox Samkhya, Vaisheshika, and Abhidharma realism in Catuhshataka"
     ],
     "biography": "Originating from Sinhala (Sri Lanka) before studying under Nagarjuna in South India, Aryadeva (fl. c. 3rd century CE) emerged as the principal expositor of early Madhyamaka after his master. His surviving masterpiece Catuhshataka ('Four Hundred Verses', preserved in extensive Sanskrit fragments and Tibetan/Chinese versions) systematically dismantled Abhidharma essentialism, Samkhya dualism, and Vaisheshika atomism through patient ethical and logical stages.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p613",
@@ -18375,8 +18409,8 @@
     "citation_detail": "John Marshall (ed.), Mohenjo-daro and the Indus Civilization (Arthur Probsthain, 1931); Upinder Singh, Discovery of Ancient India.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "19 March 1876 CE",
     "death_text": "17 August 1958 CE",
@@ -18393,8 +18427,10 @@
       "Announced the discovery of the Bronze Age Indus Valley Civilization in 1924 integrating Daya Ram Sahni's Harappa and R.D. Banerji's Mohenjo-daro finds"
     ],
     "biography": "Educated in classical archaeology at Cambridge, Sir John Hubert Marshall was appointed Director-General of the Archaeological Survey of India in 1902 at age 26, serving until 1928. Establishing India's enduring monument-conservation standards (Conservation Manual, 1923), directing long-term excavations at Taxila, Sanchi, Charsadda, and Rajagriha, and collaborating closely with Indian archaeologists Daya Ram Sahni, R.D. Banerji, and Madho Sarup Vats, he announced the Bronze Age Indus Civilization to the world in 1924.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p923",
@@ -18521,8 +18557,8 @@
     "citation_detail": "H.D. Sankalia, Prehistory and Protohistory of India and Pakistan (Deccan College, 2nd ed. 1974); ASI / Deccan College Archives.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "10 December 1908 CE",
     "death_text": "28 January 1989 CE",
@@ -18538,8 +18574,10 @@
       "Conducted horizontal Chalcolithic and Paleolithic excavations at Navdatoli, Nevasa, Inamgaon, Ahar, and Langhnaj"
     ],
     "biography": "Educated in Bombay and under Mortimer Wheeler and Gordon Childe in London (1934–1939), Hasmukh Dhirajlal Sankalia (1908–1989) joined Deccan College Post-Graduate and Research Institute, Pune, in 1939, building South Asia's leading scientific archaeology center. His multi-decade excavations at Langhnaj, Kolhapur, Nasik, Maheshwar-Navdatoli, Nevasa, Ahar, and Inamgaon illuminated India's Stone Age and regional Chalcolithic cultures prior to iron.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p927",
@@ -18619,8 +18657,8 @@
     "citation_detail": "Romila Thapar, Early India (dedicated to/analyzing D.D. Kosambi); D.D. Kosambi, Combined Methods in Indology (OUP).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "31 July 1907 CE",
     "death_text": "29 June 1966 CE",
@@ -18637,8 +18675,10 @@
       "Chaired mathematics at Deccan Education Society and TIFR while pioneering critical materialist history of early India"
     ],
     "biography": "Born in Goa to Pali scholar Dharmananda Kosambi and Harvard-trained under George Birkhoff, Damodar Dharmananda Kosambi (1907–1966) made original contributions in path geometry (Kosambi-Cartan-Chern), statistics, and Indian history while working at Banaras Hindu University, Fergusson College, and TIFR Mumbai. Walking Maharashtra microlithic sites and weighing thousands of Magadhan punch-marked coins statistically, his An Introduction to the Study of Indian History (1956) transformed historical analysis from dynastic lists into socio-economic reconstruction.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p938",
@@ -19188,8 +19228,8 @@
     "citation_detail": "S.P. Sen (ed.), Dictionary of National Biography (IHS Calcutta, 1972); R.G. Bhandarkar, Early History of the Dekkan.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "6 July 1837 CE",
     "death_text": "24 August 1925 CE",
@@ -19205,8 +19245,10 @@
       "Founded the Bhandarkar Oriental Research Institute (BORI, 1917) in Pune and championed women's education and widow remarriage"
     ],
     "biography": "Born at Malvan in Maharashtra in 1837 and graduating in the first batch of Bombay University, Sir Ramkrishna Gopal Bhandarkar served as Professor of Sanskrit at Elphinstone and Deccan Colleges before retiring as Vice-Chancellor of Bombay University. Using critical epigraphic chronology in his Early History of the Dekkan (1884), campaigning alongside M.G. Ranade in the Prarthana Samaj for female education and widow remarriage, he was honored on his 80th birthday by founding Pune's Bhandarkar Oriental Research Institute (1917).",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p953",
@@ -27697,8 +27739,8 @@
     "citation_detail": "Kamil V. Zvelebil, Companion Studies to Tamil Literature (1992); R. Parthasarathy (trans.), The Cilappatikaram (Columbia UP, 1993).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "Active c. 200 CE",
     "death_text": "Active until c. 500 CE",
@@ -27712,8 +27754,10 @@
       "Composed the Silappadikaram—first great Tamil epic uniting Chera, Chola, and Pandya lands through Kannagi's story"
     ],
     "biography": "Described in the patigam (prologue) of the epic as the younger brother of Sangam Chera king Senguttuvan who renounced royal succession at Kunavayil-kottam to live as an ascetic near Vanci, Ilango Adigal authored the 5,730-line Silappadikaram ('Epic of the Anklet'). Weaving Akam-Puram poetics, folk dance (Kuravaikkuttu), classical Tamil music-mode treatises, and fiery civic justice across Puhar (Chola), Madurai (Pandya), and Vanci (Chera), its Kannagi narrative became foundational across Tamil and Kerala culture.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1217",
@@ -27793,8 +27837,8 @@
     "citation_detail": "Kamil V. Zvelebil, Companion Studies to Tamil Literature (1992); George L. Hart, The Four Hundred Songs of War and Wisdom (Purananuru).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "Active c. 100 BCE",
     "death_text": "Active until c. 200 CE",
@@ -27808,8 +27852,10 @@
       "Composed 59 surviving Sangam poems (Purananuru, Kuruntokai) serving as royal diplomat between Chieftain Adiyaman Neduman Anji and Tondaiman"
     ],
     "biography": "One of the towering female voices of the classical Sangam corpus (clearly distinguished by modern literary historians from the later 10th–12th century medieval didactic author of Aathichoodi), Sangam poetess Avvaiyar authored 59 enduring poems across Purananuru, Akananuru, Kuruntokai, and Narrinai. Deeply devoted to Takadur chieftain Adiyaman Neduman Anji—who famously gifted her a longevity-granting nelli (gooseberry) fruit—she brilliantly averted bloodshed between Adiyaman and Kanchi's Tondaiman by praising Adiyaman's battle-worn armory while mocking Tondaiman's untested weapons.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1220",
@@ -28194,8 +28240,8 @@
     "citation_detail": "K.C. Pandey, Abhinavagupta: An Historical and Philosophical Study (Chowkhamba, 1963); A.B. Keith, History of Sanskrit Literature.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "950 CE",
     "death_text": "1016 CE",
@@ -28213,8 +28259,10 @@
       "Formulated the Shantarasa and Dhvani aesthetic capstone in Abhinavabharati and Dhvanyaloka-locana"
     ],
     "biography": "Born around 950 CE in Srinagar to Chu-khala (Narasimhagupta) and Vimalakala and trained across Buddhist, Jain, Vyakarana, Advaita, and Shaiva teachers including Lakshmanagupta, Utpaladeva's lineage, and Sambhunatha, Abhinavagupta became the crowning genius of medieval Kashmir. Completing the massive thirty-seven-chapter Tantraloka, incisive Pratyabhijna philosophies, and unmatched literary-dramatic commentaries Dhvanyaloka-locana and Abhinavabharati—illuminating artistic aesthetic rapture (rasanubhava) as akin to meditative transcendence—he mentored Kshemendra and vanished from the historical record around 1016 CE.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1233",
@@ -28249,8 +28297,8 @@
     "citation_detail": "D.H.H. Ingalls, J.M. Masson & M.V. Patwardhan (trans.), The Dhvanyaloka of Anandavardhana with the Locana of Abhinavagupta (Harvard UP, 1990).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "820 CE",
     "death_text": "890 CE",
@@ -28266,8 +28314,10 @@
       "Revolutionized Sanskrit poetics in Dhvanyaloka by establishing Dhvani ('suggested resonance') as the soul of great poetry"
     ],
     "biography": "Active at the court of Kashmir's Utpala monarch Avantivarman (r. 855–883 CE, attested in Kalhana's Rajatarangini V.34), Anandavardhana shifted centuries of formalist Sanskrit rhetoric focused on ornate figures (alamkara) toward subtle semantic resonance in his revolutionary Dhvanyaloka. Distinguishing literal sense (abhidha) and metaphor (lakshana) from suggested poetic insight (vyanjana/dhvani) culminating in rasa-evocation, his theory—later defended and illuminated by Abhinavagupta—reshaped all subsequent Indian literary theory.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1234",
@@ -29264,8 +29314,8 @@
     "citation_detail": "S.N. Sen & K.S. Shukla, History of Astronomy in India (INSA); Kim Plofker, Mathematics in India; A.M. Shastri, India as Seen in the Brhatsamhita.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 505 CE (Avanti)",
     "death_text": "c. 587 CE",
@@ -29282,8 +29332,10 @@
       "Compiled the encyclopedic Brihat Samhita covering astronomy, meteorology, metallurgy, architecture, and botany"
     ],
     "biography": "Son of Adityadasa of Kapitthaka near Ujjain, Varahamihira (c. 505–587 CE, dated via his 505 CE epoch in Pancasiddhantika and Amaraja's 587 CE death record) stood at the intellectual heart of sixth-century Malwa. His Pancasiddhantika critically compared and preserved five older astronomical canons (Surya, Romaka, Paulisha, Vasishtha, Paitamaha), while his 106-chapter Brihat Samhita offers an unrivaled panorama of Gupta science—architecture, metallurgy, gemology, perfumery, rain-gauging, and combinatorial perfume formulas.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1263",
@@ -29422,8 +29474,8 @@
     "citation_detail": "M. Rangacharya (ed./trans.), Ganitasarasamgraha (Madras, 1912); Kim Plofker, Mathematics in India (2009).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. early 9th century CE (Karnataka)",
     "death_text": "Late 9th century CE",
@@ -29438,8 +29490,10 @@
       "Derived systematic formulas for nCr combinations, unit fractions, and geometric progressions under Amoghavarsha I"
     ],
     "biography": "Working in Karnataka under the intellectual patronage of Rashtrakuta Emperor Amoghavarsha I (c. 850 CE), Digambara Jain scholar Mahaviracharya composed the Ganitasarasangraha ('Compendium of the Essence of Mathematics'), separating mathematics completely from astrological/astronomical manuals. Explicitly addressing operations with negative numbers (noting why a negative has no real square root), systematic formulas for combinations and permutations, unit-fraction decompositions, and ellipse approximations, it was translated into Telugu by Pavuluri Mallana.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1266",
@@ -29911,8 +29965,8 @@
     "citation_detail": "K.V. Sarma, History of the Kerala School (1972); K. Ramasubramanian & M.S. Sriram, Tantrasangraha of Nilakantha Somayaji (Springer, 2011).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "1444 CE (Trikantiyur, Tirur)",
     "death_text": "c. 1545 CE",
@@ -29930,8 +29984,10 @@
       "Articulated empirical scientific-revision philosophy in Jyotirmimamsa and transmitted Madhava's infinite series"
     ],
     "biography": "Born in May 1444 CE into the Gargya-gotra Nambudiri family of Trikantiyur (Tirur, Kerala) and taught by Paramesvara's son Damodara, Kelallur Nilakantha Somayaji produced the landmark Tantrasangraha (1501 CE) alongside his Aryabhatiyabhashya and epistemological Jyotirmimamsa. Explaining infinite series for pi and sine/cosine/arctangent alongside a geo-heliocentric orbital system where the five planets orbit the Sun while the Sun orbits Earth—decades before Tycho Brahe—he mentored Jyesthadeva and Chitrabhanu.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1279",
@@ -34897,8 +34953,8 @@
     "citation_detail": "K.A. Nilakanta Sastri / Richard Eaton, A Social History of the Deccan; Geraldine Forbes, Women in Modern India / Karnataka Gazetteer.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "Early 16th century CE (Ullal)",
     "death_text": "c. 1570 CE",
@@ -34911,8 +34967,10 @@
       "Forged maritime alliances with Bijapur and Zamorin of Calicut to protect pepper trade routes"
     ],
     "biography": "Rani Abbakka Chowta of Ullal (near Mangalore, coastal Karnataka) refused tribute and trade monopoly demands from the Estado da India, coordinating coastal defense with local Mappila mariners, the Zamorin of Calicut, and Bijapur across multiple battles from the 1540s through 1568 CE. Repelling Admiral Joao Peixoto and forcing temporary Portuguese retreats even after Ullal was bombarded in 1568 CE, she died fighting in captivity around 1570 CE—remembered in Yakshagana and regional folk songs as Abhaya Rani.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1453",
@@ -35275,10 +35333,10 @@
     "active_start_year": 1630,
     "active_end_year": 1674,
     "century": "16th–19th century CE",
-    "source_catalog_id": "src-sastri-south-india",
+    "source_catalog_id": "src-gordon-marathas",
     "short_description": "Rajmata Jijabai Bhonsle (1598–1674 CE), mother and lifelong mentor of Chhatrapati Shivaji Maharaj and regent administrator of Pune.",
     "famous_for": "Shaped Shivaji Maharaj's ethical statecraft and administered early Maratha jagir governance in Pune.",
-    "citation_detail": "Jadunath Sarkar, Shivaji and His Times; Stewart Gordon, The Marathas 1600–1818.",
+    "citation_detail": "Stewart Gordon, The Marathas 1600–1818 (Cambridge UP, 1993), Ch. 3 ('Shivaji (1630–80) and the Maratha polity'); Jadunath Sarkar, Shivaji and His Times, Ch. I–II ('Boyhood and Youth').",
     "confidence": "verified",
     "is_historical": true,
     "verified": true,
@@ -35959,8 +36017,8 @@
     "citation_detail": "Satish Chandra, History of Medieval India; Christian Lee Novetzke, Religion and Public Memory: A Cultural History of Saint Namdev (Columbia UP, 2008).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "1270 CE (Narsi Bamni)",
     "death_text": "1350 CE (Pandharpur)",
@@ -35976,8 +36034,10 @@
       "Saw 61 of his devotional padas canonized inside the Adi Granth (Guru Granth Sahib)"
     ],
     "biography": "Born into a Shimpi (calico-printer/tailor) family at Narsi Bamni (Hingoli, Maharashtra) in 1270 CE, Sant Namdev associated closely with Jnaneshwar, Chokhamela, and Janabai at Pandharpur before spending decades preaching in northern India—especially at Ghuman in Punjab's Gurdaspur district. Embracing both Vithoba saguna devotion in Marathi and nirguna unity in Hindi-Punjabi verse, sixty-one of his compositions were honored in 1604 by Guru Arjan Dev in the Guru Granth Sahib.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1484",
@@ -36059,8 +36119,8 @@
     "citation_detail": "Satish Chandra, History of Medieval India; Dilip Chitre (trans.), Says Tuka (Penguin Classics, 1991).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 1608 CE (Dehu)",
     "death_text": "1650 CE (Dehu)",
@@ -36074,8 +36134,10 @@
       "Brought Marathi Varkari poetry to peak emotional intensity and moral critique through the Tukaram Gatha"
     ],
     "biography": "Born into a Shudra Kunbi-Mahajan merchant family at Dehu near Pune in c. 1608 CE, Sant Tukaram turned from family trade after famine-era bankruptcies and personal bereavement to meditative devotion, forgiving debtors and distributing grain. Composing over 4,000 luminous abhangas preserved by scribe Santaji Jagnade in the Tukaram Gatha—surviving attempts to drown his manuscripts in the Indrayani river—his fearless critiques of caste vanity and hypocrisy influenced Bahinabai, Shivaji's contemporaries, and modern Maharashtra reform.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1487",
@@ -36157,8 +36219,8 @@
     "citation_detail": "Satish Chandra, History of Medieval India; F.R. Allchin (trans.), Kavitavali / Philip Lutgendorf, The Life of a Text (UC Press, 1991).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "1532 CE (Rajapur/Soron)",
     "death_text": "1623 CE (Assi Ghat, Varanasi)",
@@ -36176,8 +36238,10 @@
       "Composed the Awadhi epic Ramcharitmanas (begun 1574 CE in Ayodhya), transforming vernacular Hindi literature"
     ],
     "biography": "Born c. 1532 CE (traditionally Rajapur or Soron, Uttar Pradesh) and spending his mature decades at Tulsi Ghat in Varanasi and Ayodhya during Akbar and Jahangir's reigns, Tulsidas began writing his seven-kanda Awadhi epic Ramcharitmanas in 1574 CE (Samvat 1631), bridging Valmiki, Adhyatma Ramayana, and Shaiva-Vaishnava harmony. Equally fluent in Braj Bhasha (Vinaya Patrika, Kavitavali, Gitavali), his verse became the most widely recited cultural touchstone across northern India.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1489",
@@ -36211,8 +36275,8 @@
     "citation_detail": "John Stratton Hawley, Sur Das: Poet, Singer, Saint (Univ. of Washington Press, 1984); Satish Chandra, History of Medieval India.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 1478 CE (Sihi)",
     "death_text": "c. 1583 CE (Parasoli, Braj)",
@@ -36228,8 +36292,10 @@
       "Elevated Braj Bhasha lyric music and Krishna-bhakti poetry through the Sursagar and Vallabha Sampradaya Ashtachhap tradition"
     ],
     "biography": "Born blind c. 1478 CE near Agra/Delhi (traditional Sihi) and settling at Gaughat on the Yamuna before becoming initiated by Vallabhacharya at Govardhan (c. 1510 CE), Surdas served as the preeminent singer-poet of the Pushtimarga Ashtachhap order. His monumental Braj Bhasha song-corpus Sursagar—celebrating Krishna's childhood lila and Gopi-Uddhava philosophical dialogues (Bhramargita)—set literary and raga performance standards honored even in the Ain-i-Akbari and Guru Granth Sahib.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1490",
@@ -36263,8 +36329,8 @@
     "citation_detail": "Satish Chandra, History of Medieval India; Charlotte Vaudeville, Kabir (OUP, 1974); Linda Hess, The Bijak of Kabir.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 1398 / 1440 CE (Varanasi)",
     "death_text": "c. 1518 CE (Maghar)",
@@ -36281,8 +36347,10 @@
       "Saw major collections of his nirguna verse preserved in the Bijak, Panchvani, and Guru Granth Sahib"
     ],
     "biography": "Raised by a Julaha Muslim weaver family (Niru and Nima) in fifteenth-century Varanasi, Sant Kabir (variously placed c. 1398–1518 or 1440–1518 CE; contemporary of Sikandar Lodi) refused equally Brahminical caste arrogance and clerical dogma while spinning cloth for livelihood. Deliberately choosing to die at inauspicious Maghar rather than salvation-guaranteed Kashi, his electrifying oral sakhi couplets and ulta-bamsi upside-down songs survive across three distinct streams: eastern Bijak, Rajasthani Kabir Granthavali, and over 500 padas/saloks in the Guru Granth Sahib.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1492",
@@ -37132,8 +37200,8 @@
     "citation_detail": "Satish Chandra, History of Medieval India; Nancy M. Martin / Parita Mukta, Upholding the Common Life: The Community of Mirabai (OUP, 1994).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 1498 CE (Kudki, Merta)",
     "death_text": "c. 1546–1547 CE (Dwarka)",
@@ -37147,8 +37215,10 @@
       "Defied Rajput court patriarchy to sing public bhajans alongside Sant Ravidas-inspired and marginalized devotees across Mewar, Vrindavan, and Dwarka"
     ],
     "biography": "Born into the Rathore clan of Merta (Rajasthan) c. 1498 CE and married around 1516 to Bhoj Raj, heir of Mewar's Rana Sanga, Mirabai resisted Sisodia court expectations after her husband's early death in 1521—surviving persecution by later rulers through her unwavering devotion to Giridhar Gopal (Krishna). Singing and dancing publicly among itinerant bhaktas before traveling to Vrindavan and Dwarka, her soaring lyric songs remain central across classical Hindustani music and Gujarati/Rajasthani literature.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1518",
@@ -42329,8 +42399,8 @@
     "citation_detail": "Sekhar Bandyopadhyay, From Plassey to Partition and After (2014); K.A. Nilakanta Sastri, History of South India; Kate Brittlebank, Tipu Sultan's Search for Legitimacy.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "1 December 1751 CE (Devanahalli)",
     "death_text": "4 May 1799 CE (Seringapatam)",
@@ -42345,8 +42415,10 @@
       "Introduced state sericulture (silk), state trading depots, modernized weights/coinage, and sought global anti-British diplomacy (France, Ottoman, Iran)"
     ],
     "biography": "Son of Hyder Ali and Fatima Fakhr-un-Nisa, Tipu Sultan (1751–1799) succeeded his father during the Second Anglo-Mysore War in 1782, forcing the favorable 1784 Treaty of Mangalore before confronting Cornwallis and Wellesley in the Third and Fourth Anglo-Mysore Wars. Ahead of his era in technological and administrative statecraft—standardizing Fathul Mujahidin metal-tube rocket corps later studied by William Congreve, cultivating sericulture across Mysore, and reforming calendar/revenue systems directly over local poligars—he died sword-in-hand defending Srirangapatna Gate on 4 May 1799.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1638",
@@ -42379,8 +42451,8 @@
     "citation_detail": "Sekhar Bandyopadhyay, From Plassey to Partition; K.A. Nilakanta Sastri, History of South India; Narendra Krishna Sinha, Haidar Ali (1941).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 1720 CE (Budikote)",
     "death_text": "7 December 1782 CE (Narasingarayanpet)",
@@ -42393,8 +42465,10 @@
       "Inflicted major defeats on British forces in the First (1767–1769) and Second Anglo-Mysore Wars (Pollilur, 1780)"
     ],
     "biography": "Born at Budikote c. 1720 CE into a family of Deccan military service, Hyder Ali distinguished himself in Wadiyar campaigns at Devanahalli and Dindigul before becoming Sarvadhikari (chief minister-commander) of Mysore in 1761 CE. Constructing modern arsenals with French advisors, expanding Mysore to the Malabar coast and Bednore, and forging a rare Deccan-Maratha-Nizam coalition in the First Anglo-Mysore War (dictating peace at the gates of Madras in 1769) and crushing Baillie's column at Pollilur (1780), he died on campaign in December 1782.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1639",
@@ -44172,8 +44246,8 @@
     "citation_detail": "John F. Richards, The Mughal Empire (1993); Satish Chandra, History of Medieval India; Abbas Khan Sarwani, Tarikh-i-Sher Shahi.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 1486 CE (Sasaram)",
     "death_text": "22 May 1545 CE (Kalinjar)",
@@ -44189,8 +44263,10 @@
       "Introduced the 178-grain silver Rupiya (precursor of modern Rupee), reformed land measurement/pattachitta revenue, and rebuilt the Grand Trunk Road with 1,700 caravanserais"
     ],
     "biography": "Born Farid Khan to Afghan jagirdar Hasan Sur of Sasaram (Bihar), Sher Shah mastered revenue management in his father's pargana before rising across Bihar and Bengal (winning Surajgarh, 1534) and decisively routing Humayun at Chausa (1539) and Kannauj (1540). Within a dynamic five-year reign ending accidentally at the siege of Kalinjar (May 1545), he standardized the tri-metallic currency anchored on the pure silver Rupiya, mapped land measurement for direct peasant assessment (patta-qabuliyat), built the Sonar-to-Indus imperial highway with dak-chowki postal relays, and erected his octagonal lake-tomb at Sasaram.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1853",
@@ -45306,8 +45382,8 @@
     "citation_detail": "Peter Jackson, The Delhi Sultanate (CUP, 1999); Satish Chandra, History of Medieval India; Sunil Sharma, Amir Khusraw (Oneworld, 2005).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "1253 CE (Patiyali)",
     "death_text": "1325 CE (Delhi)",
@@ -45326,8 +45402,10 @@
       "Cultivated Indo-Persian qawwali, tarana, sitar-associated musical innovation, and Hindavi riddles alongside spiritual master Nizamuddin Auliya"
     ],
     "biography": "Born at Patiyali (Kasganj, Uttar Pradesh) in 1253 CE to Turkish Lachin officer Amir Saif-ud-din and Indian noblewoman Daulatnaz, Amir Khusrau Dehlavi served Delhi courts from Balban and Alauddin Khalji to Ghiyasuddin Tughlaq while remaining foremost disciple of Chishti Sufi Nizamuddin Auliya (dying within months of his master in 1325). Celebrating Indian multilingualism (mentioning twelve regional tongues including Kashmiri, Sindhi, Tamil, Marathi, Bengali, and Hindavi in his 1318 Nuh Sipihr) and shaping qawwali-khayal musical culture, he stands at the crossroads of medieval Indian syncretism.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1882",
@@ -45361,8 +45439,8 @@
     "citation_detail": "Peter Jackson, The Delhi Sultanate (CUP, 1999); Irfan Habib, 'Barani's Theory of the History of the Delhi Sultanate' (IHR).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "1285 CE (Bulandshahr)",
     "death_text": "c. 1357 CE (Delhi)",
@@ -45378,8 +45456,10 @@
       "Wrote the Fatwa-i-Jahandari manual of medieval Indo-Islamic political theory"
     ],
     "biography": "Born into an aristocratic Baran (Bulandshahr) administrative family in 1285 CE and serving seventeen years as nadim (intimate advisor) to Sultan Muhammad bin Tughlaq before falling from favor under Firoz Shah, Ziauddin Barani composed his sweeping Tarikh-i-Firoz Shahi in 1357 CE alongside the theoretical political treatise Fatwa-i-Jahandari. Though candidly partisan and orthodox, Barani preserves unmatched insider data on Alauddin Khalji's market controls, Tughlaq token currency and Daulatabad transfer, agrarian taxation, and Delhi scholarly circles.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1884",
@@ -45870,8 +45950,8 @@
     "citation_detail": "A.S. Beveridge (trans.), The History of Humayun (Humayun-nama, 1902); Ruby Lal, Domesticity and Power in the Early Mughal World (CUP, 2005).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "c. 1523 CE (Kabul)",
     "death_text": "7 February 1603 CE (Agra)",
@@ -45885,8 +45965,10 @@
       "Composed the Humayun-nama at nephew Akbar's request—earliest surviving women-authored court chronicle of the Mughal empire"
     ],
     "biography": "Born around 1523 CE to Emperor Babur and Dildar Begum and brought from Kabul to Agra at age six, Gulbadan Begum witnessed Humayun's tumultuous wars with Sher Shah, the desert hardships of Umar Kot, Kabul reconciliations, and finally led an arduous seven-year Mughal noblewomen's Hajj expedition (1576–1582). Responding to Akbar's request that elders record memories for Abu'l-Fazl's history, she dictated the candid Persian-infused Humayun-nama illuminating women's diplomacy, marriages, and palace administration.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1902",
@@ -46442,8 +46524,8 @@
     "citation_detail": "John F. Richards, The Mughal Empire; Afshan Bokhari, Imperial Women in Mughal India (I.B. Tauris, 2015).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "2 April 1614 CE (Ajmer)",
     "death_text": "16 September 1681 CE (Delhi)",
@@ -46460,8 +46542,10 @@
       "Designed Shahjahanabad's grand bazaar spine (Chandni Chowk), caravanserai, gardens, and authored Sufi biographies Munis-ul-Arwah and Risala-i-Sahibiyyah"
     ],
     "biography": "Born in 1614 CE to Shah Jahan and Mumtaz Mahal, Princess Jahanara Begum assumed First Lady (Padshah Begum) status at seventeen in 1631—keeping the imperial seal, mediating succession and diplomatic gifts, financing maritime trade ships from Surat, and tending Shah Jahan voluntarily during his eight-year Agra captivity (1658–1666) before later reconciling with Aurangzeb. A Qadiri Sufi initiate alongside Dara Shikoh who authored the Sufi biographies Munis-ul-Arwah and Risala-i-Sahibiyyah, she bequeathed Delhi its monumental Chandni Chowk boulevard and gardens.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p1914",
@@ -48415,8 +48499,8 @@
     "citation_detail": "S.N. Sen, Eighteen Fifty-Seven (Publications Division, 1957); Rudrangshu Mukherjee, Mangal Pandey: Brave Martyr or Accidental Hero? (2005).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "19 July 1827 CE (Nagwa, Ballia)",
     "death_text": "8 April 1857 CE (Barrackpore)",
@@ -48428,8 +48512,10 @@
       "Fired the opening act of armed sepoy defiance against East India Company officers at Barrackpore on 29 March 1857—igniting the 1857 Uprising"
     ],
     "biography": "Born at Nagwa in Ballia district (Uttar Pradesh) in 1827 and enlisted in the 34th Bengal Native Infantry in 1849, Mangal Pandey openly rebelled on the Barrackpore parade ground near Calcutta on 29 March 1857 amid deep resentment over Enfield rifle cartridges greased with tallow and lard, wounding Adjutant Baugh and Sergeant-Major Hewson before attempting suicide when surrounded. Executed on 8 April 1857—followed by his comrade Jemadar Ishwari Prasad and disbandment of his regiment—his name ('Pandey') became synonymous with the nationwide rebellion erupting at Meerut in May.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2566",
@@ -48560,8 +48646,8 @@
     "citation_detail": "Bipan Chandra et al., India's Struggle for Independence (1989); Feroz Chand, Lajpat Rai: Life and Work (Publications Division, 1978).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "28 January 1865 CE (Dhudike, Ludhiana)",
     "death_text": "17 November 1928 CE (Lahore)",
@@ -48579,8 +48665,10 @@
       "Presided over the 1920 Calcutta Special Congress and first AITUC session; succumbed in November 1928 to lathi injuries sustained leading the Lahore Simon Commission protest"
     ],
     "biography": "Trained in law at Government College, Lahore and active in D.A.V. education, famine relief, and Punjab National Bank (1894), Lala Lajpat Rai rose alongside Tilak and Bipin Chandra Pal during the 1905–1907 Swadeshi upsurge, facing deportation to Mandalay (1907) and war-era exile in the US where he founded the Indian Home Rule League of America (1917). Returning to preside over the 1920 Special Congress and the inaugural All India Trade Union Congress, he suffered fatal chest injuries from police lathis while leading Lahore's peaceful boycott against the all-white Simon Commission on 30 October 1928.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2572",
@@ -48664,8 +48752,8 @@
     "citation_detail": "Bipan Chandra et al., India's Struggle for Independence (1989); B.R. Nanda, Gokhale: The Indian Moderates and the British Raj (Princeton UP, 1977).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "9 May 1866 CE (Kotluk, Ratnagiri)",
     "death_text": "19 February 1915 CE (Pune)",
@@ -48681,8 +48769,10 @@
       "Critiqued colonial salt taxes, military spending, and indentured labor inside the Imperial Legislative Council and mentored young Mahatma Gandhi"
     ],
     "biography": "Born in poverty at Kotluk (Ratnagiri) in 1866, teaching political economy at Fergusson College under M.G. Ranade's guidance before testifying brilliantly before the Welby Commission in London (1897), Gopal Krishna Gokhale presided over the 1905 Benares Congress backing Swadeshi. Founding Pune's Servants of India Society (1905), piloting elementary education bills, pressing Lord Hardinge against indentured labor in South Africa (1912), and earning Mahatma Gandhi's enduring tribute as 'my political guru', he exemplified selfless constitutional integrity.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2574",
@@ -48714,8 +48804,8 @@
     "citation_detail": "Bipan Chandra, The Rise and Growth of Economic Nationalism in India (1966); R.P. Masani, Dadabhai Naoroji (1939).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "4 September 1825 CE (Navsari)",
     "death_text": "30 June 1917 CE (Bombay)",
@@ -48732,8 +48822,10 @@
       "Co-founded the Indian National Congress (1885), served thrice as INC President (1886, 1893, 1906—proclaiming 'Swaraj' at Calcutta), and became first Indian elected to the British House of Commons (1892)"
     ],
     "biography": "Born into a Parsi priestly family in 1825 and appointed first Indian full professor at Elphinstone College (mathematics and natural philosophy) before founding the newspaper Rast Goftar (1851) and Students' Literary and Scientific Society, Dadabhai Naoroji moved to London where he founded the East India Association (1866) and won a historic Central Finsbury seat in the House of Commons in 1892. Through exhaustive national-income statistics in Poverty and Un-British Rule in India (1901), he systematically dismantled imperial claims of benevolence and anchored economic nationalism across generations.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2575",
@@ -48765,8 +48857,8 @@
     "citation_detail": "Bipan Chandra et al., India's Struggle for Independence (1989); Sugata Bose, His Majesty's Opponent (Harvard UP, 2011).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "23 January 1897 CE (Cuttack)",
     "death_text": "18 August 1945 CE (Taipei, contested)",
@@ -48782,8 +48874,10 @@
       "Escaped British surveillance in 1941, rallied the Indian National Army (Azad Hind Fauj) and established the Provisional Government of Free India (21 October 1943)"
     ],
     "biography": "Born at Cuttack in 1897 and placing fourth in the 1920 Indian Civil Service examination only to resign in 1921 under C.R. Das's mentorship, Subhas Chandra Bose led Bengal's youth, labor, and municipal reform before presiding over the Haripura (1938) and Tripuri (1939) Congress sessions—establishing India's first National Planning Committee—and founding the Forward Bloc. After his dramatic 1941 escape from Calcutta house arrest through Afghanistan to Germany and thence by submarine to Southeast Asia (1943), he revived the Indian National Army (including the Rani of Jhansi Regiment), forged the Azad Hind government (21 October 1943), and marched toward Imphal-Kohima in 1944.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2576",
@@ -49006,8 +49100,8 @@
     "citation_detail": "Bipan Chandra et al., India's Struggle for Independence; Rajmohan Gandhi, Patel: A Life (Navajivan, 1990).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "31 October 1875 CE (Nadiad)",
     "death_text": "15 December 1950 CE (Bombay)",
@@ -49020,8 +49114,10 @@
       "Served as first Deputy Prime Minister and Home Minister (1947–1950), peacefully integrating over 560 princely states into the Union of India"
     ],
     "biography": "Born in Nadiad (Gujarat) in 1875 and rising from a successful Middle Temple barrister in Ahmedabad to Gandhi's foremost organizational lieutenant during the Kheda (1918) and Bardoli (1928) peasant tax campaigns, Vallabhbhai Patel chaired the 1931 Karachi Congress adopting Fundamental Rights and Economic Policy. As Deputy Prime Minister and Minister of Home Affairs and States from 1947 to 1950 alongside V.P. Menon, he deployed deft diplomacy and resolute action (Junagadh, Hyderabad, and princely Instruments of Accession) to forge a unified nation and establish the All India Administrative Services.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2581",
@@ -49104,8 +49200,8 @@
     "citation_detail": "Geraldine Forbes, Women in Modern India (CUP, 1996); Padmini Sengupta, Sarojini Naidu (1966); Bipan Chandra, India's Struggle.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "13 February 1879 CE (Hyderabad)",
     "death_text": "2 March 1949 CE (Lucknow)",
@@ -49123,8 +49219,10 @@
       "Served as first woman Governor of an Indian state (United Provinces, 1947–1949) while winning acclaim as 'Nightingale of India' for English lyric poetry"
     ],
     "biography": "Born Sarojini Chattopadhyay into a scholar's family in Hyderabad (her father Aghorenath founded Nizam College), educated in Madras, King's College London, and Cambridge, and breaking caste conventions through marriage to Govindarajulu Naidu (1898), Sarojini gained international renown for luminous English lyric collections (The Golden Threshold, 1905). Pivoting into public life after 1915—advocating women's franchise before the 1917 Montagu delegation, co-leading the 1930 Dharasana salt satyagraha after Gandhi's arrest (witnessed by Webb Miller), enduring Aga Khan Palace detention (1942–1944), and serving as UP Governor until 1949—she bridged cultural renaissance and anti-colonial leadership.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2583",
@@ -49444,7 +49542,7 @@
     "source_catalog_id": "src-chandra-freedom",
     "short_description": "Babasaheb Dr. Bhimrao Ramji Ambedkar (1891–1956), jurist, Columbia-LSE economist, civil-rights crusader against untouchability, and chief architect of India's Constitution.",
     "famous_for": "Led anti-caste civil rights struggles, informed RBI monetary architecture, and chaired the Constituent Assembly Drafting Committee.",
-    "citation_detail": "Bipan Chandra et al., India's Struggle for Independence; Eleanor Zelliot, From Untouchable to Dalit; Dhananjay Keer, Dr. Ambedkar.",
+    "citation_detail": "Dhananjay Keer, Dr. Ambedkar: Life and Mission, Ch. 13 ('War with Gandhi') & Ch. 14 ('Truce'); Bipan Chandra et al., India's Struggle for Independence (Penguin India, 1989).",
     "confidence": "verified",
     "is_historical": true,
     "verified": true,
@@ -49552,8 +49650,8 @@
     "citation_detail": "Bipan Chandra et al., India's Struggle for Independence (1989); Eknath Easwaran, Nonviolent Soldier of Islam (1999).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "6 February 1890 CE (Utmanzai, Charsadda)",
     "death_text": "20 January 1988 CE (Peshawar)",
@@ -49568,8 +49666,10 @@
       "Defied British Qissa Khwani firing nonviolently (1930), stayed loyal to undivided secular India ('Frontier Gandhi'), and received Bharat Ratna (1987)"
     ],
     "biography": "Born at Utmanzai in Charsadda (1890), Abdul Ghaffar Khan opened Azad High Schools across the Pashtun frontier from 1910 before launching the Anjuman-i-Islah-ul-Afghana (1921) and Pashto journal Pakhtun (1928) to combat blood feuds and illiteracy. Organizing the Khudai Khidmatgar ('Servants of God') in 1929—whose nonviolent volunteers calmly stood through British machine-gun volleys at Peshawar's Qissa Khwani Bazaar in April 1930—Badshah Khan forged deep brotherhood with Mahatma Gandhi, spent over three decades in colonial and post-1947 prisons advocating Pashtun rights and nonviolence, and was awarded India's Bharat Ratna in 1987.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2592",
@@ -50225,8 +50325,8 @@
     "citation_detail": "Sekhar Bandyopadhyay, From Plassey to Partition (2014); Romain Rolland, The Life of Vivekananda; Complete Works of Swami Vivekananda.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "12 January 1863 CE (Calcutta)",
     "death_text": "4 July 1902 CE (Belur Math)",
@@ -50243,8 +50343,10 @@
       "Founded the Ramakrishna Mission (1897) and Belur Math fusing contemplative Vedanta with organized social service (Seva), famine relief, and youth awakening"
     ],
     "biography": "Born Narendranath Datta in Calcutta in 1863 and profoundly transformed by his five-year spiritual apprenticeship under Ramakrishna Paramahamsa at Dakshineswar (1881–1886), Swami Vivekananda wandered as an unknown parivrajaka across the length of India witnessing agrarian poverty and cultural resilience before traveling to Chicago in 1893. Delivering his landmark opening address at the World Parliament of Religions asserting spiritual universalism and mutual respect, lecturing in the US and Britain on Karma and Raja Yoga, and returning to India in 1897 to establish Ramakrishna Mission (Seva-for-Daridranarayana) and inspire patriotic fearlessness ('Arise, awake'), he passed away at Belur Math at age 39.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2610",
@@ -50475,8 +50577,8 @@
     "citation_detail": "Sekhar Bandyopadhyay, From Plassey to Partition; Rosalind O'Hanlon, Caste, Conflict and Ideology: Mahatma Jotirao Phule (CUP, 1985).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "11 April 1827 CE (Katgun, Satara)",
     "death_text": "28 November 1890 CE (Pune)",
@@ -50494,8 +50596,10 @@
       "Founded the Satyashodhak Samaj (1873) championing egalitarian marriage without priestly monopoly and agrarian-anti-caste emancipation"
     ],
     "biography": "Born into a Mali gardener family in Maharashtra in 1827 and deeply stirred after reading Thomas Paine's Rights of Man and witnessing Brahmin wedding exclusion, Jyotirao Phule launched a radical educational revolution in 1848—opening Pune's first school for girls with Savitribai Phule and Fatima Sheikh, founding a home preventing infanticide for widows (1863), and establishing the Satyashodhak Samaj ('Truth-Seekers Society') in September 1873. Authored in piercing Marathi prose, his Gulamgiri (dedicated to American abolitionists) and Shetkaryacha Asud offered the sharpest 19th-century critique of caste patriarchy and rural exploitation.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2615",
@@ -50527,8 +50631,8 @@
     "citation_detail": "Geraldine Forbes, Women in Modern India (CUP, 1996); M.G. Mali, Krantijyoti Savitribai Jotirao Phule.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "3 January 1831 CE (Naigaon, Satara)",
     "death_text": "10 March 1897 CE (Pune)",
@@ -50544,8 +50648,10 @@
       "Led women's literacy, anti-infanticide shelter work, Satyashodhak leadership after 1890, and perished heroically nursing Pune plague patients in 1897"
     ],
     "biography": "Born at Naigaon (Satara district) in 1831 and taught to read after marriage by her husband Jyotirao Phule before completing normal-school training alongside Fatima Sheikh, Savitribai Phule faced mud, stones, and social boycott daily while walking to teach Pune girls from 1848 onward. Founding the Mahila Seva Mandal (1852), co-running eighteen schools, mentoring young Dalit writers like Mukta Salve, authoring Kavya Phule (1854), and steering Satyashodhak Samaj after 1890, she contracted bubonic plague and died in March 1897 while caring for a stricken Mahar boy.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2616",
@@ -50577,8 +50683,8 @@
     "citation_detail": "Sekhar Bandyopadhyay, From Plassey to Partition (2014); A.R. Venkatachalapathy, In Those Days There Was No Coffee / Periyar Archives.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "17 September 1879 CE (Erode)",
     "death_text": "24 December 1973 CE (Vellore)",
@@ -50595,8 +50701,10 @@
       "Headed the Justice Party (1938) and renamed it Dravidar Kazhagam (1944), reshaping twentieth-century South Indian social reform"
     ],
     "biography": "Born into a wealthy merchant family at Erode in 1879 and initially rising as Erode Municipal Chairman and Tamil Nadu Congress President leading Khadi, temperance, and the 1924 Vaikom anti-untouchability Satyagraha (earning 'Vaikom Veerar'), E.V. Ramasamy ('Periyar') broke with Congress in 1925 over caste-reservation and Cheranmahadevi Gurukulam dining segregation. Launching the Self-Respect Movement (1925) and Tamil weekly Kudi Arasu—pioneering non-priestly 'Self-Respect Marriages', advocating reproductive/inheritance emancipation for women, and reorganizing the Justice Party into Dravidar Kazhagam (1944)—he reshaped modern Tamil social justice.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2618",
@@ -51876,8 +51984,8 @@
     "citation_detail": "G. Venkataraman, Journey into Light: Life and Science of C.V. Raman (IASc, 1988); Nobel Foundation Archives (1930 Physics).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "7 November 1888 CE (Tiruchirappalli)",
     "death_text": "21 November 1970 CE (Bangalore)",
@@ -51893,8 +52001,10 @@
       "Awarded the 1930 Nobel Prize in Physics—first Asian and non-white scientist in any science Nobel category—and founded the Raman Research Institute (1948)"
     ],
     "biography": "Born in Tiruchirappalli in 1888 and educated at Presidency College, Madras (publishing in Philosophical Magazine at eighteen), C.V. Raman worked a decade as a Finance Department officer in Calcutta while conducting night research in acoustics and optics at Mahendralal Sircar's Indian Association for the Cultivation of Science before taking the Palit Chair in Physics at Calcutta University (1917). Investigating sea-blue scattering and molecular photon shifts alongside K.S. Krishnan, he discovered the Raman Effect on 28 February 1928 (Nobel Prize, 1930), later heading IISc and building Bangalore's Raman Research Institute.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2684",
@@ -52026,8 +52136,8 @@
     "citation_detail": "Kameshwar C. Wali, Satyendra Nath Bose: His Life and Times (World Scientific, 2009); INSA Biographical Memoirs.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "1 January 1894 CE (Calcutta)",
     "death_text": "4 February 1974 CE (Calcutta)",
@@ -52042,8 +52152,10 @@
       "Co-authored the 1920 English translation of Einstein's Relativity papers and advanced X-ray diffraction & Bengali science pedagogy"
     ],
     "biography": "Educated at Hindu School and Presidency College, Calcutta alongside Meghnad Saha (scoring unprecedented marks under Jagadish Chandra Bose and P.C. Ray), S.N. Bose taught at Calcutta and Dhaka Universities before mailing his bold four-page 1924 manuscript—treating light quanta as indistinguishable states to derive Planck's law cleanly—to Albert Einstein, who personally translated it into German and extended it to Bose-Einstein condensation. Returning to Calcutta's Khaira Chair (1945) and campaigning passionately to teach advanced physics in Bengali, he was awarded the Padma Vibhushan (1954) and FRS (1958).",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2687",
@@ -52075,8 +52187,8 @@
     "citation_detail": "Chintamani Deshmukh / Indira Chowdhury, Growing the Tree of Science: Homi Bhabha and the Tata Institute of Fundamental Research (OUP, 2016).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "30 October 1909 CE (Bombay)",
     "death_text": "24 January 1966 CE (Mont Blanc)",
@@ -52092,8 +52204,10 @@
       "Founded the Tata Institute of Fundamental Research (TIFR, 1945) and Atomics Energy Establishment Trombay (BARC), shaping India's nuclear energy program"
     ],
     "biography": "Born into an educated Parsi family in Bombay in 1909 and earning his Cambridge physics doctorate under Ralph Fowler, Homi Bhabha made landmark contributions in QED—deriving relativistic electron-positron ('Bhabha') scattering (1935), co-formulating the Bhabha-Heitler cascade theory of cosmic-ray showers (1937), and independently proposing time dilation tests on cosmic muons. Stranded in India at WWII's outbreak (working initially with C.V. Raman at IISc Bangalore), he convinced Dorabji Tata Trust to establish TIFR (1945), chaired the Atomic Energy Commission (1948), and designed India's three-stage thorium-cycle nuclear strategy before dying in an Air India plane crash on Mont Blanc in 1966.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2688",
@@ -52125,8 +52239,8 @@
     "citation_detail": "Amrita Shah, Vikram Sarabhai: A Life (Penguin, 2007); ISRO / INSA Biographical Memoirs.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "12 August 1919 CE (Ahmedabad)",
     "death_text": "30 December 1971 CE (Kovalam)",
@@ -52141,8 +52255,10 @@
       "Established Thumba Equatorial Rocket Launching Station (1963) and IIM Ahmedabad (1961), fathering India's civilian space and satellite TV program"
     ],
     "biography": "Born into Ahmedabad's industrial-philanthropic Sarabhai family in 1919 and conducting cosmic-ray PhD research under C.V. Raman at IISc Bangalore and Cavendish Laboratory, Cambridge (1947), Vikram Sarabhai founded the Physical Research Laboratory (1947), ATIRA textile research institute, and co-founded IIM Ahmedabad (1961). Persuading Prime Minister Nehru and chairing INCOSPAR (1962) and Atomic Energy Commission after Bhabha's death (1966), he launched India's first sounding rocket from Thumba (1963) and championed rural educational satellite broadcasting (SITE) before his untimely death at Kovalam in December 1971.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2694",
@@ -52174,8 +52290,8 @@
     "citation_detail": "Kameshwar C. Wali, Chandra: A Biography of S. Chandrasekhar (Univ. of Chicago Press, 1991); Nobel Foundation Archives (1983 Physics).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "19 October 1910 CE (Lahore)",
     "death_text": "21 August 1995 CE (Chicago)",
@@ -52192,8 +52308,10 @@
       "Awarded the 1983 Nobel Prize in Physics for his mathematical theories of stellar structure and evolution"
     ],
     "biography": "Born in Lahore in 1910 (nephew of C.V. Raman) and educated at Presidency College, Madras before sailing in July 1930 to Cambridge—calculating during the sea voyage that electron-degenerate white dwarf stars above ~1.4 solar masses cannot resist gravitational collapse—S. Chandrasekhar endured Arthur Eddington's famous 1935 public rejection to establish relativistic astrophysics' cornerstone (the Chandrasekhar Limit). Teaching at the University of Chicago and Yerkes Observatory (driving four-decade edits of The Astrophysical Journal across white dwarfs, radiative transfer, black holes, and colliding gravitational waves), he won the 1983 Nobel Prize in Physics.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p2695",
@@ -52225,8 +52343,8 @@
     "citation_detail": "Nobel Foundation Archives (1968 Physiology or Medicine); INSA / MIT Archives.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "9 January 1922 CE (Raipur, Multan)",
     "death_text": "9 November 2011 CE (Concord, USA)",
@@ -52241,8 +52359,10 @@
       "Constructed the world's first wholly artificial functional gene (1970–1976), founding synthetic biology and PCR primer technology"
     ],
     "biography": "Born in the tiny village of Raipur in Multan district (Punjab) in 1922 to an agricultural revenue patwari clerk, Har Gobind Khorana studied chemistry at Punjab University Lahore under Mahan Singh before earning his PhD at Liverpool and pioneering nucleic acid synthesis alongside Alexander Todd, Wisconsin, and MIT. By synthesizing exact repeating ribonucleotide chains (like poly-UC) in the 1960s, he nailed down every triplet codon translation and start/stop signal—sharing the 1968 Nobel Prize in Medicine—before synthesizing the first complete functional gene in vitro in the 1970s.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p3001",
@@ -57798,8 +57918,8 @@
     "citation_detail": "Kamil V. Zvelebil, Companion Studies to Tamil Literature (1992); A.R. Venkatachalapathy, Bharati: A Poet of Modern Tamil.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "11 December 1882 CE (Ettayapuram)",
     "death_text": "11 September 1921 CE (Madras)",
@@ -57817,8 +57937,10 @@
       "Revolutionized modern Tamil poetry and journalistic prose—championing Purna Swaraj, women's emancipation ('Pudhumai Penn'), and annihilation of caste divisions"
     ],
     "biography": "Born at Ettayapuram (Thoothukudi) in 1882 and passing matriculation in Varanasi while absorbing Hindi, Sanskrit, and early Swadeshi currents, C. Subramania Bharati edited Swadesamitran and the fiery political weekly India (including pioneering Tamil political cartoons), fleeing into French Pondicherry exile (1908–1918) alongside Aurobindo and V.V.S. Iyer to escape British sedition warrants. Stripping Tamil verse of archaic elitist diction to unleash thunderous musical songs celebrating national independence, global freedom, fearless educated 'Modern Woman' (Pudhumai Penn), and casteless dignity, he died prematurely at age 38 after an injury from the Triplicane Parthasarathy temple elephant.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p3953",
@@ -57950,8 +58072,8 @@
     "citation_detail": "Subrata Dasgupta, Jagadis Chandra Bose and the Indian Response to Western Science (OUP, 1999); INSA Archives.",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "30 November 1858 CE (Mymensingh)",
     "death_text": "23 November 1937 CE (Giridih)",
@@ -57968,8 +58090,10 @@
       "Invented the ultra-sensitive Crescograph proving plants respond electrically and mechanically to environmental stimuli, and founded the Bose Institute (1917)"
     ],
     "biography": "Born in Mymensingh (Bikrampur, Bengal) in 1858 and studying under Lord Rayleigh at Cambridge before protesting discriminatory Indian-faculty salaries at Presidency College, Calcutta by refusing pay for three years, J.C. Bose constructed compact waveguide-horn transmitters demonstrating 5mm–25mm radio waves publicly in Calcutta Town Hall (1895) and at London's Royal Institution (1897)—patenting in 1904 the galena semiconductor crystal detector later praised by solid-state Nobelists. Turning after 1900 to biophysics and building the Crescograph (capable of 10,000x growth magnification) to reveal unified electro-physiological responses in Mimosa and Desmodium plants, he established Asia's first modern interdisciplinary research center, Bose Institute, in 1917.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   },
   {
     "id": "p3993",
@@ -58001,8 +58125,8 @@
     "citation_detail": "Krishna Dutta & Andrew Robinson, Rabindranath Tagore: The Myriad-Minded Man (1995); Nobel Foundation Archives (1913 Literature).",
     "confidence": "verified",
     "is_historical": true,
-    "verified": true,
-    "status": "published",
+    "verified": false,
+    "status": "draft",
     "identity_reviewed": true,
     "birth_text": "7 May 1861 CE (Jorasanko, Calcutta)",
     "death_text": "7 August 1941 CE (Calcutta)",
@@ -58021,7 +58145,9 @@
       "Founded Visva-Bharati University at Santiniketan (1901/1921) and renounced his British Knighthood in May 1919 protesting the Jallianwala Bagh massacre"
     ],
     "biography": "Born at Jorasanko Thakur Bari in Calcutta in 1861 to reformist philosopher Debendranath Tagore, Rabindranath Tagore transformed modern Bengali poetry, short stories, theatre, music (2,200+ Rabindra Sangeet songs), and later modernist painting across six decades of creativity. Receiving the 1913 Nobel Prize in Literature after translating Gitanjali into English prose-verse, founding the open-air ashram-university Visva-Bharati at Santiniketan and rural-reconstruction Sriniketan, renouncing his Knighthood in fearless moral protest against the 1919 Jallianwala Bagh massacre, and criticizing chauvinist hyper-nationalism worldwide, his Jana Gana Mana and Amar Shonar Bangla remain the national anthems of India and Bangladesh.",
-    "evidence_reviewed": true,
-    "editorial_approved": true
+    "evidence_reviewed": false,
+    "editorial_approved": false,
+    "needs_review": true,
+    "editorial_review_notes": "Retained in draft pending pinpoint chapter, page, epigraphic, or archival item locator."
   }
 ]

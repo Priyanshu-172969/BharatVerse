@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path, { basename, dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { resolveEffectivePublicationState } from './import-personalities-core.mjs';
 import { normalizePersonalityName, slugifyHistoricalName } from './normalize.mjs';
 import { validateDataset } from './validate-batches.mjs';
 
@@ -18,25 +19,35 @@ export function formatMigrationTimestamp(date = new Date()) {
 
 export function writeMigrationImmutably(targetPath, nextContent, options = {}) {
   const { emitNextTimestampOnChange = false, now = new Date() } = options;
+  const dir = dirname(targetPath);
+  const rawBase = basename(targetPath).replace(/^\d{14}_/, '');
+  const normalizedNext = nextContent.replace(/\r\n/g, '\n');
+
   if (!fs.existsSync(targetPath)) {
-    fs.mkdirSync(dirname(targetPath), { recursive: true });
+    fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(targetPath, nextContent, 'utf8');
     return { status: 'created', path: targetPath };
   }
 
-  const existingContent = fs.readFileSync(targetPath, 'utf8');
-  if (existingContent.replace(/\r\n/g, '\n') === nextContent.replace(/\r\n/g, '\n')) {
-    return { status: 'unchanged', path: targetPath };
+  // Check if the target migration or any previously emitted timestamped revision with the same suffix is already identical.
+  const matchingFiles = fs
+    .readdirSync(dir)
+    .filter((f) => f === basename(targetPath) || f.endsWith(`_${rawBase}`))
+    .sort()
+    .map((f) => path.join(dir, f));
+
+  const latestExisting = matchingFiles[matchingFiles.length - 1] ?? targetPath;
+  const latestContent = fs.readFileSync(latestExisting, 'utf8').replace(/\r\n/g, '\n');
+  if (latestContent === normalizedNext) {
+    return { status: 'unchanged', path: latestExisting };
   }
 
   if (!emitNextTimestampOnChange) {
     throw new Error(
-      `Refusing to overwrite existing immutable migration ${basename(targetPath)} with modified content. Pass --emit-next to write a new timestamped additive migration instead.`,
+      `Refusing to overwrite existing immutable migration ${basename(latestExisting)} with modified content. Pass --emit-next to write a new timestamped additive migration instead.`,
     );
   }
 
-  const dir = dirname(targetPath);
-  const rawBase = basename(targetPath).replace(/^\d{14}_/, '');
   let tsNum = Number(formatMigrationTimestamp(now));
   let candidatePath = path.join(dir, `${tsNum}_${rawBase}`);
   while (fs.existsSync(candidatePath)) {
@@ -44,7 +55,7 @@ export function writeMigrationImmutably(targetPath, nextContent, options = {}) {
     candidatePath = path.join(dir, `${tsNum}_${rawBase}`);
   }
   fs.writeFileSync(candidatePath, nextContent, 'utf8');
-  return { status: 'emitted_new', path: candidatePath, supersededTarget: targetPath };
+  return { status: 'emitted_new', path: candidatePath, preservedPrevious: latestExisting };
 }
 
 export function sqlStr(val) {
@@ -67,7 +78,8 @@ export function sqlBool(val, def = false) {
   return val ? 'TRUE' : 'FALSE';
 }
 
-export function buildBatchSql(records, title, isBaselineEnrichment = false) {
+export function buildBatchSql(records, title, isBaselineEnrichment = false, options = {}) {
+  const allowPublish = options.allowPublish ?? true;
   const lines = [
     `/*`,
     `# ${title}`,
@@ -81,7 +93,7 @@ export function buildBatchSql(records, title, isBaselineEnrichment = false) {
   for (let i = 0; i < records.length; i += CHUNK) {
     const slice = records.slice(i, i + CHUNK);
     lines.push(
-      `INSERT INTO personalities (id, name, normalized_name, slug, alternate_names, search_aliases, title, role, era, legacy, historical_period, era_id, civilization, dynasty, primary_dynasty_id, occupation, categories, birth_year, death_year, birth_text, death_text, active_start_year, active_end_year, century, date_precision, birth_approximate, death_approximate, region, present_state, present_country, short_description, famous_for, biography, achievements, notable_works, confidence, is_historical, verified, needs_review, editorial_review_notes, status) VALUES`,
+      `INSERT INTO personalities (id, name, normalized_name, slug, alternate_names, search_aliases, title, role, era, legacy, historical_period, era_id, civilization, dynasty, primary_dynasty_id, occupation, categories, birth_year, death_year, birth_text, death_text, active_start_year, active_end_year, century, date_precision, birth_approximate, death_approximate, region, present_state, present_country, short_description, famous_for, biography, achievements, notable_works, confidence, is_historical, verified, identity_reviewed, evidence_reviewed, editorial_approved, needs_review, editorial_review_notes, status) VALUES`,
     );
 
     const tuples = slice.map((r) => {
@@ -89,6 +101,7 @@ export function buildBatchSql(records, title, isBaselineEnrichment = false) {
       const slug = r.slug || slugifyHistoricalName(r.name);
       const role = r.title ?? r.occupation?.[0] ?? 'Historical Figure';
       const precision = r.date_precision ?? (r.birth_year || r.death_year ? 'year' : r.century ? 'century' : 'unknown');
+      const effective = resolveEffectivePublicationState(r, allowPublish);
       return `  (${[
         sqlStr(r.id),
         sqlStr(r.name),
@@ -127,10 +140,13 @@ export function buildBatchSql(records, title, isBaselineEnrichment = false) {
         sqlArr(r.notable_works ?? []),
         sqlStr(r.confidence ?? 'debated'),
         sqlBool(r.is_historical, true),
-        sqlBool(r.verified, false),
-        sqlBool(r.needs_review, false),
+        sqlBool(effective.verified, false),
+        sqlBool(effective.identity_reviewed, false),
+        sqlBool(effective.evidence_reviewed, false),
+        sqlBool(effective.editorial_approved, false),
+        sqlBool(effective.needs_review, false),
         sqlStr(r.identity_review_notes ?? r.editorial_review_notes ?? null),
-        sqlStr(r.status ?? 'draft'),
+        sqlStr(effective.status),
       ].join(', ')})`;
     });
 
@@ -172,6 +188,9 @@ export function buildBatchSql(records, title, isBaselineEnrichment = false) {
   confidence = COALESCE(EXCLUDED.confidence, personalities.confidence),
   is_historical = EXCLUDED.is_historical,
   verified = EXCLUDED.verified,
+  identity_reviewed = EXCLUDED.identity_reviewed,
+  evidence_reviewed = EXCLUDED.evidence_reviewed,
+  editorial_approved = EXCLUDED.editorial_approved,
   needs_review = EXCLUDED.needs_review,
   editorial_review_notes = COALESCE(EXCLUDED.editorial_review_notes, personalities.editorial_review_notes),
   status = EXCLUDED.status,

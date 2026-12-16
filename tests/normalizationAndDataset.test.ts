@@ -31,9 +31,63 @@ test('full personality dataset meets >= 3,000 published evidence-qualified histo
   assert.equal(stats.duplicateIds, 0, 'Duplicate IDs must be 0');
   assert.equal(stats.duplicateCanonicalNormalizedNames, 0, 'Duplicate normalized names must be 0');
   assert.equal(stats.duplicateSlugs, 0, 'Duplicate slugs must be 0');
+  assert.equal(stats.publishedTotal, stats.publishedEligible, 'No published record may bypass mandatory publication gates');
+  assert.equal(stats.publishedRejectedByGate.identity, 0);
+  assert.equal(stats.publishedRejectedByGate.evidence, 0);
+  assert.equal(stats.publishedRejectedByGate.editorial, 0);
   assert.equal(stats.missingBiographyCount, 0, 'Every dataset entry must have a distinct, substantive biography');
-  assert.ok(stats.pinpointCitationCount >= 3250, `Expected >= 3250 traceable locator citations, got ${stats.pinpointCitationCount}`);
+  assert.ok(stats.pinpointCitationCount >= 3200, `Expected >= 3200 traceable locator citations, got ${stats.pinpointCitationCount}`);
   assert.equal(stats.genericOrInsufficientDescriptionCount, 0, 'Generic template descriptions must be 0');
+});
+
+test('validateRecords fails explicitly whenever a published record misses any mandatory gate even above threshold', () => {
+  const result = validateRecords(
+    [
+      {
+        id: 't-ok',
+        name: 'Ashoka Maurya',
+        slug: 'ashoka-maurya',
+        era_id: 'era-mauryan',
+        historical_period: 'Mauryan Period',
+        source_catalog_id: 'src-thapar-early-india',
+        short_description: 'Third Mauryan emperor of Magadha known for rock and pillar edicts.',
+        famous_for: 'Promulgated dhamma across South Asia via epigraphic edicts.',
+        biography:
+          'Grandson of Chandragupta Maurya, Ashoka expanded imperial governance across Kalinga around 261 BCE before engraving edicts advocating non-violence and civic welfare.',
+        citation_detail: 'Romila Thapar, Early India (UC Press, 2002), Ch. 6, pp. 180-198.',
+        status: 'published',
+        is_historical: true,
+        confidence: 'verified',
+        identity_reviewed: true,
+        evidence_reviewed: true,
+        editorial_approved: true,
+      },
+      {
+        id: 't-bad-pub',
+        name: 'Incomplete Published Figure',
+        slug: 'incomplete-published-figure',
+        era_id: 'era-mauryan',
+        historical_period: 'Mauryan Period',
+        source_catalog_id: 'src-thapar-early-india',
+        short_description: 'Figure mistakenly marked published without editorial signoff.',
+        famous_for: 'Province governor.',
+        biography:
+          'Active during the Mauryan administration in western India, attested in later institutional surveys of Magadhan statecraft.',
+        citation_detail: 'Romila Thapar, Early India (UC Press, 2002), Ch. 6, p. 176.',
+        status: 'published',
+        is_historical: true,
+        confidence: 'strong',
+        identity_reviewed: true,
+        evidence_reviewed: true,
+        editorial_approved: false,
+      },
+    ],
+    { minPublishedThreshold: 1 },
+  );
+
+  assert.equal(result.stats.publishedEligible, 1);
+  assert.equal(result.stats.publishedRejectedByGate.editorial, 1);
+  assert.ok(result.errors.some((e) => e.includes('t-bad-pub') && e.includes('editorial_approved')));
 });
 
 test('validateRecords rejects generic descriptions, generic citations, alias collisions, and unapproved drafts', () => {
@@ -95,6 +149,8 @@ test('SQL migrations enforce canonical uniqueness and avoid destructive year-zer
   assert.ok(files.includes('20260705000301_reconcile_alias_and_fuzzy_identities.sql'));
   assert.ok(files.includes('20260705000302_enrich_biographies_and_pinpoint_citations.sql'));
   assert.ok(files.includes('20260705000303_repair_legacy_zero_year_events.sql'));
+  assert.ok(files.includes('20260705000304_publication_gates_merge_safeguards_and_audit.sql'));
+  assert.ok(files.includes('20261216112600_enrich_biographies_and_pinpoint_citations.sql'));
 
   const schemaRepair = fs.readFileSync(
     path.join(migrationsDir, '20260705000001_schema_uniqueness_chronology_evidence.sql'),

@@ -1,23 +1,58 @@
 /**
  * Import-safe pure helpers for BharatVerse personality dataset preparation.
- * This module never creates Supabase clients, never inspects environment secrets,
- * never terminates the host runtime, and never executes CLI entrypoints on import.
+ * Single authoritative source of truth for citation locator validation and
+ * public publication eligibility across the importer, migration generator,
+ * validator, and build-time sitemap generator.
+ *
+ * This module never creates Supabase clients, never reads env secrets,
+ * never terminates the host runtime, and never executes CLI entrypoints.
  */
 import { normalizePersonalityName, slugifyHistoricalName } from './normalize.mjs';
 
 const GENERIC_CITATION_RE =
-  /^(Biographical and historical record of|Documented in .+ reference corpus|Documented in historical scholarship\.?)/i;
+  /^(Biographical and historical record of|Documented in .+ reference corpus|Documented in historical scholarship\.?|Documented in Epigraphia Indica corpus|See\s+standard\b)/i;
+
+const MALFORMED_LOCATOR_RE =
+  /(?:\b(?:p|pp|ch|chap|vol|vols|pt|sec|no|folio|ms)\.\s*(?:\?+|tbd|n\/?a|0+(?:\s*[–\-]\s*0+)?\b|xx\?|placeholder)|\?\?\?)/i;
 
 export function hasPinpointLocator(detail) {
   if (!detail || typeof detail !== 'string') return false;
   const trimmed = detail.trim();
   if (trimmed.length < 28) return false;
   if (GENERIC_CITATION_RE.test(trimmed)) return false;
+  if (MALFORMED_LOCATOR_RE.test(trimmed)) return false;
 
-  // Require an identifiable bibliographic, archival, epigraphic, or primary-treatise locator
-  const locatorPattern =
-    /(?:entry\/topic on|(?:pp?|ch|chap|vol|vols|pt|sec|no|ed|trans|folio|ms)\.\s*[A-Za-z0-9IVXLCDM]+|\b(?:chapter|volume|part|section|book|sutra|verse|edict|pillar|rock|copper[- ]?plate|inscription|gazetteer|archive|catalogue|treatise|commentary|monograph|prashasti|prasasti|charter|grant|chronicle|memoir|sanad|farman)\b|\b(?:EI|CII|SII|ASIR|EC|HCIP|INSA|OUP)\b|\(\s*[^)]*\d{4}[^)]*\))/i;
-  return locatorPattern.test(trimmed);
+  const hasExplicitNumericOrRomanPrefix =
+    /(?:pp?|ch|chap|vol|vols|pt|sec|no|art|para|fol|folio|ms|plate)\.\s*(?:[IVXLCDM]+\b|\d+[a-z]?(?:\s*[–\-]\s*[A-Za-z0-9]+)?)/i.test(
+      trimmed,
+    );
+
+  const hasNumberedWordLocator =
+    /\b(?:chapter|volume|part|section|book|canto|kanda|mandala|parva|adhyaya|sutra|verse|edict|pillar|rock|copper[- ]?plate|inscription|grant|charter|sanad|farman|folio|catalogue|gazetteer|file|series|box|dossier|bundle)\s+(?:No\.?\s*)?(?:[IVXLCDM]+\b|[A-Za-z0-9./-]*\d+[A-Za-z0-9./-]*)/i.test(
+      trimmed,
+    );
+
+  const hasNamedEpigraphicCorpus =
+    /\b(?:EI|CII|SII|ASIR|EC|HCIP)\s+(?:Vol\.?\s*)?(?:[IVXLCDM]+|\d+)\b|\b(?:Major|Minor)\s+(?:Rock|Pillar)\s+Edict\s+[IVXLCDM\d]+\b/i.test(
+      trimmed,
+    );
+
+  const hasNamedMonographEntry = /entry\/topic on\s+[^:]{2,}:/i.test(trimmed);
+
+  const hasMultiVolumeEdition = /\b\d+\s+vols?\./i.test(trimmed);
+
+  // Named Title-Case inscription/prashasti (never bare lowercase "an inscription")
+  const hasTitledInscription =
+    /\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\s+(?:Inscription|Prashasti|Prasasti|Copper[- ]?Plate)\b/.test(trimmed);
+
+  return Boolean(
+    hasExplicitNumericOrRomanPrefix ||
+      hasNumberedWordLocator ||
+      hasNamedEpigraphicCorpus ||
+      hasNamedMonographEntry ||
+      hasMultiVolumeEdition ||
+      hasTitledInscription,
+  );
 }
 
 export function hasMeaningfulBiography(rec) {
@@ -28,27 +63,60 @@ export function hasMeaningfulBiography(rec) {
   return true;
 }
 
-export function isEligibleForPublicPublication(r) {
-  return Boolean(
-    r &&
-      r.status === 'published' &&
-      r.is_historical !== false &&
-      r.editorial_approved === true &&
-      r.evidence_reviewed === true &&
-      r.identity_reviewed === true &&
-      !r.needs_review &&
+export function evaluatePublicationGates(r) {
+  const shortDesc = typeof r?.short_description === 'string' ? r.short_description.trim() : '';
+  const famousFor = typeof r?.famous_for === 'string' ? r.famous_for.trim() : '';
+  const structOk = Boolean(r && r.id && r.name && r.era_id && shortDesc.length >= 25 && famousFor.length >= 5);
+  const historicalOk = r?.is_historical !== false && (r?.confidence ?? 'debated') !== 'legendary';
+  const identityOk = Boolean(r?.identity_reviewed === true && !r?.needs_review);
+  const evidenceOk = Boolean(
+    r?.evidence_reviewed === true &&
+      r?.source_catalog_id &&
       hasMeaningfulBiography(r) &&
-      hasPinpointLocator(r.citation_detail),
+      hasPinpointLocator(r?.citation_detail),
   );
+  const editorialOk = Boolean(r?.editorial_approved === true);
+  const eligible = structOk && historicalOk && identityOk && evidenceOk && editorialOk;
+
+  return { structOk, historicalOk, identityOk, evidenceOk, editorialOk, eligible };
+}
+
+export function isEligibleForPublicPublication(r) {
+  return Boolean(r && r.status === 'published' && evaluatePublicationGates(r).eligible);
+}
+
+export function resolveEffectivePublicationState(r, allowPublish = true) {
+  const gates = evaluatePublicationGates(r);
+  if (r?.status === 'archived') {
+    return {
+      status: 'archived',
+      verified: false,
+      needs_review: Boolean(r.needs_review),
+      identity_reviewed: Boolean(r.identity_reviewed),
+      evidence_reviewed: Boolean(r.evidence_reviewed),
+      editorial_approved: Boolean(r.editorial_approved),
+      gates,
+    };
+  }
+
+  const published = Boolean(allowPublish) && r?.status === 'published' && gates.eligible;
+  const publishedButRejected = r?.status === 'published' && !gates.eligible;
+  return {
+    status: published ? 'published' : 'draft',
+    verified: Boolean(published && (r.confidence === 'verified' || r.confidence === 'strong')),
+    needs_review: Boolean(r?.needs_review || publishedButRejected),
+    identity_reviewed: Boolean(r?.identity_reviewed),
+    evidence_reviewed: Boolean(r?.evidence_reviewed),
+    editorial_approved: Boolean(r?.editorial_approved),
+    gates,
+  };
 }
 
 export function buildImportRow(r, publish = false) {
   const norm = normalizePersonalityName(r.name);
   const slug = r.slug || slugifyHistoricalName(r.name);
-  // Default to 'draft' unless explicitly invoked with --publish AND all editorial/evidence gates pass.
-  const isApprovedForPublic = Boolean(publish) && isEligibleForPublicPublication(r);
-
-  const resolvedStatus = r.status === 'archived' ? 'archived' : isApprovedForPublic ? 'published' : 'draft';
+  // Default to 'draft' unless explicitly authorized via publish=true AND all shared gates pass.
+  const effective = resolveEffectivePublicationState(r, publish);
 
   return {
     id: r.id,
@@ -88,9 +156,12 @@ export function buildImportRow(r, publish = false) {
     notable_works: r.notable_works ?? [],
     confidence: r.confidence ?? 'debated',
     is_historical: r.is_historical ?? true,
-    verified: Boolean(isApprovedForPublic && (r.confidence === 'verified' || r.confidence === 'strong')),
-    needs_review: Boolean(r.needs_review),
+    verified: effective.verified,
+    identity_reviewed: effective.identity_reviewed,
+    evidence_reviewed: effective.evidence_reviewed,
+    editorial_approved: effective.editorial_approved,
+    needs_review: effective.needs_review,
     editorial_review_notes: r.identity_review_notes ?? r.editorial_review_notes ?? null,
-    status: resolvedStatus,
+    status: effective.status,
   };
 }

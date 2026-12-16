@@ -1,7 +1,12 @@
 import fs from 'node:fs';
 import path, { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { hasMeaningfulBiography, hasPinpointLocator } from './import-personalities-core.mjs';
+import {
+  evaluatePublicationGates,
+  hasMeaningfulBiography,
+  hasPinpointLocator,
+  isEligibleForPublicPublication,
+} from './import-personalities-core.mjs';
 import { normalizePersonalityName, slugifyHistoricalName } from './normalize.mjs';
 
 const VALID_ERAS = new Set([
@@ -106,6 +111,15 @@ export function validateRecords(allRecords, options = {}) {
       evidenceReviewed: 0,
       editoriallyApproved: 0,
       publishedEvidenceQualified: 0,
+    },
+    publishedTotal: 0,
+    publishedEligible: 0,
+    publishedRejectedByGate: {
+      structuralOrHistorical: 0,
+      identity: 0,
+      evidence: 0,
+      editorial: 0,
+      needsReview: 0,
     },
     draft: 0,
     archived: 0,
@@ -273,17 +287,55 @@ export function validateRecords(allRecords, options = {}) {
     const needsReview = Boolean(r.needs_review);
     if (needsReview) stats.unresolvedIdentityReviewCandidates++;
 
-    const identityOk = isStructValid && !hasAliasCollision && !needsReview && r.identity_reviewed === true;
+    const gateStatus = evaluatePublicationGates(r);
+    const identityOk = isStructValid && !hasAliasCollision && gateStatus.identityOk;
     if (identityOk) stats.gates.identityReviewed++;
 
-    const evidenceOk = Boolean(catEntry) && pinpointOk && bibOk && bioOk && !badDesc && r.evidence_reviewed === true;
+    const evidenceOk = Boolean(catEntry) && bibOk && !badDesc && gateStatus.evidenceOk;
     if (evidenceOk) stats.gates.evidenceReviewed++;
 
-    const editorialOk = status === 'published' && r.is_historical !== false && r.editorial_approved === true;
+    const editorialOk = status === 'published' && gateStatus.historicalOk && gateStatus.editorialOk;
     if (editorialOk) stats.gates.editoriallyApproved++;
 
-    if (isStructValid && identityOk && evidenceOk && editorialOk && conf !== 'legendary') {
-      stats.gates.publishedEvidenceQualified++;
+    const fullyEligible =
+      isEligibleForPublicPublication(r) &&
+      isStructValid &&
+      !hasAliasCollision &&
+      Boolean(catEntry) &&
+      bibOk &&
+      !badDesc;
+
+    if (status === 'published') {
+      stats.publishedTotal++;
+      if (fullyEligible) {
+        stats.publishedEligible++;
+        stats.gates.publishedEvidenceQualified++;
+      } else {
+        const failedReasons = [];
+        if (!isStructValid || !gateStatus.historicalOk) {
+          stats.publishedRejectedByGate.structuralOrHistorical++;
+          failedReasons.push('structural/historical');
+        }
+        if (!identityOk) {
+          stats.publishedRejectedByGate.identity++;
+          failedReasons.push('identity_reviewed');
+        }
+        if (needsReview) {
+          stats.publishedRejectedByGate.needsReview++;
+          failedReasons.push('needs_review=false');
+        }
+        if (!evidenceOk) {
+          stats.publishedRejectedByGate.evidence++;
+          failedReasons.push('evidence_reviewed/locator/biography');
+        }
+        if (!editorialOk) {
+          stats.publishedRejectedByGate.editorial++;
+          failedReasons.push('editorial_approved');
+        }
+        errors.push(
+          `[${r._batch}] Published record ${r.id} ("${r.name}") failed mandatory publication gate(s): ${failedReasons.join(', ')}`,
+        );
+      }
     }
 
     // Breakdown maps

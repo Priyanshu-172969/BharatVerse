@@ -1226,11 +1226,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/abhinavagupta</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/abhisara</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1726,11 +1721,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/amir-khusrau</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/amma-ii</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1812,11 +1802,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/anandaram-dhekial-phukan</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/anandavardhana</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2151,11 +2136,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/aryadeva</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/asadhara</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2342,11 +2322,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/avinita</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/avvaiyar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2837,11 +2812,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/basanti-devi-chittaranjan-das-s-wife</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/basaveshwara</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -3536,11 +3506,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/bodhidharma</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/bodhiruci</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3686,11 +3651,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/c-v-raman</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/c-vijayaraghavachariar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3722,11 +3682,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/chait-singh</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/chaitanya-mahaprabhu</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -3832,6 +3787,11 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/chandragupta-maurya</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bharatverse.org/people/chandrakirti</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -4066,11 +4026,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/d-d-kosambi</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/d-m-bose</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -4087,11 +4042,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/d-r-kaprekar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/dadabhai-naoroji</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -4626,6 +4576,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bharatverse.org/people/dignaga</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bharatverse.org/people/dilawar-khan-ghori</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -4737,6 +4692,11 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/dost-mohammad-khan-founder-of-bhopal</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bharatverse.org/people/dr-b-r-ambedkar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -4962,11 +4922,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/fathullah-imad-ul-mulk</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/faxian</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -5436,11 +5391,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/gopal-krishna-gokhale</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/gopal-nayak</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -5621,11 +5571,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/gulbadan-begum</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/gumani-pant</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -5761,11 +5706,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/h-d-sankalia</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/h-h-wilson</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -5892,11 +5832,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/hansaben-mehta</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/har-gobind-khorana</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -6221,11 +6156,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/homi-bhabha</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/hoshang-shah-ghori</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -6252,11 +6182,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/huvishka</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/hyder-ali</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -6297,11 +6222,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/ikhlas-khan-bijapur-general</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/ilango-adigal</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -6486,11 +6406,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/jagadish-chandra-bose</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/jagadish-chandra-boses-colleague-nagendra-chandra-nag</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -6532,11 +6447,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/jagjivan-das</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/jahanara-begum</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -6916,6 +6826,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bharatverse.org/people/jijabai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bharatverse.org/people/jimutavahana</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -6996,11 +6911,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/jnaneswar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/joao-de-castro</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -7022,11 +6932,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/john-allan-numismatist</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/john-marshall</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -7057,11 +6962,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/jyoti-prasad-agarwala</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/jyotirao-phule</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -7232,11 +7132,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/k-venkataraman</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/kabir</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -7412,11 +7307,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/kamban-kambar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/kambar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -7777,11 +7667,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/khajya-nayak</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/khan-abdul-ghaffar-khan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -8206,11 +8091,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/kumarajiva</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/kumaran-asan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -8452,11 +8332,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/lala-hardayal</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/lala-lajpat-rai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -8956,11 +8831,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/mahaviracharya</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/mahbub-ali-khan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -9282,11 +9152,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/mangaiyarkkarasiyar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/mangal-pandey</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -9682,11 +9547,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/mir-taqi-mir</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/mirabai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -10286,11 +10146,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/namdev</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/nammalvar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -10726,11 +10581,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/nilakantha-somayaji</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/nilambar-kamata</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -10987,11 +10837,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/padmapada</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/padmasambhava</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -11292,16 +11137,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/perin-captain-perinben-naoroji-captain</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/periyalvar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/periyar-e-v-ramasamy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -11696,11 +11531,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/prithviraj-chauhan</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/prithviraj-rathore-of-bikaner-pithal</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -11971,11 +11801,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/r-g-bhandarkar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/r-k-narayan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -12002,11 +11827,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/r-vaidyanathaswamy</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/rabindranath-tagore</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -12656,11 +12476,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/rani-abbakka</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/rani-avanti-bai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -13122,11 +12937,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/s-bhagavantam</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/s-chandrasekhar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -13616,22 +13426,12 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/sardar-vallabhbhai-patel</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/sardul-singh-of-jhunjhunu-shekhawati</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bharatverse.org/people/sariputta-shariputra</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/sarojini-naidu</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -13726,22 +13526,12 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/satyendra-nath-bose</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/satyendra-prasanna-sinha</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bharatverse.org/people/satyendranath-basu-alipore-1908</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/savitribai-phule</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -13772,11 +13562,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/sayanacharya</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/sekkizhar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -14021,11 +13806,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/shantarakshita</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/shanti-swarup-bhatnagar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -14107,11 +13887,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/sher-ali-khan</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/sher-shah-suri</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -14861,22 +14636,12 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/subhas-chandra-bose</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/subhatavarman</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bharatverse.org/people/subodh-mitra</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/subramania-bharati</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -15091,11 +14856,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/surdas</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/surendra-nath-sen</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -15217,11 +14977,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/swami-shraddhanand</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/swami-vivekananda</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -15521,16 +15276,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/thirumangai-alvar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/thiruvalluvar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/thunchaththu-ezhuthachan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -15557,11 +15302,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/timmarusu-mahapradhani-saluva-timmarusu</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/tipu-sultan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -15731,11 +15471,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/tukaram</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/tukoji-rao-holkar-i</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -15752,11 +15487,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/tulsi-sahab</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/tulsidas</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -16331,11 +16061,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/varahamihira</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/vardhamana-upadhyaya</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -16682,11 +16407,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/vijnaneshvara</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/vikram-sarabhai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -17096,11 +16816,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/xuanzang</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/y-g-bhave</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -17296,11 +17011,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bharatverse.org/people/yijing</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bharatverse.org/people/yijings-contemporary-xuanzhao</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -17367,11 +17077,6 @@
   </url>
   <url>
     <loc>https://bharatverse.org/people/zeb-un-nissa-makhfi</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bharatverse.org/people/ziauddin-barani</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
