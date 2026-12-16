@@ -2,6 +2,34 @@ import { formatDateRange, parsePeriodRange } from './dates';
 import { mapPersonalityCategoryToDomain } from './timelineEngine';
 import type { DynastyRow, EventRow, PersonalitySummaryRow, TimelineItem } from '../types/database';
 
+export type ChronologyFilter = 'all' | 'dated' | 'undated';
+
+export interface PersonalitiesDirectoryParams {
+  page: number;
+  pageSize: number;
+  search?: string;
+  period?: string;
+  eraId?: string;
+  category?: string;
+  dynasty?: string;
+  chronology?: ChronologyFilter;
+  sort?: 'featured' | 'name_asc' | 'chronological';
+}
+
+export function getPersonalitiesDirectoryDeps(params: PersonalitiesDirectoryParams): readonly unknown[] {
+  return [
+    params.page,
+    params.pageSize,
+    params.search ?? '',
+    params.period ?? 'all',
+    params.eraId ?? 'all',
+    params.category ?? 'all',
+    params.dynasty ?? 'all',
+    params.chronology ?? 'all',
+    params.sort ?? 'featured',
+  ];
+}
+
 export function orderByIdList<T extends { id: string }>(ids: string[], rows: T[]): T[] {
   const byId = new Map<string, T>(rows.map((r) => [r.id, r]));
   const ordered: T[] = [];
@@ -23,9 +51,11 @@ export async function fetchAllPaginatedPersonalities(
     to: number,
   ) => Promise<{ data: PersonalitySummaryRow[] | null; error: { message: string } | null }>,
   pageSize = 1000,
-  maxPages = 20,
+  maxPages = 50,
 ): Promise<{ data: PersonalitySummaryRow[] | null; error: string | null }> {
   const allRows: PersonalitySummaryRow[] = [];
+  let reachedEnd = false;
+
   for (let page = 0; page < maxPages; page++) {
     const from = page * pageSize;
     const to = from + pageSize - 1;
@@ -36,9 +66,18 @@ export async function fetchAllPaginatedPersonalities(
     const chunk = res.data ?? [];
     allRows.push(...chunk);
     if (chunk.length < pageSize) {
+      reachedEnd = true;
       break;
     }
   }
+
+  if (!reachedEnd) {
+    return {
+      data: null,
+      error: `Timeline personality dataset exceeded pagination safety limit (${maxPages * pageSize} records); partial truncation prevented.`,
+    };
+  }
+
   return { data: allRows, error: null };
 }
 

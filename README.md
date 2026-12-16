@@ -4,7 +4,7 @@ BharatVerse is a dedicated digital historical archive for discovering, exploring
 
 ## Scope & Editorial Focus
 
-BharatVerse is strictly focused on **history and historical people**:
+BharatVerse is focused on **history and historical people**:
 
 - Chronological historical events and milestones across ancient, classical, medieval, early modern, and modern Indian history
 - Historical biographies of rulers, scholars, mathematicians, astronomers, philosophers, physicians, architects, commanders, and freedom fighters
@@ -25,9 +25,10 @@ Contemporary politics, modern social commentary, and unrelated general-knowledge
 
 ```text
 ├── data/
-│   └── personalities/      # Versioned baseline enrichment + historical personality batches (3,404 records)
-├── public/                 # Favicon, robots.txt & sitemap.xml
-├── scripts/                # Test runner, dataset normalizer, validator & repeatable importer
+│   └── personalities/      # Reconciled baseline + batches (3,271 distinct records; 3,258 published) & source catalog (42 works)
+├── docs/                   # Alias identity reconciliation audit & editorial reports
+├── public/                 # Favicon, 1200x630 og-image.png, robots.txt & generated sitemap.xml
+├── scripts/                # Test runner, normalizer, 23-metric validator, sitemap & SQL generators, idempotent importer
 ├── src/
 │   ├── components/
 │   │   ├── brand/          # BharatVerse SVG logo & emblem
@@ -109,26 +110,34 @@ Run [`supabase/audit_database.sql`](supabase/audit_database.sql) in the Supabase
 
 ### 4. Dataset Validation & Idempotent Import Pipeline
 
-All version-controlled historical personality batches live under `data/personalities/` (`3,404` unique normalized historical personalities across `baseline-enrichment.json` and `batches/batch-01` through `batch-08`, each backed by a cataloged source in `source_catalog`).
+All version-controlled historical personality batches live under `data/personalities/` (`3,271` distinct normalized canonical personalities after alias/identity reconciliation across `baseline-enrichment.json` and `batches/batch-01` through `batch-08`, with `3,258` published evidence-qualified biographies backed by `42` works in `source-catalog.json`, `8` draft identity-review records, and `5` archived non-historical/off-scope records). See [`docs/ALIAS_IDENTITY_AUDIT.md`](docs/ALIAS_IDENTITY_AUDIT.md) for the full 46-pair alias collision audit.
 
 ```bash
-npm run validate:data                         # Validate uniqueness, slugs, eras, chronology & citations
-node scripts/generate-batch-migrations.mjs    # Deterministically regenerate batch SQL migrations
+npm run validate:data                         # Run 23-metric quality, biography & pinpoint citation checks
+npm run generate:sitemap                      # Generate clean canonical public/sitemap.xml for published entities
+node scripts/generate-batch-migrations.mjs    # Deterministically generate additive SQL migrations
 ```
 
-To upsert batches idempotently using an administrative service key (server/local CLI only):
+To preview database diffs (`--dry-run`) or upsert batches idempotently using an administrative service key (server/local CLI only — defaults new imports to `draft`, requiring `--publish` plus editorial/evidence gates to publish):
 
 ```bash
-SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/import-personalities.mjs
+SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/import-personalities.mjs --dry-run
+SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/import-personalities.mjs --publish
 ```
+
+Additive remediation migrations:
+- `20260705000301_reconcile_alias_and_fuzzy_identities.sql` — Safe identity merges, archival snapshots, and pending review entries
+- `20260705000302_enrich_biographies_and_pinpoint_citations.sql` — Full biographies, achievements, notable works, chronology text, and pinpoint citations
+- `20260705000303_repair_legacy_zero_year_events.sql` — Targeted chronology repair restoring unknown legacy zero-year events without touching valid `1 BCE` records
 
 ### 5. Development & Verification Commands
 
 ```bash
-npm run dev            # Start local Vite dev server
-npm run validate:data  # Validate 3,404+ personality records, citations & uniqueness
-npm run typecheck      # Run strict TypeScript check
-npm run lint           # Run ESLint across all TypeScript/TSX files
-npm run test           # Run full automated test suite
-npm run build          # Build optimized production bundle
+npm run dev              # Start local Vite dev server
+npm run validate:data    # Validate personality records, biographies, pinpoint citations & uniqueness
+npm run generate:sitemap # Rebuild public/sitemap.xml from published entities only
+npm run typecheck        # Run strict TypeScript check
+npm run lint             # Run ESLint across all TypeScript/TSX files
+npm run test             # Run full automated unit & regression test suite
+npm run build            # Rebuild sitemap (prebuild) and build production bundle
 ```

@@ -1,0 +1,380 @@
+[
+  {
+    "id": "src-thapar-early-india",
+    "source_title": "Early India: From the Origins to AD 1300",
+    "author_or_institution": "Romila Thapar",
+    "publication_info": "Berkeley: University of California Press / New Delhi: Penguin India, 2002; ISBN 9780520242258",
+    "evidence_type": "academic",
+    "url": "https://www.ucpress.edu/books/early-india/paper",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-singh-ancient-india",
+    "source_title": "A History of Ancient and Early Medieval India: From the Stone Age to the 12th Century",
+    "author_or_institution": "Upinder Singh",
+    "publication_info": "New Delhi: Pearson Longman, 2008; ISBN 9788131711200",
+    "evidence_type": "academic",
+    "url": "https://archive.org/details/historyofancient00upin",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-majumdar-hcip",
+    "source_title": "The History and Culture of the Indian People (Vols. I–XI)",
+    "author_or_institution": "R.C. Majumdar (General Editor)",
+    "publication_info": "Bombay: Bharatiya Vidya Bhavan, 1951–1977 (11-volume critical historical synthesis)",
+    "evidence_type": "academic",
+    "url": "https://archive.org/details/historyandcultureoftheindianpeople",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-sastri-south-india",
+    "source_title": "A History of South India: From Prehistoric Times to the Fall of Vijayanagar",
+    "author_or_institution": "K.A. Nilakanta Sastri",
+    "publication_info": "Madras / New Delhi: Oxford University Press, 1955 (4th ed., 1975); ISBN 9780195606867",
+    "evidence_type": "academic",
+    "url": "https://archive.org/details/historyofsouthin0000sast",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-sastri-cholas",
+    "source_title": "The Colas",
+    "author_or_institution": "K.A. Nilakanta Sastri",
+    "publication_info": "Madras: University of Madras Historical Series No. 9, 2nd rev. ed., 1955",
+    "evidence_type": "academic",
+    "url": "https://archive.org/details/TheColas",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-sharma-early-medieval",
+    "source_title": "Early Medieval Indian Society: A Study in Feudalisation",
+    "author_or_institution": "R.S. Sharma",
+    "publication_info": "Kolkata / Hyderabad: Orient Longman / Orient BlackSwan, 2001; ISBN 9788125025238",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-chandra-medieval",
+    "source_title": "History of Medieval India (800–1700)",
+    "author_or_institution": "Satish Chandra",
+    "publication_info": "Hyderabad: Orient BlackSwan, 2007; ISBN 9788125032267",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-richards-mughal",
+    "source_title": "The Mughal Empire (The New Cambridge History of India I.5)",
+    "author_or_institution": "John F. Richards",
+    "publication_info": "Cambridge: Cambridge University Press, 1993; ISBN 9780521251198",
+    "evidence_type": "academic",
+    "url": "https://www.cambridge.org/core/books/mughal-empire/6A71B1E1102344D7D07B2CE17B090C80",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-gordon-marathas",
+    "source_title": "The Marathas 1600–1818 (The New Cambridge History of India II.4)",
+    "author_or_institution": "Stewart Gordon",
+    "publication_info": "Cambridge: Cambridge University Press, 1993; ISBN 9780521268837",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-grewal-sikhs",
+    "source_title": "The Sikhs of the Punjab (The New Cambridge History of India II.3)",
+    "author_or_institution": "J.S. Grewal",
+    "publication_info": "Cambridge: Cambridge University Press, 1990 (rev. ed. 1998); ISBN 9780521637640",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-bandyopadhyay-modern",
+    "source_title": "From Plassey to Partition and After: A History of Modern India",
+    "author_or_institution": "Sekhar Bandyopadhyay",
+    "publication_info": "New Delhi: Orient BlackSwan, 2004 / 2nd ed. 2014; ISBN 9788125057239",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-chandra-freedom",
+    "source_title": "India's Struggle for Independence 1857–1947",
+    "author_or_institution": "Bipan Chandra, Mridula Mukherjee, Aditya Mukherjee, K.N. Panikkar & Sucheta Mahajan",
+    "publication_info": "New Delhi: Penguin Books India / Viking, 1989; ISBN 9780140107814",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-plofker-math",
+    "source_title": "Mathematics in India",
+    "author_or_institution": "Kim Plofker",
+    "publication_info": "Princeton, NJ: Princeton University Press, 2009; ISBN 9780691120676",
+    "evidence_type": "academic",
+    "url": "https://press.princeton.edu/books/hardcover/9780691120676/mathematics-in-india",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-sarma-astronomy",
+    "source_title": "History of Astronomy in India",
+    "author_or_institution": "S.N. Sen & K.S. Shukla (eds.)",
+    "publication_info": "New Delhi: Indian National Science Academy (INSA), 1985 / 2nd rev. ed. 2000",
+    "evidence_type": "academic",
+    "url": "https://insa.nic.in/",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-dasgupta-philosophy",
+    "source_title": "A History of Indian Philosophy (Vols. I–V)",
+    "author_or_institution": "Surendranath Dasgupta",
+    "publication_info": "Cambridge: Cambridge University Press, 1922–1955 (5 vols.)",
+    "evidence_type": "academic",
+    "url": "https://archive.org/details/historyofindianp01dasg",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-radhakrishnan-phil",
+    "source_title": "Indian Philosophy (Vols. I–II)",
+    "author_or_institution": "Sarvepalli Radhakrishnan",
+    "publication_info": "London / New Delhi: George Allen & Unwin / Oxford University Press India, 1923 & 1927 (Centenary ed. 2008); ISBN 9780195698411",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-winternitz-lit",
+    "source_title": "A History of Indian Literature (Vols. I–III)",
+    "author_or_institution": "Moriz Winternitz (trans. V. Srinivasa Sarma & Subhadra Jha)",
+    "publication_info": "Calcutta: University of Calcutta / Delhi: Motilal Banarsidass, rev. ed. 1981–1985",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-keith-sanskrit",
+    "source_title": "A History of Sanskrit Literature",
+    "author_or_institution": "Arthur Berriedale Keith",
+    "publication_info": "Oxford: Clarendon Press / Oxford University Press, 1920 (Delhi: Motilal Banarsidass repr. 1993)",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-zvelebil-tamil",
+    "source_title": "Companion Studies to the History of Tamil Literature",
+    "author_or_institution": "Kamil V. Zvelebil",
+    "publication_info": "Leiden: E.J. Brill (Handbuch der Orientalistik), 1992; ISBN 9789004093652",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-asi-epigraphia",
+    "source_title": "Epigraphia Indica (Vols. I–XLIII) & Corpus Inscriptionum Indicarum",
+    "author_or_institution": "Archaeological Survey of India (J. Burgess, E. Hultzsch, F. Kielhorn, D.C. Sircar et al.)",
+    "publication_info": "Calcutta / New Delhi: Superintendent Government Printing / Archaeological Survey of India, 1892–present",
+    "evidence_type": "inscriptions",
+    "url": "https://asi.nic.in/",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-asi-sii",
+    "source_title": "South Indian Inscriptions (Vols. I–XXXIV)",
+    "author_or_institution": "E. Hultzsch, V. Venkayya, H. Krishna Sastri & K.V. Subrahmanya Aiyer (eds.)",
+    "publication_info": "Madras / Mysore: Archaeological Survey of India (New Imperial Series), 1890–present",
+    "evidence_type": "inscriptions",
+    "url": "https://asi.nic.in/",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-numismatics-gupta",
+    "source_title": "Catalogue of the Coins of the Gupta Dynasties and of Sasanka, King of Gauda",
+    "author_or_institution": "John Allan",
+    "publication_info": "London: Trustees of the British Museum, Department of Coins and Medals, 1914",
+    "evidence_type": "coins",
+    "url": "https://www.britishmuseum.org/",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-numismatics-kushan",
+    "source_title": "Kushan, Kushano-Sasanian, and Kidarite Coins: A Catalogue of Coins from the American Numismatic Society",
+    "author_or_institution": "David Jongeward, Joe Cribb & Peter Donovan",
+    "publication_info": "New York: American Numismatic Society (Ancient Coins in North American Collections), 2015; ISBN 9780897223348",
+    "evidence_type": "coins",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-nai-archives",
+    "source_title": "National Archives of India — Historical Documents & Freedom Struggle Records",
+    "author_or_institution": "National Archives of India (Ministry of Culture, Government of India)",
+    "publication_info": "New Delhi: National Archives of India / Abhilekh Patal Repository (Home Political, Foreign & Mutiny Proceedings)",
+    "evidence_type": "primary",
+    "url": "https://nationalarchives.nic.in/",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-ignca-manuscripts",
+    "source_title": "IGNCA & National Mission for Manuscripts (Kriti Sampada Catalogue)",
+    "author_or_institution": "Indira Gandhi National Centre for the Arts",
+    "publication_info": "New Delhi: Ministry of Culture, Government of India — Kalakosa & Archival Manuscript Inventories",
+    "evidence_type": "literary",
+    "url": "https://www.ignca.gov.in/",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-brit-india-dict",
+    "source_title": "Dictionary of National Biography (India, Vols. I–IV)",
+    "author_or_institution": "S.P. Sen (ed.)",
+    "publication_info": "Calcutta: Institute of Historical Studies, 1972–1974 (4 vols.)",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-eaton-deccan",
+    "source_title": "A Social History of the Deccan, 1300–1761: Eight Indian Lives (The New Cambridge History of India I.8)",
+    "author_or_institution": "Richard M. Eaton",
+    "publication_info": "Cambridge: Cambridge University Press, 2005; ISBN 9780521254847",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-jackson-sultanate",
+    "source_title": "The Delhi Sultanate: A Political and Military History",
+    "author_or_institution": "Peter Jackson",
+    "publication_info": "Cambridge: Cambridge University Press, 1999; ISBN 9780521543293",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-baruah-assam",
+    "source_title": "A Comprehensive History of Assam",
+    "author_or_institution": "S.L. Baruah",
+    "publication_info": "New Delhi: Munshiram Manoharlal Publishers, 1985; ISBN 9788121502269",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-stein-kashmir",
+    "source_title": "Kalhana's Rajatarangini: A Chronicle of the Kings of Kashmir (Vols. I–II)",
+    "author_or_institution": "M.A. Stein (trans. & ed.)",
+    "publication_info": "Westminster / London: Archibald Constable & Co., 1900 (2 vols.)",
+    "evidence_type": "primary",
+    "url": "https://archive.org/details/kalhanasrajatara01steiuoft",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-mehta-ayurveda",
+    "source_title": "History of Indian Medicine (Vols. I–III) & Ayurveda History Studies",
+    "author_or_institution": "Girindranath Mukhopadhyaya / P.V. Sharma",
+    "publication_info": "Calcutta: University of Calcutta, 1923–1929 / Varanasi: Chaukhambha Orientalia, 1992",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-jaini-jain",
+    "source_title": "The Jaina Path of Purification",
+    "author_or_institution": "Padmanabh S. Jaini",
+    "publication_info": "Berkeley: University of California Press, 1979; ISBN 9780520034594",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-hirakawa-buddhism",
+    "source_title": "A History of Indian Buddhism: From Sakyamuni to Early Mahayana",
+    "author_or_institution": "Akira Hirakawa (trans. & ed. Paul Groner)",
+    "publication_info": "Honolulu: University of Hawaii Press (Asian Studies at Hawaii No. 36), 1990; ISBN 9780824812034",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-barnett-colonial",
+    "source_title": "The Cambridge History of India (Vols. V–VI) & Oxford History of the British Empire",
+    "author_or_institution": "H.H. Dodwell & P.J. Marshall (eds.)",
+    "publication_info": "Cambridge: Cambridge University Press, 1929–1932 / Oxford: Oxford University Press, 1998",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-forbes-women",
+    "source_title": "Women in Modern India (The New Cambridge History of India IV.2)",
+    "author_or_institution": "Geraldine Forbes",
+    "publication_info": "Cambridge: Cambridge University Press, 1996; ISBN 9780521268127",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-fleet-cii-gupta",
+    "source_title": "Corpus Inscriptionum Indicarum Vol. III: Inscriptions of the Early Gupta Kings and Their Successors",
+    "author_or_institution": "John Faithfull Fleet",
+    "publication_info": "Calcutta: Superintendent of Government Printing, 1888 (ASI)",
+    "evidence_type": "inscriptions",
+    "url": "https://asi.nic.in/",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-kangle-arthashastra",
+    "source_title": "The Kautiliya Arthasastra (Part I Sanskrit Text, Part II Translation, Part III Critical Study)",
+    "author_or_institution": "R.P. Kangle",
+    "publication_info": "Bombay: University of Bombay Studies, 1960–1965 (3 vols.; Delhi: Motilal Banarsidass repr.)",
+    "evidence_type": "primary",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-kane-dharmasastra",
+    "source_title": "History of Dharmasastra: Ancient and Mediaeval Religious and Civil Law (Vols. I–V)",
+    "author_or_institution": "Pandurang Vaman Kane",
+    "publication_info": "Poona: Bhandarkar Oriental Research Institute (Government Oriental Series Class B, No. 6), 1930–1962",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-rice-epigraphia-carnatica",
+    "source_title": "Epigraphia Carnatica (Vols. I–XII)",
+    "author_or_institution": "B. Lewis Rice & R. Narasimhachar (eds.)",
+    "publication_info": "Bangalore / Mysore: Mysore Government Central Press / Archaeological Survey of Mysore, 1886–1923",
+    "evidence_type": "inscriptions",
+    "url": "https://asi.nic.in/",
+    "confidence": "verified"
+  },
+  {
+    "id": "src-beveridge-akbarnama",
+    "source_title": "The Akbarnama of Abu-l-Fazl (Vols. I–III)",
+    "author_or_institution": "Abu'l-Fazl ibn Mubarak (trans. Henry Beveridge)",
+    "publication_info": "Calcutta: Asiatic Society of Bengal (Bibliotheca Indica Series 138), 1897–1921",
+    "evidence_type": "primary",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-sen-1857",
+    "source_title": "Eighteen Fifty-Seven",
+    "author_or_institution": "Surendra Nath Sen",
+    "publication_info": "New Delhi: Publications Division, Ministry of Information & Broadcasting, Government of India, 1957",
+    "evidence_type": "academic",
+    "url": null,
+    "confidence": "verified"
+  },
+  {
+    "id": "src-sircar-select-inscriptions",
+    "source_title": "Select Inscriptions Bearing on Indian History and Civilization (Vols. I–II)",
+    "author_or_institution": "Dineshchandra Sircar",
+    "publication_info": "Calcutta: University of Calcutta (1942; 2nd ed. 1965) / Delhi: Motilal Banarsidass (Vol. II, 1983)",
+    "evidence_type": "inscriptions",
+    "url": null,
+    "confidence": "verified"
+  }
+]

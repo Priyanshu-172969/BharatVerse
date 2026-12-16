@@ -181,6 +181,8 @@ export type PersonalitySummaryRow = Pick<
   | 'death_year'
   | 'birth_text'
   | 'death_text'
+  | 'century'
+  | 'date_precision'
   | 'active_start_year'
   | 'active_end_year'
   | 'verified'

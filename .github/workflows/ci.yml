@@ -29,6 +29,9 @@ jobs:
       - name: Validate historical personality dataset
         run: npm run validate:data
 
+      - name: Generate dynamic published sitemap
+        run: npm run generate:sitemap
+
       - name: TypeScript typecheck
         run: npm run typecheck
 

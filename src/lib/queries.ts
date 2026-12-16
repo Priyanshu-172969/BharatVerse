@@ -3,8 +3,14 @@ import { supabase, isSupabaseConfigured, supabaseConfigError } from './supabase'
 import {
   buildTimelineItems,
   fetchAllPaginatedPersonalities,
+  getPersonalitiesDirectoryDeps,
   orderByIdList,
+  type ChronologyFilter,
+  type PersonalitiesDirectoryParams,
 } from './queryHelpers';
+
+export { getPersonalitiesDirectoryDeps, type ChronologyFilter, type PersonalitiesDirectoryParams };
+import { expandCategoryFilterValues } from './categoryTaxonomy';
 import type {
   ArchiveStats,
   CollectionRow,
@@ -87,7 +93,7 @@ const EVENT_SUMMARY_COLS =
   'id,slug,title,year,end_year,date_precision,date_display,is_approximate,category,event_type,civilization_id,era_id,dynasty_id,confidence,summary,reading_time_min,location,image_url,featured,status';
 
 const PERSONALITY_SUMMARY_COLS =
-  'id,slug,name,alternate_names,title,role,era,era_id,primary_dynasty_id,region,is_historical,legacy,short_description,famous_for,historical_period,dynasty,occupation,categories,birth_year,death_year,birth_text,death_text,active_start_year,active_end_year,verified,featured,image_url,thumbnail_url';
+  'id,slug,name,alternate_names,title,role,era,era_id,primary_dynasty_id,region,is_historical,legacy,short_description,famous_for,historical_period,dynasty,occupation,categories,birth_year,death_year,birth_text,death_text,century,date_precision,active_start_year,active_end_year,verified,featured,image_url,thumbnail_url';
 
 // ─── Eras ─────────────────────────────────────────────────────────────────────
 
@@ -363,24 +369,23 @@ export function useDynastyRelations(dynasty: DynastyRow | null) {
 
 // ─── Personalities (Server-Side Paginated Directory + Profile) ───────────────
 
-export interface PersonalitiesDirectoryParams {
-  page: number;
-  pageSize: number;
-  search?: string;
-  period?: string;
-  eraId?: string;
-  category?: string;
-  dynasty?: string;
-  sort?: 'featured' | 'name_asc' | 'chronological';
-}
-
 export interface PaginatedPersonalities {
   items: PersonalitySummaryRow[];
   total: number;
 }
 
 export function usePersonalitiesDirectory(params: PersonalitiesDirectoryParams) {
-  const { page, pageSize, search, period, eraId, category, dynasty, sort = 'featured' } = params;
+  const {
+    page,
+    pageSize,
+    search,
+    period,
+    eraId,
+    category,
+    dynasty,
+    chronology = 'all',
+    sort = 'featured',
+  } = params;
 
   return useSupabaseQuery<PaginatedPersonalities>(async () => {
     const from = page * pageSize;
@@ -410,11 +415,20 @@ export function usePersonalitiesDirectory(params: PersonalitiesDirectoryParams) 
     }
 
     if (category && category !== 'all') {
-      query = query.contains('categories', [category]);
+      const expandedCategories = expandCategoryFilterValues(category);
+      if (expandedCategories.length > 0) {
+        query = query.overlaps('categories', expandedCategories);
+      }
     }
 
     if (dynasty && dynasty !== 'all') {
       query = query.ilike('dynasty', `%${dynasty}%`);
+    }
+
+    if (chronology === 'undated') {
+      query = query.is('birth_year', null).is('death_year', null).is('active_start_year', null);
+    } else if (chronology === 'dated') {
+      query = query.or('birth_year.not.is.null,death_year.not.is.null,active_start_year.not.is.null');
     }
 
     if (sort === 'chronological') {
@@ -439,7 +453,7 @@ export function usePersonalitiesDirectory(params: PersonalitiesDirectoryParams) 
       },
       error: null,
     };
-  }, [page, pageSize, search, period, category, dynasty, sort]);
+  }, getPersonalitiesDirectoryDeps(params));
 }
 
 export function useFeaturedPersonalities(limit = 8) {

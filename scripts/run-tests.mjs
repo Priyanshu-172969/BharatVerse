@@ -18,6 +18,7 @@ await build({
   bundle: true,
   platform: 'node',
   format: 'esm',
+  packages: 'external',
   target: 'node20',
   logLevel: 'silent',
 });

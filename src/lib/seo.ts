@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 
+const SITE_ORIGIN = 'https://bharatverse.org';
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 const DEFAULT_TITLE = 'BharatVerse — Digital Archive of Indian History';
 const DEFAULT_DESCRIPTION =
   'Explore the history of the Indian subcontinent across millennia through verified chronologies, historical figures, dynasties, places, and primary evidence.';
@@ -14,8 +16,9 @@ function setMeta(selector: string, attribute: 'name' | 'property', key: string, 
   el.setAttribute('content', content);
 }
 
-export function buildCanonicalUrl(pathname: string, origin = 'https://bharatverse.org'): string {
-  const cleanPath = pathname.startsWith('/') ? pathname : `/${pathname}`;
+export function buildCanonicalUrl(pathname: string, origin = SITE_ORIGIN): string {
+  const pathOnly = pathname.split('?')[0].split('#')[0];
+  const cleanPath = pathOnly.startsWith('/') ? pathOnly : `/${pathOnly}`;
   const normalized = cleanPath.length > 1 ? cleanPath.replace(/\/+$/, '') : '/';
   return `${origin.replace(/\/+$/, '')}${normalized}`;
 }
@@ -31,8 +34,10 @@ export function usePageMetadata(title?: string, description?: string) {
     setMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle);
     setMeta('meta[property="og:description"]', 'property', 'og:description', desc);
     setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', DEFAULT_OG_IMAGE);
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', desc);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', DEFAULT_OG_IMAGE);
 
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {

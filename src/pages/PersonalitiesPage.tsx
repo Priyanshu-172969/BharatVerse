@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { User, ArrowRight, Search, BadgeCheck, X } from 'lucide-react';
-import { usePersonalitiesDirectory } from '../lib/queries';
+import { useEras, usePersonalitiesDirectory, type ChronologyFilter } from '../lib/queries';
+import { DIRECTORY_CATEGORY_OPTIONS, formatCategoryLabel } from '../lib/categoryTaxonomy';
 import { formatDateRange } from '../lib/dates';
 import { usePageMetadata } from '../lib/seo';
 import { SkeletonGrid } from '../components/ui/Skeletons';
@@ -19,19 +20,6 @@ const PERIOD_OPTIONS = [
   { value: 'Modern', label: 'Modern India' },
 ];
 
-const CATEGORY_OPTIONS = [
-  { value: 'all', label: 'All Roles & Disciplines' },
-  { value: 'Ruler', label: 'Rulers & Monarchs' },
-  { value: 'Military', label: 'Military Commanders' },
-  { value: 'Scholar', label: 'Scholars & Grammarians' },
-  { value: 'Mathematician', label: 'Mathematicians' },
-  { value: 'Astronomer', label: 'Astronomers' },
-  { value: 'Philosopher', label: 'Philosophers' },
-  { value: 'Physician', label: 'Physicians & Surgeons' },
-  { value: 'Poet', label: 'Poets & Writers' },
-  { value: 'Administrator', label: 'Administrators & Strategists' },
-];
-
 export function PersonalitiesPage() {
   usePageMetadata(
     'Historical Figures',
@@ -41,11 +29,17 @@ export function PersonalitiesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchInput, setSearchInput] = useState(searchParams.get('q') ?? '');
   const [debouncedSearch, setDebouncedSearch] = useState(searchParams.get('q') ?? '');
+  const [eraId, setEraId] = useState(searchParams.get('era') ?? 'all');
   const [period, setPeriod] = useState(searchParams.get('period') ?? 'all');
   const [category, setCategory] = useState(searchParams.get('category') ?? 'all');
   const [dynasty, setDynasty] = useState(searchParams.get('dynasty') ?? 'all');
+  const [chronology, setChronology] = useState<ChronologyFilter>(
+    (searchParams.get('chronology') as ChronologyFilter) ?? 'all',
+  );
   const [sort, setSort] = useState<'featured' | 'name_asc' | 'chronological'>('featured');
   const [page, setPage] = useState(0);
+
+  const { data: erasData } = useEras();
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -58,19 +52,23 @@ export function PersonalitiesPage() {
   useEffect(() => {
     const next = new URLSearchParams();
     if (debouncedSearch.trim()) next.set('q', debouncedSearch.trim());
+    if (eraId !== 'all') next.set('era', eraId);
     if (period !== 'all') next.set('period', period);
     if (category !== 'all') next.set('category', category);
     if (dynasty !== 'all') next.set('dynasty', dynasty);
+    if (chronology !== 'all') next.set('chronology', chronology);
     setSearchParams(next, { replace: true });
-  }, [debouncedSearch, period, category, dynasty, setSearchParams]);
+  }, [debouncedSearch, eraId, period, category, dynasty, chronology, setSearchParams]);
 
   const { data, loading, error, refetch } = usePersonalitiesDirectory({
     page,
     pageSize: PAGE_SIZE,
     search: debouncedSearch,
+    eraId,
     period,
     category,
     dynasty,
+    chronology,
     sort,
   });
 
@@ -81,18 +79,22 @@ export function PersonalitiesPage() {
   const clearFilters = () => {
     setSearchInput('');
     setDebouncedSearch('');
+    setEraId('all');
     setPeriod('all');
     setCategory('all');
     setDynasty('all');
+    setChronology('all');
     setSort('featured');
     setPage(0);
   };
 
   const hasFilters =
     searchInput.trim().length > 0 ||
+    eraId !== 'all' ||
     period !== 'all' ||
     category !== 'all' ||
-    dynasty !== 'all';
+    dynasty !== 'all' ||
+    chronology !== 'all';
 
   return (
     <div className="container-content py-16">
@@ -131,13 +133,30 @@ export function PersonalitiesPage() {
         </div>
 
         <select
+          value={eraId}
+          onChange={(e) => {
+            setEraId(e.target.value);
+            setPage(0);
+          }}
+          aria-label="Filter by historical era"
+          className="rounded-btn border border-white/[0.08] bg-charcoal-50/60 px-3 py-2 font-body text-sm text-ink focus:border-bronze/40 focus:outline-none lg:col-span-2"
+        >
+          <option value="all">All Historical Eras</option>
+          {(erasData ?? []).map((er) => (
+            <option key={er.id} value={er.id}>
+              {er.name}
+            </option>
+          ))}
+        </select>
+
+        <select
           value={period}
           onChange={(e) => {
             setPeriod(e.target.value);
             setPage(0);
           }}
           aria-label="Filter by historical period"
-          className="rounded-btn border border-white/[0.08] bg-charcoal-50/60 px-3 py-2 font-body text-sm text-ink focus:border-bronze/40 focus:outline-none lg:col-span-3"
+          className="rounded-btn border border-white/[0.08] bg-charcoal-50/60 px-3 py-2 font-body text-sm text-ink focus:border-bronze/40 focus:outline-none lg:col-span-2"
         >
           {PERIOD_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -153,13 +172,27 @@ export function PersonalitiesPage() {
             setPage(0);
           }}
           aria-label="Filter by occupation or category"
-          className="rounded-btn border border-white/[0.08] bg-charcoal-50/60 px-3 py-2 font-body text-sm text-ink focus:border-bronze/40 focus:outline-none lg:col-span-3"
+          className="rounded-btn border border-white/[0.08] bg-charcoal-50/60 px-3 py-2 font-body text-sm text-ink focus:border-bronze/40 focus:outline-none lg:col-span-2"
         >
-          {CATEGORY_OPTIONS.map((opt) => (
+          {DIRECTORY_CATEGORY_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
               {opt.label}
             </option>
           ))}
+        </select>
+
+        <select
+          value={chronology}
+          onChange={(e) => {
+            setChronology(e.target.value as ChronologyFilter);
+            setPage(0);
+          }}
+          aria-label="Filter by chronological date availability"
+          className="rounded-btn border border-white/[0.08] bg-charcoal-50/60 px-3 py-2 font-body text-sm text-ink focus:border-bronze/40 focus:outline-none lg:col-span-1"
+        >
+          <option value="all">All Dates</option>
+          <option value="dated">Dated</option>
+          <option value="undated">Undated</option>
         </select>
 
         <select
@@ -169,7 +202,7 @@ export function PersonalitiesPage() {
             setPage(0);
           }}
           aria-label="Sort historical figures"
-          className="rounded-btn border border-white/[0.08] bg-charcoal-50/60 px-3 py-2 font-body text-sm text-ink focus:border-bronze/40 focus:outline-none lg:col-span-2"
+          className="rounded-btn border border-white/[0.08] bg-charcoal-50/60 px-3 py-2 font-body text-sm text-ink focus:border-bronze/40 focus:outline-none lg:col-span-1"
         >
           <option value="featured">Featured First</option>
           <option value="chronological">Chronological</option>
@@ -214,7 +247,9 @@ export function PersonalitiesPage() {
               const dateText =
                 p.birth_year || p.death_year
                   ? formatDateRange(p.birth_year, p.death_year, { approximate: true })
-                  : p.era ?? p.historical_period ?? '';
+                  : p.active_start_year || p.active_end_year
+                    ? formatDateRange(p.active_start_year, p.active_end_year, { approximate: true })
+                    : p.birth_text || p.century || `${p.historical_period ?? 'Historical Record'} · Exact dates unrecorded`;
               const description =
                 p.short_description ?? p.famous_for ?? p.legacy ?? '';
 
@@ -268,7 +303,7 @@ export function PersonalitiesPage() {
                     <div className="flex flex-wrap gap-1.5">
                       {(p.categories ?? []).slice(0, 2).map((cat) => (
                         <span key={cat} className="chip text-[10px]">
-                          {cat}
+                          {formatCategoryLabel(cat)}
                         </span>
                       ))}
                     </div>

@@ -592,6 +592,18 @@ export function TimelinePage() {
           <X className="h-3.5 w-3.5" /> Clear all filters
         </button>
       )}
+
+      <div className="rounded-btn border border-white/[0.06] bg-charcoal-100/50 p-3">
+        <p className="mb-1.5 font-body text-[11px] leading-relaxed text-ink-muted">
+          Figures lacking corroborated birth or active-period years are omitted from the numeric axis rather than assigned speculative dates.
+        </p>
+        <Link
+          to="/people?chronology=undated"
+          className="inline-flex items-center gap-1 font-body text-xs font-medium text-bronze hover:text-bronze-light"
+        >
+          Browse undated personalities →
+        </Link>
+      </div>
     </div>
   );
 
