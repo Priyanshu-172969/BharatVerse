@@ -110,13 +110,15 @@ Run [`supabase/audit_database.sql`](supabase/audit_database.sql) in the Supabase
 
 ### 4. Dataset Validation & Idempotent Import Pipeline
 
-All version-controlled historical personality batches live under `data/personalities/` (`3,271` distinct normalized canonical personalities after alias/identity reconciliation across `baseline-enrichment.json` and `batches/batch-01` through `batch-08`, with `3,258` published evidence-qualified biographies backed by `42` works in `source-catalog.json`, `8` draft identity-review records, and `5` archived non-historical/off-scope records). See [`docs/ALIAS_IDENTITY_AUDIT.md`](docs/ALIAS_IDENTITY_AUDIT.md) for the full 46-pair alias collision audit.
+All version-controlled historical personality batches live under `data/personalities/` (`3,271` distinct normalized canonical personalities after alias/identity reconciliation across `baseline-enrichment.json` and `batches/batch-01` through `batch-08`, with `3,258` `status: 'published'` rows — `3,254` passing strict automated locator and approval gate checks — backed by `42` works in `source-catalog.json`, `8` draft identity-review records, and `5` archived non-historical/off-scope records). See [`docs/ALIAS_IDENTITY_AUDIT.md`](docs/ALIAS_IDENTITY_AUDIT.md) for the full 46-pair alias collision audit.
 
 ```bash
-npm run validate:data                         # Run 23-metric quality, biography & pinpoint citation checks
-npm run generate:sitemap                      # Generate clean canonical public/sitemap.xml for published entities
-node scripts/generate-batch-migrations.mjs    # Deterministically generate additive SQL migrations
+npm run validate:data                         # Run 23-metric structural & locator checks
+npm run generate:sitemap                      # Generate repository-seeded build-time public/sitemap.xml (uses approved repo records only)
+node scripts/generate-batch-migrations.mjs    # Verify immutable migrations or emit new timestamped additive SQL (--emit-next)
 ```
+
+> **Note on `public/sitemap.xml`:** The sitemap is generated deterministically at build time (`prebuild`) from the repository's version-controlled JSON datasets and seeded SQL migrations—never by querying the live database at build time or bundling service credentials. Only historical records passing all approval gates (`status = published`, `is_historical = true`, `identity_reviewed`, `evidence_reviewed`, `editorial_approved`, `!needs_review`) are included.
 
 To preview database diffs (`--dry-run`) or upsert batches idempotently using an administrative service key (server/local CLI only — defaults new imports to `draft`, requiring `--publish` plus editorial/evidence gates to publish):
 

@@ -1,8 +1,12 @@
 import fs from 'node:fs';
-import path from 'node:path';
+import path, { basename, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
-import { normalizePersonalityName, slugifyHistoricalName } from './normalize.mjs';
-import { isPinpointCitation, isSufficientBiography, validateDataset } from './validate-batches.mjs';
+import { normalizePersonalityName } from './normalize.mjs';
+import { buildImportRow } from './import-personalities-core.mjs';
+import { validateDataset } from './validate-batches.mjs';
+
+export { buildImportRow };
 
 function loadBatchRecords(batchArg) {
   const records = [];
@@ -21,68 +25,6 @@ function loadBatchRecords(batchArg) {
     records.push(...items.map((r) => ({ ...r, _sourceFile: file })));
   }
   return records;
-}
-
-export function buildImportRow(r, publish) {
-  const norm = normalizePersonalityName(r.name);
-  const slug = r.slug || slugifyHistoricalName(r.name);
-  // Enforce editorial qualification gate: --publish only publishes editorially approved historical entries
-  const isApprovedForPublic =
-    publish &&
-    r.status === 'published' &&
-    r.is_historical !== false &&
-    r.editorial_approved === true &&
-    r.evidence_reviewed === true &&
-    r.identity_reviewed === true &&
-    !r.needs_review &&
-    isSufficientBiography(r) &&
-    isPinpointCitation(r.citation_detail);
-
-  const resolvedStatus = r.status === 'archived' ? 'archived' : isApprovedForPublic ? 'published' : 'draft';
-
-  return {
-    id: r.id,
-    name: r.name,
-    normalized_name: norm,
-    slug,
-    alternate_names: r.alternate_names ?? [],
-    search_aliases: r.search_aliases ?? [],
-    title: r.title ?? null,
-    role: r.title ?? r.occupation?.[0] ?? 'Historical Figure',
-    era: r.historical_period,
-    legacy: r.famous_for,
-    historical_period: r.historical_period,
-    era_id: r.era_id,
-    civilization: r.civilization ?? null,
-    dynasty: r.dynasty ?? null,
-    primary_dynasty_id: r.primary_dynasty_id ?? null,
-    occupation: r.occupation ?? [],
-    categories: r.categories ?? [],
-    birth_year: r.birth_year === 0 ? null : r.birth_year ?? null,
-    death_year: r.death_year === 0 ? null : r.death_year ?? null,
-    birth_text: r.birth_text ?? null,
-    death_text: r.death_text ?? null,
-    active_start_year: r.active_start_year === 0 ? null : r.active_start_year ?? null,
-    active_end_year: r.active_end_year === 0 ? null : r.active_end_year ?? null,
-    century: r.century ?? null,
-    date_precision: r.date_precision ?? (r.birth_year || r.death_year ? 'year' : r.century ? 'century' : 'unknown'),
-    birth_approximate: r.birth_approximate ?? true,
-    death_approximate: r.death_approximate ?? true,
-    region: r.region ?? null,
-    present_state: r.present_state ?? null,
-    present_country: r.present_country ?? 'India',
-    short_description: r.short_description,
-    famous_for: r.famous_for,
-    biography: r.biography ?? null,
-    achievements: r.achievements ?? [],
-    notable_works: r.notable_works ?? [],
-    confidence: r.confidence ?? 'debated',
-    is_historical: r.is_historical ?? true,
-    verified: Boolean(isApprovedForPublic && (r.confidence === 'verified' || r.confidence === 'strong')),
-    needs_review: Boolean(r.needs_review),
-    editorial_review_notes: r.identity_review_notes ?? r.editorial_review_notes ?? null,
-    status: resolvedStatus,
-  };
 }
 
 export async function runDatabaseDryRunDiff(supabase, records) {
@@ -315,10 +257,12 @@ export async function main() {
   }
 }
 
-if (
-  process.argv[1] &&
-  (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/')}` ||
-    process.argv[1].endsWith('import-personalities.mjs'))
-) {
+const argvPath = process.argv[1];
+const isDirectCli =
+  Boolean(argvPath) &&
+  basename(argvPath) === 'import-personalities.mjs' &&
+  import.meta.url === pathToFileURL(resolve(argvPath)).href;
+
+if (isDirectCli) {
   await main();
 }

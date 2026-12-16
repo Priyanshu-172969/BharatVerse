@@ -1,7 +1,51 @@
 import fs from 'node:fs';
-import path from 'node:path';
+import path, { basename, dirname, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { normalizePersonalityName, slugifyHistoricalName } from './normalize.mjs';
 import { validateDataset } from './validate-batches.mjs';
+
+export function formatMigrationTimestamp(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return [
+    date.getUTCFullYear(),
+    pad(date.getUTCMonth() + 1),
+    pad(date.getUTCDate()),
+    pad(date.getUTCHours()),
+    pad(date.getUTCMinutes()),
+    pad(date.getUTCSeconds()),
+  ].join('');
+}
+
+export function writeMigrationImmutably(targetPath, nextContent, options = {}) {
+  const { emitNextTimestampOnChange = false, now = new Date() } = options;
+  if (!fs.existsSync(targetPath)) {
+    fs.mkdirSync(dirname(targetPath), { recursive: true });
+    fs.writeFileSync(targetPath, nextContent, 'utf8');
+    return { status: 'created', path: targetPath };
+  }
+
+  const existingContent = fs.readFileSync(targetPath, 'utf8');
+  if (existingContent.replace(/\r\n/g, '\n') === nextContent.replace(/\r\n/g, '\n')) {
+    return { status: 'unchanged', path: targetPath };
+  }
+
+  if (!emitNextTimestampOnChange) {
+    throw new Error(
+      `Refusing to overwrite existing immutable migration ${basename(targetPath)} with modified content. Pass --emit-next to write a new timestamped additive migration instead.`,
+    );
+  }
+
+  const dir = dirname(targetPath);
+  const rawBase = basename(targetPath).replace(/^\d{14}_/, '');
+  let tsNum = Number(formatMigrationTimestamp(now));
+  let candidatePath = path.join(dir, `${tsNum}_${rawBase}`);
+  while (fs.existsSync(candidatePath)) {
+    tsNum += 1;
+    candidatePath = path.join(dir, `${tsNum}_${rawBase}`);
+  }
+  fs.writeFileSync(candidatePath, nextContent, 'utf8');
+  return { status: 'emitted_new', path: candidatePath, supersededTarget: targetPath };
+}
 
 export function sqlStr(val) {
   if (val === null || val === undefined) return 'NULL';
@@ -337,12 +381,14 @@ export function buildAdditiveEnrichmentSql(catalog, allRecords) {
   return lines.join('\n');
 }
 
-if (
-  process.argv[1] &&
-  (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/')}` ||
-    process.argv[1].endsWith('generate-batch-migrations.mjs'))
-) {
-  const rewriteLegacy = process.argv.includes('--rewrite-legacy');
+const argvPath = process.argv[1];
+const isDirectCli =
+  Boolean(argvPath) &&
+  basename(argvPath) === 'generate-batch-migrations.mjs' &&
+  import.meta.url === pathToFileURL(resolve(argvPath)).href;
+
+if (isDirectCli) {
+  const emitNext = process.argv.includes('--emit-next');
   const { errors } = validateDataset();
   if (errors.length > 0) {
     console.error('Cannot generate migrations while dataset has validation errors:', errors.slice(0, 10));
@@ -360,40 +406,13 @@ if (
     batchRecords.push(...JSON.parse(fs.readFileSync(path.join(batchDir, file), 'utf8')));
   }
 
-  if (rewriteLegacy) {
-    fs.writeFileSync(
-      path.resolve('supabase/migrations/20260705000101_enrich_baseline_personalities.sql'),
-      buildBatchSql(baseline, 'Phase 2.0: Enrich All Surviving Baseline Historical Personalities', true),
-      'utf8',
-    );
-    batchFiles.forEach((file, idx) => {
-      const num = String(idx + 2).padStart(2, '0');
-      const records = JSON.parse(fs.readFileSync(path.join(batchDir, file), 'utf8'));
-      const outName = `202607050001${num}_${file.replace('.json', '.sql')}`;
-      fs.writeFileSync(
-        path.resolve('supabase/migrations', outName),
-        buildBatchSql(records, `Phase 2.${idx + 1}: ${file}`, false),
-        'utf8',
-      );
-    });
-    console.log('Regenerated legacy batch SQL files via --rewrite-legacy.');
-  }
-
-  // Always emit safe additive migrations preserving already-applied migration history
+  const recTarget = path.resolve('supabase/migrations/20260705000301_reconcile_alias_and_fuzzy_identities.sql');
   const recSql = buildAdditiveReconciliationSql(manifest);
-  fs.writeFileSync(
-    path.resolve('supabase/migrations/20260705000301_reconcile_alias_and_fuzzy_identities.sql'),
-    recSql,
-    'utf8',
-  );
+  const recRes = writeMigrationImmutably(recTarget, recSql, { emitNextTimestampOnChange: emitNext });
 
+  const enrichTarget = path.resolve('supabase/migrations/20260705000302_enrich_biographies_and_pinpoint_citations.sql');
   const enrichSql = buildAdditiveEnrichmentSql(catalog, [...baseline, ...batchRecords]);
-  fs.writeFileSync(
-    path.resolve('supabase/migrations/20260705000302_enrich_biographies_and_pinpoint_citations.sql'),
-    enrichSql,
-    'utf8',
-  );
+  const enrichRes = writeMigrationImmutably(enrichTarget, enrichSql, { emitNextTimestampOnChange: emitNext });
 
-  console.log(`Generated additive reconciliation migration (${manifest.merged.length} merges, ${manifest.unresolved_reviews.length} pending reviews).`);
-  console.log(`Generated additive enrichment migration (${baseline.length + batchRecords.length} enriched personalities, ${catalog.length} catalog entries).`);
+  console.log('Migration check results:', JSON.stringify({ reconciliation: recRes, enrichment: enrichRes }, null, 2));
 }

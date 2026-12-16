@@ -1,8 +1,19 @@
 #!/usr/bin/env node
+/**
+ * Build-time repository-seeded sitemap generator for BharatVerse.
+ * Reads version-controlled JSON personality datasets and SQL seed migrations
+ * (does not query the live Supabase database at build time) and enforces full
+ * editorial publication approval gates before emitting URLs.
+ */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { isEligibleForPublicPublication } from './import-personalities-core.mjs';
 import { slugifyHistoricalName } from './normalize.mjs';
+
+export function isPersonalitySitemapEligible(person) {
+  return isEligibleForPublicPublication(person);
+}
 
 const SITE_ORIGIN = 'https://bharatverse.org';
 
@@ -137,11 +148,7 @@ export function loadPublishedPersonalities(rootDir = process.cwd()) {
     }
     seenSlugs.add(slug);
 
-    if (
-      record.status === 'published' &&
-      record.is_historical !== false &&
-      record.needs_review !== true
-    ) {
+    if (isPersonalitySitemapEligible(record)) {
       resolved.push({ ...record, slug });
     }
   }
@@ -194,10 +201,7 @@ export function buildSitemapEntries({
   const publishedPeople = personalities
     .filter(
       (person) =>
-        person &&
-        person.status === 'published' &&
-        person.is_historical !== false &&
-        person.needs_review !== true &&
+        isPersonalitySitemapEligible(person) &&
         typeof person.slug === 'string' &&
         person.slug.trim().length > 0,
     )

@@ -1,9 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { buildImportRow } from '../scripts/import-personalities.mjs';
-import { buildSitemapEntries, cleanCanonicalLoc } from '../scripts/generate-sitemap.mjs';
+import { writeMigrationImmutably } from '../scripts/generate-batch-migrations.mjs';
+import { buildImportRow, hasPinpointLocator } from '../scripts/import-personalities-core.mjs';
+import {
+  buildSitemapEntries,
+  cleanCanonicalLoc,
+  isPersonalitySitemapEligible,
+} from '../scripts/generate-sitemap.mjs';
 import {
   expandCategoryFilterValues,
   formatCategoryLabel,
@@ -12,6 +18,37 @@ import {
 } from '../src/lib/categoryTaxonomy';
 import { getPersonalitiesDirectoryDeps, fetchAllPaginatedPersonalities } from '../src/lib/queryHelpers';
 import { buildCanonicalUrl } from '../src/lib/seo';
+
+test('import-personalities-core is side-effect-free without Supabase credentials or CLI execution', () => {
+  const prevUrl = process.env.SUPABASE_URL;
+  const prevKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  delete process.env.SUPABASE_URL;
+  delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  try {
+    const coreSource = fs.readFileSync(path.resolve('scripts/import-personalities-core.mjs'), 'utf8');
+    assert.ok(!coreSource.includes('@supabase/supabase-js'), 'Core module must not import @supabase/supabase-js');
+    assert.ok(!coreSource.includes('process.exit('), 'Core module must never call process.exit()');
+    assert.ok(!coreSource.includes('createClient('), 'Core module must never construct a Supabase client');
+
+    const row = buildImportRow({
+      id: 'safe-1',
+      name: 'Aryabhata',
+      historical_period: 'Gupta Period',
+      era_id: 'era-gupta',
+      short_description: 'Classical Indian mathematician and astronomer of Kusumapura.',
+      famous_for: 'Composed the Aryabhatiya in 499 CE.',
+      biography:
+        'Aryabhata worked at Kusumapura (Pataliputra) in the late fifth century CE and authored the Aryabhatiya covering arithmetic, algebra, trigonometry, and planetary models.',
+      citation_detail: 'Kim Plofker, Mathematics in India (Princeton UP, 2009), Ch. 4.',
+      status: 'published',
+    });
+    assert.equal(row.status, 'draft');
+  } finally {
+    if (prevUrl !== undefined) process.env.SUPABASE_URL = prevUrl;
+    if (prevKey !== undefined) process.env.SUPABASE_SERVICE_ROLE_KEY = prevKey;
+  }
+});
 
 test('buildImportRow enforces draft default unless --publish AND editorial/evidence gates pass', () => {
   const sampleRecord = {
@@ -136,16 +173,37 @@ test('SEO canonical URL helper and sitemap builder strip query params and exclud
     'https://bharatverse.org/events/kalinga-war-and-ashoka',
   );
 
+  const approved = {
+    status: 'published',
+    is_historical: true,
+    needs_review: false,
+    identity_reviewed: true,
+    evidence_reviewed: true,
+    editorial_approved: true,
+    short_description: 'Mauryan emperor who issued rock and pillar edicts across South Asia.',
+    biography:
+      'Ashoka Maurya reigned c. 268–232 BCE from Pataliputra, expanding imperial administration before espousing dhamma in Prakrit and Greek/Aramaic rock and pillar inscriptions.',
+    citation_detail: 'Eugen Hultzsch, Inscriptions of Asoka (CII Vol. I, 1925), Major Rock Edict XIII.',
+  };
+
+  assert.equal(isPersonalitySitemapEligible(approved), true);
+  assert.equal(isPersonalitySitemapEligible({ ...approved, identity_reviewed: false }), false);
+  assert.equal(isPersonalitySitemapEligible({ ...approved, evidence_reviewed: false }), false);
+  assert.equal(isPersonalitySitemapEligible({ ...approved, editorial_approved: false }), false);
+
   const entries = buildSitemapEntries({
     eras: ['mauryan-empire'],
     dynasties: ['maurya'],
     events: ['kalinga-war-and-ashoka'],
     personalities: [
-      { slug: 'ashoka', status: 'published', is_historical: true, needs_review: false },
-      { slug: 'draft-person', status: 'draft', is_historical: true, needs_review: false },
-      { slug: 'archived-person', status: 'archived', is_historical: true, needs_review: false },
-      { slug: 'review-person', status: 'published', is_historical: true, needs_review: true },
-      { slug: 'legendary-person', status: 'published', is_historical: false, needs_review: false },
+      { slug: 'ashoka', ...approved },
+      { slug: 'missing-identity-gate', ...approved, identity_reviewed: false },
+      { slug: 'missing-evidence-gate', ...approved, evidence_reviewed: false },
+      { slug: 'missing-editorial-gate', ...approved, editorial_approved: false },
+      { slug: 'draft-person', ...approved, status: 'draft' },
+      { slug: 'archived-person', ...approved, status: 'archived' },
+      { slug: 'review-person', ...approved, needs_review: true },
+      { slug: 'legendary-person', ...approved, is_historical: false },
     ],
   });
 
@@ -154,10 +212,53 @@ test('SEO canonical URL helper and sitemap builder strip query params and exclud
   assert.ok(locs.includes('https://bharatverse.org/dynasties/maurya'));
   assert.ok(locs.includes('https://bharatverse.org/events/kalinga-war-and-ashoka'));
   assert.ok(locs.includes('https://bharatverse.org/people/ashoka'));
+  assert.ok(!locs.some((u) => u.includes('missing-identity-gate')));
+  assert.ok(!locs.some((u) => u.includes('missing-evidence-gate')));
+  assert.ok(!locs.some((u) => u.includes('missing-editorial-gate')));
   assert.ok(!locs.some((u) => u.includes('draft-person')));
   assert.ok(!locs.some((u) => u.includes('archived-person')));
   assert.ok(!locs.some((u) => u.includes('review-person')));
   assert.ok(!locs.some((u) => u.includes('legendary-person')));
+});
+
+test('writeMigrationImmutably preserves identical migrations and refuses unsafe overwrites', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bv-mig-'));
+  try {
+    const migPath = path.join(tmpDir, '20260705000399_test_migration.sql');
+    const first = writeMigrationImmutably(migPath, '-- initial SQL\nSELECT 1;\n');
+    assert.equal(first.status, 'created');
+
+    // Byte-identical regeneration succeeds as unchanged
+    const second = writeMigrationImmutably(migPath, '-- initial SQL\nSELECT 1;\n');
+    assert.equal(second.status, 'unchanged');
+
+    // Differing content must fail instead of silently rewriting existing migration
+    assert.throws(
+      () => writeMigrationImmutably(migPath, '-- changed SQL\nSELECT 2;\n'),
+      /Refusing to overwrite existing immutable migration/,
+    );
+    assert.equal(fs.readFileSync(migPath, 'utf8'), '-- initial SQL\nSELECT 1;\n');
+
+    // With explicit emitNextTimestampOnChange, creates a new timestamped migration leaving old one untouched
+    const next = writeMigrationImmutably(migPath, '-- changed SQL\nSELECT 2;\n', {
+      emitNextTimestampOnChange: true,
+      now: new Date('2026-12-16T10:30:00Z'),
+    });
+    assert.equal(next.status, 'emitted_new');
+    assert.ok(path.basename(next.path).startsWith('20261216103000_'));
+    assert.equal(fs.readFileSync(migPath, 'utf8'), '-- initial SQL\nSELECT 1;\n');
+    assert.equal(fs.readFileSync(next.path, 'utf8'), '-- changed SQL\nSELECT 2;\n');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('hasPinpointLocator rejects generic strings and bare book titles lacking traceable locators', () => {
+  assert.equal(hasPinpointLocator('Romila Thapar, Early India.'), false);
+  assert.equal(hasPinpointLocator('See standard South Indian history books for overview.'), false);
+  assert.equal(hasPinpointLocator('Biographical and historical record of Chandragupta Maurya.'), false);
+  assert.equal(hasPinpointLocator('Romila Thapar, Early India (UC Press, 2002), Ch. 6.'), true);
+  assert.equal(hasPinpointLocator('Epigraphia Indica Vol. XVIII, Copper Plate No. 4.'), true);
 });
 
 test('public SEO assets and audit script satisfy remediation checks', () => {

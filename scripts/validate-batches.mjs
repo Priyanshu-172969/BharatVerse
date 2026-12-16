@@ -1,5 +1,7 @@
 import fs from 'node:fs';
-import path from 'node:path';
+import path, { basename, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { hasMeaningfulBiography, hasPinpointLocator } from './import-personalities-core.mjs';
 import { normalizePersonalityName, slugifyHistoricalName } from './normalize.mjs';
 
 const VALID_ERAS = new Set([
@@ -18,7 +20,6 @@ const VALID_ERAS = new Set([
 const VALID_CONFIDENCE = new Set(['verified', 'strong', 'likely', 'debated', 'legendary']);
 const VALID_STATUS = new Set(['draft', 'published', 'archived']);
 const NON_PERSON_RE = /^(raja|maharaja|nawab|nizam|sultan|rani)\s+of\s+|\b(additional|context|collective|borderline|kingdom|dynasty rulers|families)\b/i;
-const GENERIC_CITATION_RE = /^(Biographical and historical record of|Documented in .+ reference corpus|Documented in historical scholarship\.?)/i;
 const GENERIC_DESC_RE = /\bwas a (documented|central|prominent|classical|ruler|sovereign|physician|king|pioneer|philosopher|minister|architect|saint-poet|mathematician|regional|leading|early|sultan|chief|court|medieval)\b.*\b(figure|scholar|monarch|leader|thinker|composer)\b/i;
 
 export function loadSourceCatalogMap(rootDir = process.cwd()) {
@@ -47,21 +48,9 @@ export function loadSourceCatalogIds(rootDir = process.cwd()) {
   return new Set(loadSourceCatalogMap(rootDir).keys());
 }
 
-export function isPinpointCitation(detail) {
-  if (!detail || typeof detail !== 'string') return false;
-  const trimmed = detail.trim();
-  if (trimmed.length < 28) return false;
-  if (GENERIC_CITATION_RE.test(trimmed)) return false;
-  return true;
-}
+export const isPinpointCitation = hasPinpointLocator;
 
-export function isSufficientBiography(rec) {
-  const bio = typeof rec.biography === 'string' ? rec.biography.trim() : '';
-  const desc = typeof rec.short_description === 'string' ? rec.short_description.trim() : '';
-  if (bio.length < 80) return false;
-  if (bio.toLowerCase() === desc.toLowerCase()) return false;
-  return true;
-}
+export const isSufficientBiography = hasMeaningfulBiography;
 
 export function hasUsableBibliography(catalogEntry) {
   if (!catalogEntry) return false;
@@ -351,11 +340,13 @@ export function validateDataset(options = {}) {
   return res;
 }
 
-if (
-  process.argv[1] &&
-  (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/')}` ||
-    process.argv[1].endsWith('validate-batches.mjs'))
-) {
+const argvPath = process.argv[1];
+const isDirectCli =
+  Boolean(argvPath) &&
+  basename(argvPath) === 'validate-batches.mjs' &&
+  import.meta.url === pathToFileURL(resolve(argvPath)).href;
+
+if (isDirectCli) {
   const structuralOnly = process.argv.includes('--structural-only');
   const { stats, errors } = validateDataset({
     minPublishedThreshold: structuralOnly ? 0 : 3000,
@@ -366,7 +357,18 @@ if (
       ? '=== BharatVerse Personality Dataset Structural Validation Report ==='
       : '=== BharatVerse Personality Evidence & Quality Validation Report ===',
   );
-  console.log(JSON.stringify({ ...stats, errorCount: errors.length }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        ...stats,
+        errorCount: errors.length,
+        validationScopeNote:
+          'Automated checks verify structural integrity, canonical uniqueness, approval flags, and locator syntax; they do not substitute for independent human historical fact-checking.',
+      },
+      null,
+      2,
+    ),
+  );
 
   if (errors.length > 0) {
     console.error('\nValidation errors (first 30):');
@@ -378,11 +380,11 @@ if (
 
   if (structuralOnly) {
     console.log(
-      `\nPASS (STRUCTURAL ONLY): ${stats.gates.structurallyValid} structurally valid rows; ${stats.gates.publishedEvidenceQualified} evidence-qualified published personalities.`,
+      `\nPASS (STRUCTURAL ONLY): ${stats.gates.structurallyValid} structurally valid rows; ${stats.gates.publishedEvidenceQualified} records passing structural, locator, and recorded approval flags.`,
     );
   } else {
     console.log(
-      `\nPASS: All batches verified with 0 errors and ${stats.gates.publishedEvidenceQualified} (>= 3,000) evidence-qualified, identity-reviewed, editorially approved historical personalities.`,
+      `\nPASS (STRUCTURAL + LOCATOR + RECORDED APPROVAL GATES): ${stats.gates.publishedEvidenceQualified} (>= 3,000) distinct published personalities passed all automated checks (0 errors).`,
     );
   }
 }

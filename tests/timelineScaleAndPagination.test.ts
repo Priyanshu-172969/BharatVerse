@@ -196,3 +196,108 @@ test('mapPersonalityCategoryToDomain maps occupational categories to event theme
   assert.equal(mapPersonalityCategoryToDomain(['military']), 'military');
   assert.equal(mapPersonalityCategoryToDomain(['architecture']), 'architecture');
 });
+
+test('buildTimelineItems handles birth+death, active range, death-only, active-end-only, and undated personalities honestly', () => {
+  const base: Omit<PersonalitySummaryRow, 'id' | 'slug' | 'name' | 'birth_year' | 'death_year' | 'active_start_year' | 'active_end_year'> = {
+    alternate_names: null,
+    title: 'Historical Figure',
+    role: 'Historical Figure',
+    era: 'Classical',
+    era_id: 'era-post-mauryan',
+    primary_dynasty_id: null,
+    region: 'Punjab',
+    is_historical: true,
+    legacy: null,
+    short_description: 'Documented individual.',
+    famous_for: null,
+    historical_period: 'Post-Mauryan',
+    dynasty: null,
+    occupation: ['scholar'],
+    categories: ['philosophy'],
+    birth_text: null,
+    death_text: null,
+    century: null,
+    date_precision: 'year',
+    verified: true,
+    featured: false,
+    image_url: null,
+    thumbnail_url: null,
+  };
+
+  const people: PersonalitySummaryRow[] = [
+    {
+      ...base,
+      id: 'case-birth-death',
+      slug: 'case-birth-death',
+      name: 'Birth Death Scholar',
+      birth_year: 476,
+      death_year: 550,
+      active_start_year: null,
+      active_end_year: null,
+    },
+    {
+      ...base,
+      id: 'case-active-range',
+      slug: 'case-active-range',
+      name: 'Active Period Figure',
+      birth_year: null,
+      death_year: null,
+      active_start_year: 1010,
+      active_end_year: 1044,
+    },
+    {
+      ...base,
+      id: 'case-death-only',
+      slug: 'case-death-only',
+      name: 'Mousikanos Death Only',
+      birth_year: null,
+      death_year: -325,
+      active_start_year: null,
+      active_end_year: null,
+    },
+    {
+      ...base,
+      id: 'case-active-end-only',
+      slug: 'case-active-end-only',
+      name: 'Active End Only',
+      birth_year: null,
+      death_year: null,
+      active_start_year: null,
+      active_end_year: 1510,
+    },
+    {
+      ...base,
+      id: 'case-undated',
+      slug: 'case-undated',
+      name: 'Fully Undated Figure',
+      birth_year: null,
+      death_year: null,
+      active_start_year: null,
+      active_end_year: null,
+    },
+  ];
+
+  const items = buildTimelineItems({ events: [], people, dynasties: [] });
+  assert.equal(items.length, 4, 'Four dated variants appear; fully undated stays off numeric timeline');
+
+  const birthDeath = items.find((i) => i.entityId === 'case-birth-death');
+  assert.equal(birthDeath?.startYear, 476);
+  assert.equal(birthDeath?.endYear, 550);
+
+  const activeRange = items.find((i) => i.entityId === 'case-active-range');
+  assert.equal(activeRange?.startYear, 1010);
+  assert.equal(activeRange?.endYear, 1044);
+  assert.match(activeRange?.dateLabel ?? '', /^fl\./);
+
+  const deathOnly = items.find((i) => i.entityId === 'case-death-only');
+  assert.equal(deathOnly?.startYear, -325);
+  assert.equal(deathOnly?.endYear, null, 'Death-only figure must render as single-date marker without invented lifespan');
+  assert.equal(deathOnly?.dateLabel, 'd. 325 BCE');
+
+  const activeEndOnly = items.find((i) => i.entityId === 'case-active-end-only');
+  assert.equal(activeEndOnly?.startYear, 1510);
+  assert.equal(activeEndOnly?.endYear, null);
+  assert.equal(activeEndOnly?.dateLabel, 'fl. until c. 1510 CE');
+
+  assert.equal(items.some((i) => i.entityId === 'case-undated'), false);
+});

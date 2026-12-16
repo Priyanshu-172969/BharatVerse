@@ -1,4 +1,4 @@
-import { formatDateRange, parsePeriodRange } from './dates';
+import { formatDateRange, formatYear, parsePeriodRange } from './dates';
 import { mapPersonalityCategoryToDomain } from './timelineEngine';
 import type { DynastyRow, EventRow, PersonalitySummaryRow, TimelineItem } from '../types/database';
 
@@ -115,9 +115,38 @@ export function buildTimelineItems(params: {
   }
 
   for (const p of params.people) {
-    const start = p.birth_year ?? p.active_start_year;
-    if (start === null || start === undefined || start === 0) continue;
-    const end = p.death_year ?? p.active_end_year ?? null;
+    const birth = p.birth_year && p.birth_year !== 0 ? p.birth_year : null;
+    const death = p.death_year && p.death_year !== 0 ? p.death_year : null;
+    const activeStart = p.active_start_year && p.active_start_year !== 0 ? p.active_start_year : null;
+    const activeEnd = p.active_end_year && p.active_end_year !== 0 ? p.active_end_year : null;
+
+    let start: number | null = birth ?? activeStart;
+    let end: number | null = death ?? activeEnd;
+    let dateLabel: string;
+
+    if (start !== null) {
+      if (birth !== null) {
+        dateLabel = formatDateRange(start, end, { approximate: true });
+      } else {
+        const rangeText = formatDateRange(start, end, { approximate: true });
+        dateLabel = `fl. ${rangeText}`;
+      }
+    } else if (death !== null) {
+      // Death-only historical figure: represent honestly as a single-date point marker (never fabricate birth_year).
+      start = death;
+      end = null;
+      dateLabel = p.death_text?.trim()
+        ? p.death_text.trim()
+        : `d. ${formatYear(death, { approximate: p.date_precision !== 'year' && p.date_precision !== 'exact_day' })}`;
+    } else if (activeEnd !== null) {
+      // Active-end-only figure: single-date point marker without invented lifespan.
+      start = activeEnd;
+      end = null;
+      dateLabel = `fl. until ${formatYear(activeEnd, { approximate: true })}`;
+    } else {
+      continue;
+    }
+
     const mappedDomain = mapPersonalityCategoryToDomain(p.categories, p.occupation, p.role);
     const rawTags = [...(p.categories ?? []), ...(p.occupation ?? [])].map((t) => t.toLowerCase());
     items.push({
@@ -133,7 +162,7 @@ export function buildTimelineItems(params: {
       activeStartYear: p.active_start_year,
       activeEndYear: p.active_end_year,
       isApproximate: true,
-      dateLabel: formatDateRange(start, end, { approximate: true }),
+      dateLabel,
       category: mappedDomain,
       tags: rawTags,
       eraId: p.era_id ?? null,

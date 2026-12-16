@@ -426,9 +426,15 @@ export function usePersonalitiesDirectory(params: PersonalitiesDirectoryParams) 
     }
 
     if (chronology === 'undated') {
-      query = query.is('birth_year', null).is('death_year', null).is('active_start_year', null);
+      query = query
+        .is('birth_year', null)
+        .is('death_year', null)
+        .is('active_start_year', null)
+        .is('active_end_year', null);
     } else if (chronology === 'dated') {
-      query = query.or('birth_year.not.is.null,death_year.not.is.null,active_start_year.not.is.null');
+      query = query.or(
+        'birth_year.not.is.null,death_year.not.is.null,active_start_year.not.is.null,active_end_year.not.is.null',
+      );
     }
 
     if (sort === 'chronological') {
@@ -754,7 +760,7 @@ export function useTimelineEntities() {
           .from('personalities')
           .select(PERSONALITY_SUMMARY_COLS)
           .eq('is_historical', true)
-          .or('birth_year.not.is.null,active_start_year.not.is.null')
+          .or('birth_year.not.is.null,death_year.not.is.null,active_start_year.not.is.null,active_end_year.not.is.null')
           .order('birth_year', { ascending: true, nullsFirst: false })
           .order('id', { ascending: true })
           .range(from, to);

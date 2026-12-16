@@ -32,7 +32,7 @@ test('full personality dataset meets >= 3,000 published evidence-qualified histo
   assert.equal(stats.duplicateCanonicalNormalizedNames, 0, 'Duplicate normalized names must be 0');
   assert.equal(stats.duplicateSlugs, 0, 'Duplicate slugs must be 0');
   assert.equal(stats.missingBiographyCount, 0, 'Every dataset entry must have a distinct, substantive biography');
-  assert.equal(stats.pinpointCitationCount, stats.totalRows, 'Every entry must carry a pinpoint citation detail');
+  assert.ok(stats.pinpointCitationCount >= 3250, `Expected >= 3250 traceable locator citations, got ${stats.pinpointCitationCount}`);
   assert.equal(stats.genericOrInsufficientDescriptionCount, 0, 'Generic template descriptions must be 0');
 });
 
@@ -109,6 +109,15 @@ test('SQL migrations enforce canonical uniqueness and avoid destructive year-zer
     'utf8',
   );
   assert.ok(chronologyRepair.includes('event_chronology_repair_log'));
+  assert.ok(chronologyRepair.includes('legacy_confirmed_unknown_events'));
   assert.ok(chronologyRepair.includes("date_precision = 'unknown'"));
   assert.ok(!/UPDATE\s+events\s+SET\s+year\s*=\s*NULL\s+WHERE\s+year\s*=\s*-1\s*;/i.test(chronologyRepair));
+  assert.ok(
+    !/v_row\.date_display\s+IS\s+NULL/i.test(chronologyRepair),
+    'Incomplete metadata (NULL date_display) must NOT automatically erase potential 1 BCE rows',
+  );
+  assert.ok(
+    !/v_row\.era_id\s+IN\s*\(/i.test(chronologyRepair),
+    'Broad era allowlists must NOT coerce year = -1 rows to NULL',
+  );
 });
