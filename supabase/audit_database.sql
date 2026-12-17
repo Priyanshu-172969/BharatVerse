@@ -71,11 +71,16 @@ SELECT
     SELECT 1 FROM evidence_sources es
     WHERE (es.personality_id = personalities.id OR (es.entity_type = 'personality' AND es.entity_id = personalities.id))
       AND es.description IS NOT NULL AND length(trim(es.description)) >= 28
+      AND es.description !~* '^(Biographical and historical record of|Documented in .+ reference corpus|Documented in historical scholarship\.?|Documented in Epigraphia Indica corpus|See\s+standard\b)'
+      AND es.description !~* '(\m(p|pp|ch|chap|vol|vols|pt|sec|no|folio|ms)\.\s*(\?+|tbd|n/?a|0+(?:\s*[–\-]\s*0+)?\M|xx\?|placeholder)|\?\?\?)'
       AND (
         es.description ~* '(?:pp?|ch|chap|vol|vols|pt|sec|no|art|para|fol|folio|ms|plate)\.\s*(?:[IVXLCDM]+\M|\d+)'
-        OR es.description ~* '\m(?:chapter|volume|part|section|book|edict|inscription|folio|catalogue|gazetteer|file|series)\s+(?:No\.?\s*)?(?:[IVXLCDM]+\M|[A-Za-z0-9./-]*\d+)'
+        OR es.description ~* '\m(?:chapter|volume|part|section|book|canto|kanda|mandala|parva|adhyaya|sutra|verse|edict|pillar|rock|copper[- ]?plate|inscription|grant|charter|sanad|farman|folio|catalogue|gazetteer|file|series|box|dossier|bundle)\s+(?:No\.?\s*)?(?:[IVXLCDM]+\M|[A-Za-z0-9./-]*\d+)'
+        OR es.description ~* '\m(?:EI|CII|SII|ASIR|EC|HCIP)\s+(?:Vol\.?\s*)?(?:[IVXLCDM]+|\d+)\M'
+        OR es.description ~* '\m(?:Major|Minor)\s+(?:Rock|Pillar)\s+Edict\s+[IVXLCDM\d]+\M'
         OR es.description ~* 'entry/topic on\s+[^:]{2,}:'
-        OR es.description ~ '[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\s+(?:Inscription|Prashasti|Prasasti)'
+        OR es.description ~* '\m\d+\s+vols?\.'
+        OR es.description ~ '[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\s+(?:Inscription|Prashasti|Prasasti|Copper[- ]?Plate)'
       )
   ))                                                                           AS published_failing_locator,
   count(*) FILTER (WHERE NOT EXISTS (

@@ -23,6 +23,24 @@
 */
 
 -- ─── 1. Seed Missing Core Personalities (p1-p10) Safely ───────────────────────
+-- On a clean replay, earlier bulk inserts (e.g., p1267 'Aryabhata') may already hold
+-- one of the canonical p1-p10 slugs before Section 4/7 reconciles them into p1-p10.
+UPDATE personalities
+SET slug = slug || '-preseed-' || id
+WHERE id NOT IN ('p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10')
+  AND slug IN (
+    'chandragupta-maurya',
+    'ashoka-the-great',
+    'chanakya',
+    'samudragupta',
+    'aryabhata',
+    'kalidasa',
+    'rajaraja-chola-i',
+    'shivaji-maharaj',
+    'mahatma-gandhi',
+    'siddhartha-gautama-buddha'
+  );
+
 INSERT INTO personalities (id, name, slug, title, gender, birth_year, death_year, birth_text, death_text, categories, civilization, historical_period, dynasty, kingdom, religion, occupation, birthplace, death_place, region, present_state, present_country, short_description, famous_for, achievements, notable_works, notable_titles, active_start_year, active_end_year, century, father, mother, spouse, children, teacher, students, predecessor, successor, contemporaries, related_people, related_events, related_dynasties, wikipedia_url, keywords, search_aliases, meta_description, era_id, primary_dynasty_id, verified, featured, is_historical, status)
 VALUES
   ('p1', 'Chandragupta Maurya', 'chandragupta-maurya', 'Emperor', 'Male', -350, -297, 'c. 350 BCE', 'c. 297 BCE',
@@ -175,6 +193,23 @@ UPDATE personalities SET era_id = COALESCE(era_id, 'era-colonial-freedom'), is_h
 UPDATE personalities SET era_id = COALESCE(era_id, 'era-mahajanapadas'), is_historical = true, status = 'published' WHERE id = 'p10';
 
 -- ─── 2. Repair Records Corrupted by Misaligned IDs in Batch D ─────────────────
+-- Disambiguate any earlier duplicate row holding a Section-2 target slug before
+-- Section 4/7 reconciles duplicates safely.
+UPDATE personalities
+SET slug = slug || '-preseed-' || id
+WHERE id NOT IN ('p26', 'p27', 'p28', 'p29', 'p30', 'p31', 'p33', 'p34', 'p42')
+  AND slug IN (
+    'chandragupta-i-gupta',
+    'kumaragupta-i',
+    'skandagupta',
+    'purugupta',
+    'budhagupta',
+    'harshavardhana',
+    'narasimhavarman-i',
+    'rajasimha-pallava',
+    'devapala'
+  );
+
 -- Reset p25-p31, p33-p34, p42 ONLY if their slug was overwritten by the wrong historical person
 UPDATE personalities SET
   name = 'Vasudeva I Kushan', slug = 'vasudeva-i-kushan-dup', title = 'Emperor',
